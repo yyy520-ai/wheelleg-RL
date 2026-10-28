@@ -1,0 +1,1327 @@
+{
+  "date": "2026-10-19",
+  "grade": "quick_approximation_not_full_physical_identification",
+  "source": "E:\\RL\\模型\\local_mveopfa7_g1s23n_mjcf_stl\\robot.xml",
+  "target": "E:\\RL\\模型\\local_mveopfa7_g1s23n_mjcf_stl\\robot.mass-calibrated.xml",
+  "table_sha256": "96f85fc33d296444e8ea875fb180dec2e4b25d952cae912baabbdb75c122f341",
+  "before_total_kg": 3.04010807,
+  "after_total_kg": 4.379822827252499,
+  "measured_budget_g": 4371.0,
+  "retained_unweighed_g": 8.822827250380582,
+  "measured_groups": [
+    {
+      "name": "DM3519-6",
+      "table_rows": [
+        5
+      ],
+      "part_ids": [
+        "part_006"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四台关节电机，按刚体归属和电机几何识别",
+      "target_mass_g": 397.0,
+      "table_items": [
+        "3519"
+      ]
+    },
+    {
+      "name": "DM3519-51",
+      "table_rows": [
+        5
+      ],
+      "part_ids": [
+        "part_051"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四台关节电机，按刚体归属和电机几何识别",
+      "target_mass_g": 397.0,
+      "table_items": [
+        "3519"
+      ]
+    },
+    {
+      "name": "DM3519-61",
+      "table_rows": [
+        5
+      ],
+      "part_ids": [
+        "part_061"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四台关节电机，按刚体归属和电机几何识别",
+      "target_mass_g": 397.0,
+      "table_items": [
+        "3519"
+      ]
+    },
+    {
+      "name": "DM3519-72",
+      "table_rows": [
+        5
+      ],
+      "part_ids": [
+        "part_072"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四台关节电机，按刚体归属和电机几何识别",
+      "target_mass_g": 397.0,
+      "table_items": [
+        "3519"
+      ]
+    },
+    {
+      "name": "电机支架-50",
+      "table_rows": [
+        4
+      ],
+      "part_ids": [
+        "part_050"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个电机安装支架，几何识别",
+      "target_mass_g": 33.0,
+      "table_items": [
+        "电机支架"
+      ]
+    },
+    {
+      "name": "电机支架-52",
+      "table_rows": [
+        4
+      ],
+      "part_ids": [
+        "part_052"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个电机安装支架，几何识别",
+      "target_mass_g": 33.0,
+      "table_items": [
+        "电机支架"
+      ]
+    },
+    {
+      "name": "电机支架-74",
+      "table_rows": [
+        4
+      ],
+      "part_ids": [
+        "part_074"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个电机安装支架，几何识别",
+      "target_mass_g": 33.0,
+      "table_items": [
+        "电机支架"
+      ]
+    },
+    {
+      "name": "电机支架-78",
+      "table_rows": [
+        4
+      ],
+      "part_ids": [
+        "part_078"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个电机安装支架，几何识别",
+      "target_mass_g": 33.0,
+      "table_items": [
+        "电机支架"
+      ]
+    },
+    {
+      "name": "底板",
+      "table_rows": [
+        16
+      ],
+      "part_ids": [
+        "part_001"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "280×170×3 mm 底板",
+      "target_mass_g": 280.0,
+      "table_items": [
+        "底板"
+      ]
+    },
+    {
+      "name": "树莓派及保护壳",
+      "table_rows": [
+        8
+      ],
+      "part_ids": [
+        "part_088"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认 40×140×120 mm 大方块对应树莓派及保护壳；110g按该总成计",
+      "target_mass_g": 110.0,
+      "table_items": [
+        "树莓派"
+      ]
+    },
+    {
+      "name": "变压器",
+      "table_rows": [
+        18
+      ],
+      "part_ids": [
+        "part_109"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认 40×60×40 mm 小方块对应变压器",
+      "target_mass_g": 55.0,
+      "table_items": [
+        "变压器"
+      ]
+    },
+    {
+      "name": "达妙板及模型外壳",
+      "table_rows": [
+        19
+      ],
+      "part_ids": [
+        "part_106",
+        "part_107",
+        "part_108"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "59×43 mm 控制板区域按28g总成近似，壳体与板卡之间按体积分配，待称重范围确认",
+      "target_mass_g": 28.0,
+      "table_items": [
+        "达妙板"
+      ]
+    },
+    {
+      "name": "支架板",
+      "table_rows": [
+        17
+      ],
+      "part_ids": [
+        "part_105"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "190×154×3 mm 镂空支架板，几何识别",
+      "target_mass_g": 43.0,
+      "table_items": [
+        "支架板"
+      ]
+    },
+    {
+      "name": "电池及电池架开关",
+      "table_rows": [
+        12
+      ],
+      "part_ids": [
+        "part_080",
+        "part_081",
+        "part_082",
+        "part_083",
+        "part_084",
+        "part_085",
+        "part_086",
+        "part_087"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "电池、托架、开关相关几何共用666g预算，按体积近似分配",
+      "target_mass_g": 666.0,
+      "table_items": [
+        "电池加电池架加开关"
+      ]
+    },
+    {
+      "name": "两组电池固定结构",
+      "table_rows": [
+        14,
+        15
+      ],
+      "part_ids": [
+        "part_089",
+        "part_090",
+        "part_093",
+        "part_094",
+        "part_095",
+        "part_096",
+        "part_097",
+        "part_098"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "暂将两块侧固定件与六根立柱合计按27+27g计；此分组待确认，避免与666g重复",
+      "target_mass_g": 54.0,
+      "table_items": [
+        "电池固定",
+        "电池固定(另一侧)"
+      ]
+    },
+    {
+      "name": "大腿杆-2",
+      "table_rows": [
+        1
+      ],
+      "part_ids": [
+        "part_002"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个大腿裸杆，几何识别",
+      "target_mass_g": 37.0,
+      "table_items": [
+        "大腿"
+      ]
+    },
+    {
+      "name": "大腿杆-3",
+      "table_rows": [
+        1
+      ],
+      "part_ids": [
+        "part_003"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个大腿裸杆，几何识别",
+      "target_mass_g": 37.0,
+      "table_items": [
+        "大腿"
+      ]
+    },
+    {
+      "name": "大腿杆-73",
+      "table_rows": [
+        1
+      ],
+      "part_ids": [
+        "part_073"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个大腿裸杆，几何识别",
+      "target_mass_g": 37.0,
+      "table_items": [
+        "大腿"
+      ]
+    },
+    {
+      "name": "大腿杆-77",
+      "table_rows": [
+        1
+      ],
+      "part_ids": [
+        "part_077"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个大腿裸杆，几何识别",
+      "target_mass_g": 37.0,
+      "table_items": [
+        "大腿"
+      ]
+    },
+    {
+      "name": "内小腿-4",
+      "table_rows": [
+        6
+      ],
+      "part_ids": [
+        "part_004"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "内侧宽支架型小腿按41g；内外命名按几何推定",
+      "target_mass_g": 41.0,
+      "table_items": [
+        "内小腿"
+      ]
+    },
+    {
+      "name": "内小腿-62",
+      "table_rows": [
+        6
+      ],
+      "part_ids": [
+        "part_062"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "内侧宽支架型小腿按41g；内外命名按几何推定",
+      "target_mass_g": 41.0,
+      "table_items": [
+        "内小腿"
+      ]
+    },
+    {
+      "name": "外小腿-5",
+      "table_rows": [
+        7
+      ],
+      "part_ids": [
+        "part_005"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "外侧薄小腿按17g；内外命名按几何推定",
+      "target_mass_g": 17.0,
+      "table_items": [
+        "外小腿"
+      ]
+    },
+    {
+      "name": "外小腿-76",
+      "table_rows": [
+        7
+      ],
+      "part_ids": [
+        "part_076"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "外侧薄小腿按17g；内外命名按几何推定",
+      "target_mass_g": 17.0,
+      "table_items": [
+        "外小腿"
+      ]
+    },
+    {
+      "name": "小法兰轴承-53",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_053"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似",
+      "target_mass_g": 6.5,
+      "table_items": [
+        "n6w15h5法兰轴"
+      ]
+    },
+    {
+      "name": "小法兰轴承-54",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_054"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似",
+      "target_mass_g": 6.5,
+      "table_items": [
+        "n6w15h5法兰轴"
+      ]
+    },
+    {
+      "name": "小法兰轴承-100",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_100"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似",
+      "target_mass_g": 6.5,
+      "table_items": [
+        "n6w15h5法兰轴"
+      ]
+    },
+    {
+      "name": "小法兰轴承-101",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_101"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似",
+      "target_mass_g": 6.5,
+      "table_items": [
+        "n6w15h5法兰轴"
+      ]
+    },
+    {
+      "name": "小法兰轴承-64",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_064"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似",
+      "target_mass_g": 6.5,
+      "table_items": [
+        "n6w15h5法兰轴"
+      ]
+    },
+    {
+      "name": "小法兰轴承-70",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_070"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似",
+      "target_mass_g": 6.5,
+      "table_items": [
+        "n6w15h5法兰轴"
+      ]
+    },
+    {
+      "name": "小法兰轴承-112",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_112"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似",
+      "target_mass_g": 6.5,
+      "table_items": [
+        "n6w15h5法兰轴"
+      ]
+    },
+    {
+      "name": "小法兰轴承-113",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_113"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似",
+      "target_mass_g": 6.5,
+      "table_items": [
+        "n6w15h5法兰轴"
+      ]
+    },
+    {
+      "name": "打印联轴器-1",
+      "table_rows": [
+        11
+      ],
+      "part_ids": [
+        "part_058",
+        "part_059"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认四个大腿处使用打印联轴器；每对半件合计18g，按体积分配",
+      "target_mass_g": 18.0,
+      "table_items": [
+        "【打印件】3508联轴器"
+      ]
+    },
+    {
+      "name": "打印联轴器-2",
+      "table_rows": [
+        11
+      ],
+      "part_ids": [
+        "part_056",
+        "part_057"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认四个大腿处使用打印联轴器；每对半件合计18g，按体积分配",
+      "target_mass_g": 18.0,
+      "table_items": [
+        "【打印件】3508联轴器"
+      ]
+    },
+    {
+      "name": "打印联轴器-3",
+      "table_rows": [
+        11
+      ],
+      "part_ids": [
+        "part_067",
+        "part_068"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认四个大腿处使用打印联轴器；每对半件合计18g，按体积分配",
+      "target_mass_g": 18.0,
+      "table_items": [
+        "【打印件】3508联轴器"
+      ]
+    },
+    {
+      "name": "打印联轴器-4",
+      "table_rows": [
+        11
+      ],
+      "part_ids": [
+        "part_065",
+        "part_066"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认四个大腿处使用打印联轴器；每对半件合计18g，按体积分配",
+      "target_mass_g": 18.0,
+      "table_items": [
+        "【打印件】3508联轴器"
+      ]
+    },
+    {
+      "name": "大法兰轴承-7",
+      "table_rows": [
+        2
+      ],
+      "part_ids": [
+        "part_007"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "39mm法兰外径、7mm厚，轮端每侧一只，共两只，按24g/只近似",
+      "target_mass_g": 24.0,
+      "table_items": [
+        "n26w37h7法兰轴承"
+      ]
+    },
+    {
+      "name": "大法兰轴承-75",
+      "table_rows": [
+        2
+      ],
+      "part_ids": [
+        "part_075"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "39mm法兰外径、7mm厚，轮端每侧一只，共两只，按24g/只近似",
+      "target_mass_g": 24.0,
+      "table_items": [
+        "n26w37h7法兰轴承"
+      ]
+    },
+    {
+      "name": "M3508-1",
+      "table_rows": [
+        9
+      ],
+      "part_ids": [
+        "part_008",
+        "part_009",
+        "part_010",
+        "part_011",
+        "part_032",
+        "part_033",
+        "part_034",
+        "part_035",
+        "part_036",
+        "part_037",
+        "part_038",
+        "part_039",
+        "part_040",
+        "part_041",
+        "part_042",
+        "part_043",
+        "part_044",
+        "part_045",
+        "part_046",
+        "part_047",
+        "part_048"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "整台M3508的385g分配给电机和减速器几何；外置大轴承和垫片另计。沿用原模型电机与轮子的运动归属",
+      "target_mass_g": 385.0,
+      "table_items": [
+        "3508"
+      ]
+    },
+    {
+      "name": "M3508-2",
+      "table_rows": [
+        9
+      ],
+      "part_ids": [
+        "part_117",
+        "part_118",
+        "part_119",
+        "part_120",
+        "part_141",
+        "part_142",
+        "part_143",
+        "part_144",
+        "part_145",
+        "part_146",
+        "part_147",
+        "part_148",
+        "part_150",
+        "part_151",
+        "part_152",
+        "part_153",
+        "part_154",
+        "part_155",
+        "part_156",
+        "part_157",
+        "part_149"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "整台M3508的385g分配给电机和减速器几何；外置大轴承和垫片另计。沿用原模型电机与轮子的运动归属",
+      "target_mass_g": 385.0,
+      "table_items": [
+        "3508"
+      ]
+    },
+    {
+      "name": "轮毂含轮胎-1",
+      "table_rows": [
+        3
+      ],
+      "part_ids": [
+        "part_049"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认58g包含轮胎，按轮几何整体近似",
+      "target_mass_g": 58.0,
+      "table_items": [
+        "轮毂"
+      ]
+    },
+    {
+      "name": "轮毂含轮胎-2",
+      "table_rows": [
+        3
+      ],
+      "part_ids": [
+        "part_071"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认58g包含轮胎，按轮几何整体近似",
+      "target_mass_g": 58.0,
+      "table_items": [
+        "轮毂"
+      ]
+    },
+    {
+      "name": "外购轮联轴器-1",
+      "table_rows": [
+        13
+      ],
+      "part_ids": [
+        "part_091",
+        "part_092"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认两个轮子使用外购联轴器；每对半件合计46.5g，按体积分配",
+      "target_mass_g": 46.5,
+      "table_items": [
+        "【外购件】3508联轴器"
+      ]
+    },
+    {
+      "name": "外购轮联轴器-2",
+      "table_rows": [
+        13
+      ],
+      "part_ids": [
+        "part_110",
+        "part_111"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认两个轮子使用外购联轴器；每对半件合计46.5g，按体积分配",
+      "target_mass_g": 46.5,
+      "table_items": [
+        "【外购件】3508联轴器"
+      ]
+    }
+  ],
+  "bodies": [
+    {
+      "body": "base_link",
+      "before_g": 2361.3869,
+      "after_g": 2962.5299425668704,
+      "com_shift_mm": 37.806580701634864,
+      "groups": [
+        "DM3519-51",
+        "DM3519-6",
+        "DM3519-61",
+        "DM3519-72",
+        "两组电池固定结构",
+        "变压器",
+        "底板",
+        "支架板",
+        "树莓派及保护壳",
+        "电机支架-50",
+        "电机支架-52",
+        "电机支架-74",
+        "电机支架-78",
+        "电池及电池架开关",
+        "达妙板及模型外壳"
+      ],
+      "unweighed_parts": [
+        "part_079"
+      ],
+      "com_body_m": [
+        -0.014493024798397015,
+        -0.0008519344181799641,
+        -0.02919559410703621
+      ],
+      "inertia_body_kg_m2": [
+        [
+          0.010414952387087369,
+          -0.00017693482957220833,
+          0.0019007467991704265
+        ],
+        [
+          -0.00017693482957220833,
+          0.014143585691647559,
+          3.675818232263462e-05
+        ],
+        [
+          0.0019007467991704265,
+          3.675818232263462e-05,
+          0.017506559432148565
+        ]
+      ]
+    },
+    {
+      "body": "1腿大腿",
+      "before_g": 43.357765,
+      "after_g": 68.03903377394172,
+      "com_shift_mm": 6.121398265200586,
+      "groups": [
+        "大腿杆-3",
+        "小法兰轴承-53",
+        "小法兰轴承-54",
+        "打印联轴器-1"
+      ],
+      "unweighed_parts": [
+        "part_055"
+      ],
+      "com_body_m": [
+        -0.01614867417471377,
+        -0.0027094399954761053,
+        0.0016956383352992393
+      ],
+      "inertia_body_kg_m2": [
+        [
+          1.1008892460245168e-05,
+          -5.522393156057173e-06,
+          2.6280831613764885e-06
+        ],
+        [
+          -5.522393156057173e-06,
+          4.2551955249893956e-05,
+          4.7365945617024135e-07
+        ],
+        [
+          2.6280831613764885e-06,
+          4.7365945617024135e-07,
+          5.0378368505002674e-05
+        ]
+      ]
+    },
+    {
+      "body": "1腿小腿",
+      "before_g": 28.28862,
+      "after_g": 17.039033705147823,
+      "com_shift_mm": 0.04863509221461774,
+      "groups": [
+        "外小腿-5"
+      ],
+      "unweighed_parts": [
+        "part_102"
+      ],
+      "com_body_m": [
+        0.03656721827463728,
+        -0.03847734049371054,
+        -0.0007103098898344638
+      ],
+      "inertia_body_kg_m2": [
+        [
+          1.2842160074945158e-05,
+          1.0820758110860426e-05,
+          -2.2580209616445836e-07
+        ],
+        [
+          1.0820758110860426e-05,
+          1.1739774935152261e-05,
+          2.375968176791317e-07
+        ],
+        [
+          -2.2580209616445836e-07,
+          2.375968176791317e-07,
+          2.4377119288122976e-05
+        ]
+      ]
+    },
+    {
+      "body": "2腿大腿",
+      "before_g": 43.397231,
+      "after_g": 68.07806756681316,
+      "com_shift_mm": 6.105252774068367,
+      "groups": [
+        "大腿杆-2",
+        "小法兰轴承-100",
+        "小法兰轴承-101",
+        "打印联轴器-2"
+      ],
+      "unweighed_parts": [
+        "part_103",
+        "part_104"
+      ],
+      "com_body_m": [
+        0.013041987401226921,
+        -0.009932751791481374,
+        -0.011687465614463984
+      ],
+      "inertia_body_kg_m2": [
+        [
+          2.2283955174513103e-05,
+          1.611113706082486e-05,
+          2.1290388070623994e-06
+        ],
+        [
+          1.611113706082486e-05,
+          3.131867629391757e-05,
+          -1.5810503027179357e-06
+        ],
+        [
+          2.1290388070623994e-06,
+          -1.5810503027179357e-06,
+          5.042319720816818e-05
+        ]
+      ]
+    },
+    {
+      "body": "2腿小腿",
+      "before_g": 61.339484999999996,
+      "after_g": 41.0,
+      "com_shift_mm": 4.660199079256291e-05,
+      "groups": [
+        "内小腿-4"
+      ],
+      "unweighed_parts": [],
+      "com_body_m": [
+        -0.0641568350094102,
+        -0.03883533095174707,
+        -0.0037619210043340345
+      ],
+      "inertia_body_kg_m2": [
+        [
+          2.3291489151920874e-05,
+          -2.3253767683144656e-05,
+          -4.275001217784104e-06
+        ],
+        [
+          -2.3253767683144656e-05,
+          4.762771295571981e-05,
+          -2.588089333634357e-06
+        ],
+        [
+          -4.275001217784104e-06,
+          -2.588089333634357e-06,
+          6.434881336745214e-05
+        ]
+      ]
+    },
+    {
+      "body": "1轮毂电机",
+      "before_g": 106.30308,
+      "after_g": 409.1832287250163,
+      "com_shift_mm": 0.5059836161923952,
+      "groups": [
+        "M3508-1",
+        "大法兰轴承-7"
+      ],
+      "unweighed_parts": [
+        "part_060"
+      ],
+      "com_body_m": [
+        -0.012248804708499176,
+        -0.06353763662377869,
+        0.9952483641090811
+      ],
+      "inertia_body_kg_m2": [
+        [
+          0.00023028103576266186,
+          4.1868587604753863e-08,
+          1.2751049073172484e-09
+        ],
+        [
+          4.1868587604753863e-08,
+          8.732102584964291e-05,
+          2.8751040937478843e-07
+        ],
+        [
+          1.2751049073172484e-09,
+          2.8751040937478843e-07,
+          0.00023069936566416635
+        ]
+      ]
+    },
+    {
+      "body": "1腿轮",
+      "before_g": 56.693997,
+      "after_g": 105.3265954234101,
+      "com_shift_mm": 0.9014594718508779,
+      "groups": [
+        "外购轮联轴器-1",
+        "轮毂含轮胎-1"
+      ],
+      "unweighed_parts": [
+        "part_099"
+      ],
+      "com_body_m": [
+        0.0005963822788427416,
+        0.0006119536856756029,
+        -0.0017664020693099992
+      ],
+      "inertia_body_kg_m2": [
+        [
+          4.045410408846573e-05,
+          -7.768040510065469e-07,
+          2.2746285171134438e-07
+        ],
+        [
+          -7.768040510065469e-07,
+          4.041398892950598e-05,
+          2.317415758217786e-07
+        ],
+        [
+          2.2746285171134438e-07,
+          2.317415758217786e-07,
+          7.507599475867208e-05
+        ]
+      ]
+    },
+    {
+      "body": "3大腿",
+      "before_g": 43.397008,
+      "after_g": 68.07806756681316,
+      "com_shift_mm": 6.105260567258879,
+      "groups": [
+        "大腿杆-73",
+        "小法兰轴承-112",
+        "小法兰轴承-113",
+        "打印联轴器-3"
+      ],
+      "unweighed_parts": [
+        "part_115",
+        "part_116"
+      ],
+      "com_body_m": [
+        0.013041987590993238,
+        0.00993275442254309,
+        -0.0016875060693644437
+      ],
+      "inertia_body_kg_m2": [
+        [
+          2.2283941698434583e-05,
+          -1.6111136167007298e-05,
+          2.129031327094e-06
+        ],
+        [
+          -1.6111136167007298e-05,
+          3.131866460476845e-05,
+          1.5810437324185052e-06
+        ],
+        [
+          2.129031327094e-06,
+          1.5810437324185052e-06,
+          5.0423197520262754e-05
+        ]
+      ]
+    },
+    {
+      "body": "3小腿",
+      "before_g": 61.339452,
+      "after_g": 41.0,
+      "com_shift_mm": 4.6622956788627156e-05,
+      "groups": [
+        "内小腿-62"
+      ],
+      "unweighed_parts": [],
+      "com_body_m": [
+        -0.06415594543901579,
+        0.038836784518803125,
+        -0.00146197580855216
+      ],
+      "inertia_body_kg_m2": [
+        [
+          2.3289703668822765e-05,
+          2.3252843177987033e-05,
+          -4.2752576484598864e-06
+        ],
+        [
+          2.3252843177987033e-05,
+          4.762954102148047e-05,
+          2.5876721626827736e-06
+        ],
+        [
+          -4.2752576484598864e-06,
+          2.5876721626827736e-06,
+          6.434885251810853e-05
+        ]
+      ]
+    },
+    {
+      "body": "4大腿",
+      "before_g": 43.357972000000004,
+      "after_g": 68.03903377394172,
+      "com_shift_mm": 6.12138763081787,
+      "groups": [
+        "大腿杆-77",
+        "小法兰轴承-64",
+        "小法兰轴承-70",
+        "打印联轴器-4"
+      ],
+      "unweighed_parts": [
+        "part_069"
+      ],
+      "com_body_m": [
+        -0.01614867323401362,
+        0.0027094407991485213,
+        -0.006504337484802663
+      ],
+      "inertia_body_kg_m2": [
+        [
+          1.1008906797032583e-05,
+          5.522392936934358e-06,
+          2.628093470183958e-06
+        ],
+        [
+          5.522392936934358e-06,
+          4.255196836357701e-05,
+          -4.736613106350723e-07
+        ],
+        [
+          2.628093470183958e-06,
+          -4.736613106350723e-07,
+          5.03783676312943e-05
+        ]
+      ]
+    },
+    {
+      "body": "4小腿",
+      "before_g": 28.249637,
+      "after_g": 17.0,
+      "com_shift_mm": 4.130956752550502e-05,
+      "groups": [
+        "外小腿-76"
+      ],
+      "unweighed_parts": [],
+      "com_body_m": [
+        0.036651255670501606,
+        0.038565753560858784,
+        -0.0036998266766076204
+      ],
+      "inertia_body_kg_m2": [
+        [
+          1.2783076445752014e-05,
+          -1.0765736767461096e-05,
+          -2.1930386880486446e-07
+        ],
+        [
+          -1.0765736767461096e-05,
+          1.1686309863631788e-05,
+          -2.3075908340585538e-07
+        ],
+        [
+          -2.1930386880486446e-07,
+          -2.3075908340585538e-07,
+          2.4266186031879006e-05
+        ]
+      ]
+    },
+    {
+      "body": "2轮毂电机",
+      "before_g": 106.30292,
+      "after_g": 409.1832287250163,
+      "com_shift_mm": 0.5059782259291661,
+      "groups": [
+        "M3508-2",
+        "大法兰轴承-75"
+      ],
+      "unweighed_parts": [
+        "part_063"
+      ],
+      "com_body_m": [
+        -0.012268014327405454,
+        0.09953654524710273,
+        0.9953703348439884
+      ],
+      "inertia_body_kg_m2": [
+        [
+          0.00023032093768141204,
+          -1.2817481767520206e-07,
+          -1.2335573167888858e-07
+        ],
+        [
+          -1.2817481767520206e-07,
+          8.73210630946611e-05,
+          2.607052421861557e-07
+        ],
+        [
+          -1.2335573167888858e-07,
+          2.607052421861557e-07,
+          0.00023065879305322448
+        ]
+      ]
+    },
+    {
+      "body": "2腿轮",
+      "before_g": 56.694003,
+      "after_g": 105.3265954234101,
+      "com_shift_mm": 0.9014523560841121,
+      "groups": [
+        "外购轮联轴器-2",
+        "轮毂含轮胎-2"
+      ],
+      "unweighed_parts": [
+        "part_114"
+      ],
+      "com_body_m": [
+        0.0006673024543719914,
+        -0.0006824733499081934,
+        -0.007766396116006095
+      ],
+      "inertia_body_kg_m2": [
+        [
+          4.045813646737087e-05,
+          7.766897136207606e-07,
+          2.26156952288608e-07
+        ],
+        [
+          7.766897136207606e-07,
+          4.0409959261299604e-05,
+          -2.3301258244688957e-07
+        ],
+        [
+          2.26156952288608e-07,
+          -2.3301258244688957e-07,
+          7.507599571037047e-05
+        ]
+      ]
+    }
+  ],
+  "unweighed_parts": [
+    {
+      "part_id": "part_055",
+      "mass_g": 0.039033773941732824,
+      "policy": "original geometry density 1200 kg/m3"
+    },
+    {
+      "part_id": "part_060",
+      "mass_g": 0.1832287250162825,
+      "policy": "original geometry density 1200 kg/m3"
+    },
+    {
+      "part_id": "part_063",
+      "mass_g": 0.1832287250162825,
+      "policy": "original geometry density 1200 kg/m3"
+    },
+    {
+      "part_id": "part_069",
+      "mass_g": 0.039033773941732824,
+      "policy": "original geometry density 1200 kg/m3"
+    },
+    {
+      "part_id": "part_079",
+      "mass_g": 6.529942566870242,
+      "policy": "original geometry density 1200 kg/m3"
+    },
+    {
+      "part_id": "part_099",
+      "mass_g": 0.8265954234100877,
+      "policy": "original geometry density 1200 kg/m3"
+    },
+    {
+      "part_id": "part_102",
+      "mass_g": 0.03903370514782142,
+      "policy": "original geometry density 1200 kg/m3"
+    },
+    {
+      "part_id": "part_103",
+      "mass_g": 0.039033783406578135,
+      "policy": "original geometry density 1200 kg/m3"
+    },
+    {
+      "part_id": "part_104",
+      "mass_g": 0.039033783406578135,
+      "policy": "original geometry density 1200 kg/m3"
+    },
+    {
+      "part_id": "part_114",
+      "mass_g": 0.8265954234100877,
+      "policy": "original geometry density 1200 kg/m3"
+    },
+    {
+      "part_id": "part_115",
+      "mass_g": 0.039033783406578135,
+      "policy": "original geometry density 1200 kg/m3"
+    },
+    {
+      "part_id": "part_116",
+      "mass_g": 0.039033783406577045,
+      "policy": "original geometry density 1200 kg/m3"
+    }
+  ],
+  "pending_confirmation": [
+    "两项27g电池固定结构的确切范围及是否被666g总成包含，目前按独立54g分配给侧固定件与立柱。",
+    "内外小腿命名、法兰轴承数量及部件识别来自几何推定。",
+    "达妙板28g、树莓派110g是否包含所示外壳；目前分别作为各自模型区域总成质量使用。",
+    "总成内各零件按体积分配质量，电池和电机内部的实际质量分布仍是近似。",
+    "40个未分配CAD零件未增加几何；其质量可能部分由电机/电池等总成称重涵盖，尚无逐件归属。",
+    "未设置电机转子/减速器等效转动惯量；沿用原模型运动归属和armature，不等于实物辨识。"
+  ],
+  "checks": {
+    "saved_mjcf_compiles": true,
+    "only_inertial_attributes_changed": true,
+    "source_files_unchanged": true,
+    "compiled_mass_com_inertia_match": true,
+    "initial_loop_position_error_m": 9.621091284772731e-10,
+    "fixed_base_rollout_steps": 250,
+    "fixed_base_rollout_seconds": 0.5000000000000003,
+    "finite_rollout_without_mujoco_warnings": true,
+    "dynamic_balance_tested": false
+  },
+  "joint_force_limits": [
+    [
+      -3.5,
+      3.5
+    ],
+    [
+      -10.0,
+      10.0
+    ],
+    [
+      -10.0,
+      10.0
+    ],
+    [
+      -3.5,
+      3.5
+    ],
+    [
+      -10.0,
+      10.0
+    ],
+    [
+      -3.5,
+      3.5
+    ],
+    [
+      -10.0,
+      10.0
+    ],
+    [
+      -3.5,
+      3.5
+    ],
+    [
+      -10.0,
+      10.0
+    ],
+    [
+      -10.0,
+      10.0
+    ]
+  ],
+  "joint_force_limits_enabled": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ]
+}

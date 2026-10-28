@@ -1,0 +1,1242 @@
+{
+  "robot_name": "generated_robot",
+  "coordinate_schema_version": 3,
+  "coordinate_frame": "z_up_x_forward",
+  "links": [
+    {
+      "visuals_explicit": false,
+      "link_id": "link_001",
+      "name": "base_link",
+      "part_ids": [
+        "part_001",
+        "part_006",
+        "part_061",
+        "part_072",
+        "part_074",
+        "part_078",
+        "part_080",
+        "part_081",
+        "part_082",
+        "part_083",
+        "part_086",
+        "part_087",
+        "part_090",
+        "part_105",
+        "part_106",
+        "part_107",
+        "part_108",
+        "part_051",
+        "part_088",
+        "part_109",
+        "part_050",
+        "part_052",
+        "part_079",
+        "part_084",
+        "part_085",
+        "part_089",
+        "part_093",
+        "part_094",
+        "part_095",
+        "part_096",
+        "part_097",
+        "part_098"
+      ],
+      "mass": 2.361386858883028,
+      "inertia": {
+        "ixx": 0.008110026839655051,
+        "iyy": 0.020142756841745983,
+        "izz": 0.021097847418444816,
+        "ixy": -0.0002051638059277467,
+        "ixz": 0.00036300093438197716,
+        "iyz": 0.00000280511329235142
+      },
+      "mass_properties": {
+        "source": "geometry",
+        "mass": 2.361386858883028,
+        "com_xyz_cad": [
+          22.780501420210697,
+          17.179473018416978,
+          1102.337483920464
+        ],
+        "inertia_com_cad": {
+          "ixx": 0.008110026839655051,
+          "iyy": 0.020142756841745983,
+          "izz": 0.021097847418444816,
+          "ixy": -0.0002051638059277467,
+          "ixz": 0.00036300093438197716,
+          "iyz": 0.00000280511329235142
+        },
+        "quality": "exact_mesh",
+        "units": "kg_m2",
+        "volume_m3": 0.001967822382402523
+      },
+      "visual_meshes": [],
+      "collision_meshes": [],
+      "collision": null,
+      "sites": []
+    },
+    {
+      "visuals_explicit": false,
+      "link_id": "link_002",
+      "name": "1腿大腿",
+      "part_ids": [
+        "part_059",
+        "part_058",
+        "part_054",
+        "part_003",
+        "part_053",
+        "part_055"
+      ],
+      "mass": 0.04335776490312689,
+      "inertia": {
+        "ixx": 0.000007727551405014231,
+        "iyy": 0.000027147999209734935,
+        "izz": 0.000021547522178381527,
+        "ixy": -0.0000012256381993578146,
+        "ixz": -0.000002391406147625198,
+        "iyz": -2.2651933989791517e-7
+      },
+      "mass_properties": {
+        "source": "geometry",
+        "mass": 0.04335776490312689,
+        "com_xyz_cad": [
+          -45.39483557809902,
+          -89.5426385699861,
+          1078.186787971311
+        ],
+        "inertia_com_cad": {
+          "ixx": 0.000007727551405014231,
+          "iyy": 0.000027147999209734935,
+          "izz": 0.000021547522178381527,
+          "ixy": -0.0000012256381993578146,
+          "ixz": -0.000002391406147625198,
+          "iyz": -2.2651933989791517e-7
+        },
+        "quality": "exact_mesh",
+        "units": "kg_m2",
+        "volume_m3": 0.000036131470752605744
+      },
+      "visual_meshes": [],
+      "collision_meshes": [],
+      "collision": null,
+      "sites": []
+    },
+    {
+      "visuals_explicit": false,
+      "link_id": "link_003",
+      "name": "1腿小腿",
+      "part_ids": [
+        "part_102",
+        "part_005"
+      ],
+      "mass": 0.028288619514315064,
+      "inertia": {
+        "ixx": 0.000021301282552803906,
+        "iyy": 0.00004043510425787564,
+        "izz": 0.00001947310558735417,
+        "ixy": 3.709331152493337e-7,
+        "ixz": 0.000017944915820485663,
+        "iyz": -3.9030877999197937e-7
+      },
+      "mass_properties": {
+        "source": "geometry",
+        "mass": 0.028288619514315064,
+        "com_xyz_cad": [
+          -47.94884570233106,
+          -102.74434791621373,
+          1032.914825209689
+        ],
+        "inertia_com_cad": {
+          "ixx": 0.000021301282552803906,
+          "iyy": 0.00004043510425787564,
+          "izz": 0.00001947310558735417,
+          "ixy": 3.709331152493337e-7,
+          "ixz": 0.000017944915820485663,
+          "iyz": -3.9030877999197937e-7
+        },
+        "quality": "exact_mesh",
+        "units": "kg_m2",
+        "volume_m3": 0.000023573849595262553
+      },
+      "visual_meshes": [],
+      "collision_meshes": [],
+      "collision": null,
+      "sites": [
+        {
+          "site_id": "closure_001_a_site",
+          "name": "closure_001_a_site",
+          "local_xyz": [
+            72.33302284,
+            -76.11132509499987,
+            -2.900000010000004
+          ],
+          "local_quat_wxyz": [
+            0.7071067811865476,
+            -0.7071067811865475,
+            0,
+            0
+          ],
+          "purpose": "loop_anchor",
+          "source_constraint_id": "closure_001",
+          "source_side": "a"
+        }
+      ]
+    },
+    {
+      "visuals_explicit": false,
+      "link_id": "link_004",
+      "name": "2腿大腿",
+      "part_ids": [
+        "part_002",
+        "part_056",
+        "part_057",
+        "part_101",
+        "part_100",
+        "part_103",
+        "part_104"
+      ],
+      "mass": 0.04339723109284731,
+      "inertia": {
+        "ixx": 0.000012709914837814239,
+        "iyy": 0.000027210604380124315,
+        "izz": 0.000016623829121368045,
+        "ixy": -9.869140567282059e-7,
+        "ixz": 0.000007077379821991589,
+        "iyz": 7.258829455954807e-7
+      },
+      "mass_properties": {
+        "source": "geometry",
+        "mass": 0.04339723109284731,
+        "com_xyz_cad": [
+          45.913501783372226,
+          -83.02078876611642,
+          1073.5933807673603
+        ],
+        "inertia_com_cad": {
+          "ixx": 0.000012709914837814239,
+          "iyy": 0.000027210604380124315,
+          "izz": 0.000016623829121368045,
+          "ixy": -9.869140567282059e-7,
+          "ixz": 0.000007077379821991589,
+          "iyz": 7.258829455954807e-7
+        },
+        "quality": "exact_mesh",
+        "units": "kg_m2",
+        "volume_m3": 0.000036164359244039425
+      },
+      "visual_meshes": [],
+      "collision_meshes": [],
+      "collision": null,
+      "sites": []
+    },
+    {
+      "visuals_explicit": false,
+      "link_id": "link_005",
+      "name": "2腿小腿",
+      "part_ids": [
+        "part_004"
+      ],
+      "mass": 0.06133948514038162,
+      "inertia": {
+        "ixx": 0.00003484606716684945,
+        "iyy": 0.00009627134207790593,
+        "izz": 0.00007125513427611579,
+        "ixy": 0.0000063957714185227135,
+        "ixz": -0.000034789633621319036,
+        "iyz": 0.000003872004185479738
+      },
+      "mass_properties": {
+        "source": "geometry",
+        "mass": 0.06133948514038162,
+        "com_xyz_cad": [
+          13.451428685245569,
+          -88.48859233595493,
+          1010.8545720646249
+        ],
+        "inertia_com_cad": {
+          "ixx": 0.00003484606716684945,
+          "iyy": 0.00009627134207790593,
+          "izz": 0.00007125513427611579,
+          "ixy": 0.0000063957714185227135,
+          "ixz": -0.000034789633621319036,
+          "iyz": 0.000003872004185479738
+        },
+        "quality": "exact_mesh",
+        "units": "kg_m2",
+        "volume_m3": 0.000051116237616984685
+      },
+      "visual_meshes": [],
+      "collision_meshes": [],
+      "collision": null,
+      "sites": [
+        {
+          "site_id": "closure_001_b_site",
+          "name": "closure_001_b_site",
+          "local_xyz": [
+            -89.82470445999999,
+            -54.373913504999905,
+            8.299999989999986
+          ],
+          "local_quat_wxyz": [
+            0.7071067811865476,
+            -0.7071067811865475,
+            0,
+            0
+          ],
+          "purpose": "loop_anchor",
+          "source_constraint_id": "closure_001",
+          "source_side": "b"
+        }
+      ]
+    },
+    {
+      "visuals_explicit": false,
+      "link_id": "link_006",
+      "name": "1轮毂电机",
+      "part_ids": [
+        "part_007",
+        "part_008",
+        "part_009",
+        "part_010",
+        "part_011",
+        "part_032",
+        "part_033",
+        "part_034",
+        "part_035",
+        "part_036",
+        "part_037",
+        "part_038",
+        "part_039",
+        "part_040",
+        "part_041",
+        "part_042",
+        "part_043",
+        "part_044",
+        "part_045",
+        "part_046",
+        "part_047",
+        "part_048",
+        "part_060"
+      ],
+      "mass": 0.10630308104081092,
+      "inertia": {
+        "ixx": 0.00005834882249277632,
+        "iyy": 0.00002261696504711093,
+        "izz": 0.000058458944984067913,
+        "ixy": 9.258543503421142e-9,
+        "ixz": 3.4168782843398367e-10,
+        "iyz": 7.198541868996178e-8
+      },
+      "mass_properties": {
+        "source": "geometry",
+        "mass": 0.10630308104081092,
+        "com_xyz_cad": [
+          -12.249237008831702,
+          -63.03165373576543,
+          995.2474597092983
+        ],
+        "inertia_com_cad": {
+          "ixx": 0.00005834882249277632,
+          "iyy": 0.00002261696504711093,
+          "izz": 0.000058458944984067913,
+          "ixy": 9.258543503421142e-9,
+          "ixz": 3.4168782843398367e-10,
+          "iyz": 7.198541868996178e-8
+        },
+        "quality": "exact_mesh",
+        "units": "kg_m2",
+        "volume_m3": 0.00008858590086734243
+      },
+      "visual_meshes": [],
+      "collision_meshes": [],
+      "collision": null,
+      "sites": []
+    },
+    {
+      "visuals_explicit": false,
+      "link_id": "link_007",
+      "name": "1腿轮",
+      "part_ids": [
+        "part_049",
+        "part_091",
+        "part_092",
+        "part_099"
+      ],
+      "mass": 0.05669399745152531,
+      "inertia": {
+        "ixx": 0.000024979608239760356,
+        "iyy": 0.000046620220840580405,
+        "izz": 0.00002496586788031821,
+        "ixy": -1.0059970426640347e-7,
+        "ixz": -2.9069604124934486e-7,
+        "iyz": -1.0225392240190218e-7
+      },
+      "mass_properties": {
+        "source": "geometry",
+        "mass": 0.05669399745152531,
+        "com_xyz_cad": [
+          -11.852632094731996,
+          -119.2219447379447,
+          995.6899539444188
+        ],
+        "inertia_com_cad": {
+          "ixx": 0.000024979608239760356,
+          "iyy": 0.000046620220840580405,
+          "izz": 0.00002496586788031821,
+          "ixy": -1.0059970426640347e-7,
+          "ixz": -2.9069604124934486e-7,
+          "iyz": -1.0225392240190218e-7
+        },
+        "quality": "exact_mesh",
+        "units": "kg_m2",
+        "volume_m3": 0.00004724499787627109
+      },
+      "visual_meshes": [],
+      "collision_meshes": [],
+      "collision": null,
+      "sites": []
+    },
+    {
+      "visuals_explicit": false,
+      "link_id": "link_008",
+      "name": "3大腿",
+      "part_ids": [
+        "part_067",
+        "part_068",
+        "part_073",
+        "part_113",
+        "part_112",
+        "part_115",
+        "part_116"
+      ],
+      "mass": 0.043397007975905885,
+      "inertia": {
+        "ixx": 0.000012709839379414407,
+        "iyy": 0.000027210457657398746,
+        "izz": 0.000016623733287371887,
+        "ixy": 9.869083761518498e-7,
+        "ixz": 0.000007077341999365383,
+        "iyz": -7.258780501196008e-7
+      },
+      "mass_properties": {
+        "source": "geometry",
+        "mass": 0.043397007975905885,
+        "com_xyz_cad": [
+          45.91349647854037,
+          119.01967498806613,
+          1073.593382644651
+        ],
+        "inertia_com_cad": {
+          "ixx": 0.000012709839379414407,
+          "iyy": 0.000027210457657398746,
+          "izz": 0.000016623733287371887,
+          "ixy": 9.869083761518498e-7,
+          "ixz": 0.000007077341999365383,
+          "iyz": -7.258780501196008e-7
+        },
+        "quality": "exact_mesh",
+        "units": "kg_m2",
+        "volume_m3": 0.0000361641733132549
+      },
+      "visual_meshes": [],
+      "collision_meshes": [],
+      "collision": null,
+      "sites": []
+    },
+    {
+      "visuals_explicit": false,
+      "link_id": "link_009",
+      "name": "3小腿",
+      "part_ids": [
+        "part_062"
+      ],
+      "mass": 0.0613394515997794,
+      "inertia": {
+        "ixx": 0.00003484337273859753,
+        "iyy": 0.00009627133388535825,
+        "izz": 0.0000712578189383193,
+        "ixy": -0.000006396150970005328,
+        "ixz": -0.00003478822423123299,
+        "iyz": -0.0000038713772814824555
+      },
+      "mass_properties": {
+        "source": "geometry",
+        "mass": 0.0613394515997794,
+        "com_xyz_cad": [
+          13.452307052279538,
+          124.48744977292418,
+          1010.8531128589922
+        ],
+        "inertia_com_cad": {
+          "ixx": 0.00003484337273859753,
+          "iyy": 0.00009627133388535825,
+          "izz": 0.0000712578189383193,
+          "ixy": -0.000006396150970005328,
+          "ixz": -0.00003478822423123299,
+          "iyz": -0.0000038713772814824555
+        },
+        "quality": "exact_mesh",
+        "units": "kg_m2",
+        "volume_m3": 0.000051116209666482835
+      },
+      "visual_meshes": [],
+      "collision_meshes": [],
+      "collision": null,
+      "sites": [
+        {
+          "site_id": "closure_002_a_site",
+          "name": "closure_002_a_site",
+          "local_xyz": [
+            -89.82470445999999,
+            54.373913504999905,
+            12.799999989999986
+          ],
+          "local_quat_wxyz": [
+            0.7071067811865476,
+            0.7071067811865475,
+            0,
+            0
+          ],
+          "purpose": "loop_anchor",
+          "source_constraint_id": "closure_002",
+          "source_side": "a"
+        }
+      ]
+    },
+    {
+      "visuals_explicit": false,
+      "link_id": "link_010",
+      "name": "4大腿",
+      "part_ids": [
+        "part_066",
+        "part_065",
+        "part_077",
+        "part_064",
+        "part_070",
+        "part_069"
+      ],
+      "mass": 0.04335797247349565,
+      "inertia": {
+        "ixx": 0.000007727596974598712,
+        "iyy": 0.00002714813977090923,
+        "izz": 0.000021547638313853843,
+        "ixy": 0.0000012256432221770435,
+        "ixz": -0.0000023914186081787873,
+        "iyz": 2.2652028951554299e-7
+      },
+      "mass_properties": {
+        "source": "geometry",
+        "mass": 0.04335797247349565,
+        "com_xyz_cad": [
+          -45.394844633441906,
+          125.54158964059047,
+          1078.186786126348
+        ],
+        "inertia_com_cad": {
+          "ixx": 0.000007727596974598712,
+          "iyy": 0.00002714813977090923,
+          "izz": 0.000021547638313853843,
+          "ixy": 0.0000012256432221770435,
+          "ixz": -0.0000023914186081787873,
+          "iyz": 2.2652028951554299e-7
+        },
+        "quality": "exact_mesh",
+        "units": "kg_m2",
+        "volume_m3": 0.00003613164372791304
+      },
+      "visual_meshes": [],
+      "collision_meshes": [],
+      "collision": null,
+      "sites": []
+    },
+    {
+      "visuals_explicit": false,
+      "link_id": "link_011",
+      "name": "4小腿",
+      "part_ids": [
+        "part_076"
+      ],
+      "mass": 0.028249637330501697,
+      "inertia": {
+        "ixx": 0.000021242196929303533,
+        "iyy": 0.000040324176719731834,
+        "izz": 0.000019419646550847222,
+        "ixy": -3.644272222798736e-7,
+        "ixz": 0.000017889893719526246,
+        "iyz": 3.834629638345671e-7
+      },
+      "mass_properties": {
+        "source": "geometry",
+        "mass": 0.028249637330501697,
+        "com_xyz_cad": [
+          -47.89819842777282,
+          138.7495982972037,
+          1032.8615468226667
+        ],
+        "inertia_com_cad": {
+          "ixx": 0.000021242196929303533,
+          "iyy": 0.000040324176719731834,
+          "izz": 0.000019419646550847222,
+          "ixy": -3.644272222798736e-7,
+          "ixz": 0.000017889893719526246,
+          "iyz": 3.834629638345671e-7
+        },
+        "quality": "exact_mesh",
+        "units": "kg_m2",
+        "volume_m3": 0.000023541364442084747
+      },
+      "visual_meshes": [],
+      "collision_meshes": [],
+      "collision": null,
+      "sites": [
+        {
+          "site_id": "closure_002_b_site",
+          "name": "closure_002_b_site",
+          "local_xyz": [
+            72.33302284,
+            76.11132509499987,
+            -3.700000010000001
+          ],
+          "local_quat_wxyz": [
+            0.7071067811865476,
+            0.7071067811865475,
+            0,
+            0
+          ],
+          "purpose": "loop_anchor",
+          "source_constraint_id": "closure_002",
+          "source_side": "b"
+        }
+      ]
+    },
+    {
+      "visuals_explicit": false,
+      "link_id": "link_012",
+      "name": "2轮毂电机",
+      "part_ids": [
+        "part_063",
+        "part_075",
+        "part_117",
+        "part_118",
+        "part_119",
+        "part_120",
+        "part_141",
+        "part_142",
+        "part_143",
+        "part_144",
+        "part_145",
+        "part_146",
+        "part_147",
+        "part_148",
+        "part_150",
+        "part_151",
+        "part_152",
+        "part_153",
+        "part_154",
+        "part_155",
+        "part_156",
+        "part_157",
+        "part_149"
+      ],
+      "mass": 0.10630291961221676,
+      "inertia": {
+        "ixx": 0.00005835925018207312,
+        "iyy": 0.000022616935652336017,
+        "izz": 0.000058448182591970284,
+        "ixy": -3.092791394562465e-8,
+        "ixz": -3.2475380764878944e-8,
+        "iyz": 6.56588675279106e-8
+      },
+      "mass_properties": {
+        "source": "geometry",
+        "mass": 0.10630291961221676,
+        "com_xyz_cad": [
+          -12.268695569783507,
+          99.0305683641027,
+          995.3710563162547
+        ],
+        "inertia_com_cad": {
+          "ixx": 0.00005835925018207312,
+          "iyy": 0.000022616935652336017,
+          "izz": 0.000058448182591970284,
+          "ixy": -3.092791394562465e-8,
+          "ixz": -3.2475380764878944e-8,
+          "iyz": 6.56588675279106e-8
+        },
+        "quality": "exact_mesh",
+        "units": "kg_m2",
+        "volume_m3": 0.00008858576634351396
+      },
+      "visual_meshes": [],
+      "collision_meshes": [],
+      "collision": null,
+      "sites": []
+    },
+    {
+      "visuals_explicit": false,
+      "link_id": "link_013",
+      "name": "2腿轮",
+      "part_ids": [
+        "part_071",
+        "part_110",
+        "part_111",
+        "part_114"
+      ],
+      "mass": 0.05669400309630406,
+      "inertia": {
+        "ixx": 0.000024982318554479665,
+        "iyy": 0.00004662021653001296,
+        "izz": 0.00002496315281696719,
+        "ixy": 9.978264383032742e-8,
+        "ixz": -2.906193644855246e-7,
+        "iyz": 1.03048782528004e-7
+      },
+      "mass_properties": {
+        "source": "geometry",
+        "mass": 0.05669400309630406,
+        "com_xyz_cad": [
+          -11.851094472412605,
+          155.22086035153924,
+          995.6884589131804
+        ],
+        "inertia_com_cad": {
+          "ixx": 0.000024982318554479665,
+          "iyy": 0.00004662021653001296,
+          "izz": 0.00002496315281696719,
+          "ixy": 9.978264383032742e-8,
+          "ixz": -2.906193644855246e-7,
+          "iyz": 1.03048782528004e-7
+        },
+        "quality": "exact_mesh",
+        "units": "kg_m2",
+        "volume_m3": 0.000047245002580253386
+      },
+      "visual_meshes": [],
+      "collision_meshes": [],
+      "collision": null,
+      "sites": []
+    }
+  ],
+  "joints": [
+    {
+      "joint_id": "1腿大腿_joint",
+      "name": "1腿大腿_joint",
+      "type": "revolute",
+      "parent": "base_link",
+      "child": "1腿大腿",
+      "origin": {
+        "xyz": [
+          -35.26530847,
+          -88.250541685,
+          1079.857700995
+        ],
+        "rpy": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "limit": {
+        "lower": -1.5707963267948966,
+        "upper": 1.5707963267948966,
+        "effort": 3.5,
+        "velocity": 5
+      },
+      "actuation": "position",
+      "frame_orientation_mode": "axis_aligned"
+    },
+    {
+      "joint_id": "1腿小腿_joint",
+      "name": "1腿小腿_joint",
+      "type": "revolute",
+      "parent": "1腿大腿",
+      "child": "1腿小腿",
+      "origin": {
+        "xyz": [
+          -84.54946378,
+          -103.45054169,
+          1071.427277785
+        ],
+        "rpy": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "limit": {
+        "lower": -1.57,
+        "upper": 1.57,
+        "effort": 10,
+        "velocity": 5
+      },
+      "actuation": "passive",
+      "frame_orientation_mode": "axis_aligned"
+    },
+    {
+      "joint_id": "2腿大腿_joint",
+      "name": "2腿大腿_joint",
+      "type": "revolute",
+      "parent": "base_link",
+      "child": "2腿大腿",
+      "origin": {
+        "xyz": [
+          37.73469153,
+          -94.30054168499996,
+          1079.857700995
+        ],
+        "rpy": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "limit": {
+        "lower": -1.5707963267948966,
+        "upper": 1.5707963267948966,
+        "effort": 3.5,
+        "velocity": 5
+      },
+      "actuation": "position",
+      "frame_orientation_mode": "axis_aligned"
+    },
+    {
+      "joint_id": "2腿小腿_joint",
+      "name": "2腿小腿_joint",
+      "type": "revolute",
+      "parent": "2腿大腿",
+      "child": "2腿小腿",
+      "origin": {
+        "xyz": [
+          77.60826352,
+          -92.25054169,
+          1049.689866195
+        ],
+        "rpy": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "limit": {
+        "lower": -1.57,
+        "upper": 1.57,
+        "effort": 10,
+        "velocity": 5
+      },
+      "actuation": "passive",
+      "frame_orientation_mode": "axis_aligned"
+    },
+    {
+      "joint_id": "1轮毂电机_joint",
+      "name": "1轮毂电机_joint",
+      "type": "fixed",
+      "parent": "1腿小腿",
+      "child": "1轮毂电机",
+      "origin": {
+        "xyz": [
+          0,
+          0,
+          0
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "limit": {
+        "lower": -1.57,
+        "upper": 1.57,
+        "effort": 10,
+        "velocity": 5
+      },
+      "actuation": "auto",
+      "frame_orientation_mode": "axis_aligned"
+    },
+    {
+      "joint_id": "1腿轮_joint",
+      "name": "1腿轮_joint",
+      "type": "continuous",
+      "parent": "1轮毂电机",
+      "child": "1腿轮",
+      "origin": {
+        "xyz": [
+          -12.21644094,
+          -120.15054168500009,
+          995.3159526949999
+        ],
+        "rpy": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "limit": {
+        "lower": -17453.275066650775,
+        "upper": 17453.275066650775,
+        "effort": 10,
+        "velocity": 5
+      },
+      "actuation": "position",
+      "frame_orientation_mode": "axis_aligned"
+    },
+    {
+      "joint_id": "3大腿_joint",
+      "name": "3大腿_joint",
+      "type": "revolute",
+      "parent": "base_link",
+      "child": "3大腿",
+      "origin": {
+        "xyz": [
+          37.73469153,
+          120.29945831499995,
+          1079.857700995
+        ],
+        "rpy": [
+          -1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limit": {
+        "lower": -1.5707963267948966,
+        "upper": 1.5707963267948966,
+        "effort": 3.5,
+        "velocity": 5
+      },
+      "actuation": "position",
+      "frame_orientation_mode": "axis_aligned"
+    },
+    {
+      "joint_id": "3小腿_joint",
+      "name": "3小腿_joint",
+      "type": "revolute",
+      "parent": "3大腿",
+      "child": "3小腿",
+      "origin": {
+        "xyz": [
+          77.60826352,
+          125.94945832,
+          1049.689866195
+        ],
+        "rpy": [
+          -1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limit": {
+        "lower": -1.57,
+        "upper": 1.57,
+        "effort": 10,
+        "velocity": 5
+      },
+      "actuation": "passive",
+      "frame_orientation_mode": "axis_aligned"
+    },
+    {
+      "joint_id": "4大腿_joint",
+      "name": "4大腿_joint",
+      "type": "revolute",
+      "parent": "base_link",
+      "child": "4大腿",
+      "origin": {
+        "xyz": [
+          -35.26530847,
+          132.44945832,
+          1079.857700995
+        ],
+        "rpy": [
+          -1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limit": {
+        "lower": -1.5707963267948966,
+        "upper": 1.5707963267948966,
+        "effort": 3.5,
+        "velocity": 5
+      },
+      "actuation": "position",
+      "frame_orientation_mode": "axis_aligned"
+    },
+    {
+      "joint_id": "4小腿_joint",
+      "name": "4小腿_joint",
+      "type": "revolute",
+      "parent": "4大腿",
+      "child": "4小腿",
+      "origin": {
+        "xyz": [
+          -84.54946378,
+          142.44945832,
+          1071.427277785
+        ],
+        "rpy": [
+          -1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limit": {
+        "lower": -1.57,
+        "upper": 1.57,
+        "effort": 10,
+        "velocity": 5
+      },
+      "actuation": "passive",
+      "frame_orientation_mode": "axis_aligned"
+    },
+    {
+      "joint_id": "2轮毂电机_joint",
+      "name": "2轮毂电机_joint",
+      "type": "fixed",
+      "parent": "4小腿",
+      "child": "2轮毂电机",
+      "origin": {
+        "xyz": [
+          0,
+          0,
+          0
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "limit": {
+        "lower": -1.57,
+        "upper": 1.57,
+        "effort": 10,
+        "velocity": 5
+      },
+      "actuation": "auto",
+      "frame_orientation_mode": "axis_aligned"
+    },
+    {
+      "joint_id": "2腿轮_joint",
+      "name": "2腿轮_joint",
+      "type": "continuous",
+      "parent": "2轮毂电机",
+      "child": "2腿轮",
+      "origin": {
+        "xyz": [
+          -12.28614864,
+          162.14945831,
+          995.2442530649998
+        ],
+        "rpy": [
+          -1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limit": {
+        "lower": -17453.275066650775,
+        "upper": 17453.275066650775,
+        "effort": 10,
+        "velocity": 5
+      },
+      "actuation": "position",
+      "frame_orientation_mode": "axis_aligned"
+    }
+  ],
+  "base_origin_mode": "cad_original",
+  "base_origin_xyz": [
+    1.234695429999988,
+    17.9994278,
+    1120.107702735
+  ],
+  "loop_constraints": [
+    {
+      "id": "closure_001",
+      "name": "closure_001",
+      "type": "connect",
+      "link_a": "1腿小腿",
+      "link_b": "2腿小腿",
+      "anchor_a": [
+        -12.21644094,
+        -100.55054168,
+        995.31595269
+      ],
+      "anchor_b": [
+        -12.21644094,
+        -100.55054168,
+        995.31595269
+      ],
+      "anchor_mode": "candidate",
+      "anchor_part_id": "part_004",
+      "anchor_link": "2腿小腿",
+      "anchor_axis": [
+        0,
+        1,
+        0
+      ],
+      "anchor_source_id": "geometry_part_004_cylinder_surface_part_004_primitive_1_cylinder_9",
+      "site_a": "closure_001_a_site",
+      "site_b": "closure_001_b_site"
+    },
+    {
+      "id": "closure_002",
+      "name": "closure_002",
+      "type": "connect",
+      "link_a": "3小腿",
+      "link_b": "4小腿",
+      "anchor_a": [
+        -12.21644094,
+        138.74945831,
+        995.31595269
+      ],
+      "anchor_b": [
+        -12.21644094,
+        138.74945831,
+        995.31595269
+      ],
+      "anchor_mode": "candidate",
+      "anchor_part_id": "part_076",
+      "anchor_link": "4小腿",
+      "anchor_axis": [
+        0,
+        -1,
+        0
+      ],
+      "anchor_source_id": "geometry_part_076_cylinder_surface_part_076_primitive_1_cylinder_8",
+      "site_a": "closure_002_a_site",
+      "site_b": "closure_002_b_site"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "mechanism_closure_001",
+      "kind": "five_bar",
+      "links": [
+        "1腿大腿",
+        "1腿小腿",
+        "2腿大腿",
+        "2腿小腿",
+        "base_link"
+      ],
+      "joints": [
+        "1腿小腿_joint",
+        "1腿大腿_joint",
+        "2腿大腿_joint",
+        "2腿小腿_joint"
+      ],
+      "constraints": [
+        "closure_001"
+      ],
+      "actuated_joints": [
+        "1腿大腿_joint",
+        "2腿大腿_joint"
+      ],
+      "passive_joints": [
+        "1腿小腿_joint",
+        "2腿小腿_joint"
+      ],
+      "dof": 2,
+      "cycle_count": 1,
+      "diagnostics": {
+        "constraint_rank_estimate": 2,
+        "movable_joint_count": 4,
+        "grouped": false
+      }
+    },
+    {
+      "id": "mechanism_closure_002",
+      "kind": "five_bar",
+      "links": [
+        "3大腿",
+        "3小腿",
+        "4大腿",
+        "4小腿",
+        "base_link"
+      ],
+      "joints": [
+        "3小腿_joint",
+        "3大腿_joint",
+        "4大腿_joint",
+        "4小腿_joint"
+      ],
+      "constraints": [
+        "closure_002"
+      ],
+      "actuated_joints": [
+        "3大腿_joint",
+        "4大腿_joint"
+      ],
+      "passive_joints": [
+        "3小腿_joint",
+        "4小腿_joint"
+      ],
+      "dof": 2,
+      "cycle_count": 1,
+      "diagnostics": {
+        "constraint_rank_estimate": 2,
+        "movable_joint_count": 4,
+        "grouped": false
+      }
+    }
+  ]
+}

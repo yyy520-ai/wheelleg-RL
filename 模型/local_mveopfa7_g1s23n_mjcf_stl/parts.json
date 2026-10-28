@@ -1,0 +1,5523 @@
+{
+  "job_id": "local_mveopfa7_g1s23n",
+  "source_file": "wheelleg_assembly.step",
+  "coordinate_schema_version": 3,
+  "coordinate_frame": "z_up_x_forward",
+  "parts": [
+    {
+      "part_id": "part_001",
+      "name": "solid_001",
+      "mesh_file": "meshes/part_001_solid_001.stl",
+      "bbox": {
+        "min": [
+          -138.76530457,
+          -67.00054168,
+          1046.8577013
+        ],
+        "max": [
+          141.23469543,
+          102.99945832,
+          1049.85770083
+        ]
+      },
+      "volume_estimate": 142050.31967403574,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_001"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "geometry_hint_file": "geometry/part_001.json"
+    },
+    {
+      "part_id": "part_002",
+      "name": "solid_002",
+      "mesh_file": "meshes/part_002_solid_002.stl",
+      "bbox": {
+        "min": [
+          10.99024487,
+          -84.30059051,
+          1035.86359024
+        ],
+        "max": [
+          91.5114212,
+          -76.10051727,
+          1106.60214616
+        ]
+      },
+      "volume_estimate": 23386.967473023393,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_002"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_003",
+      "name": "solid_003",
+      "mesh_file": "meshes/part_003_solid_003.stl",
+      "bbox": {
+        "min": [
+          -98.34902954,
+          -96.45049286,
+          1052.9370289
+        ],
+        "max": [
+          -8.65186501,
+          -88.25054168,
+          1106.47114563
+        ]
+      },
+      "volume_estimate": 23386.620358690598,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_003"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_004",
+      "name": "solid_004",
+      "mesh_file": "meshes/part_004_solid_004.stl",
+      "bbox": {
+        "min": [
+          -36.9295845,
+          -103.55059051,
+          970.60280609
+        ],
+        "max": [
+          91.44762421,
+          -64.55059051,
+          1063.52922632
+        ]
+      },
+      "volume_estimate": 51116.2376169855,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_004"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_005",
+      "name": "solid_005",
+      "mesh_file": "meshes/part_005_solid_005.stl",
+      "bbox": {
+        "min": [
+          -97.04541779,
+          -107.1505661,
+          973.32307435
+        ],
+        "max": [
+          9.77643585,
+          -98.45049286,
+          1083.92323114
+        ]
+      },
+      "volume_estimate": 23541.321506694734,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_005"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_006",
+      "name": "solid_006",
+      "mesh_file": "meshes/part_006_solid_006.stl",
+      "bbox": {
+        "min": [
+          -56.26530838,
+          -90.30059051,
+          1058.85770096
+        ],
+        "max": [
+          -14.26530838,
+          1.19940949,
+          1100.85770036
+        ]
+      },
+      "volume_estimate": 87869.96897284681,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_006"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_007",
+      "name": "solid_007",
+      "mesh_file": "meshes/part_007_solid_007.stl",
+      "bbox": {
+        "min": [
+          -31.87002563,
+          -105.05059051,
+          975.66236879
+        ],
+        "max": [
+          7.4371438,
+          -98.05059051,
+          1014.96953584
+        ]
+      },
+      "volume_estimate": 3977.994430435839,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_007"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_008",
+      "name": "solid_008",
+      "mesh_file": "meshes/part_008_solid_008.stl",
+      "bbox": {
+        "min": [
+          2.71102905,
+          -50.35051727,
+          997.48125077
+        ],
+        "max": [
+          4.62915134,
+          -48.05059051,
+          999.98604203
+        ]
+      },
+      "volume_estimate": 4.048745288018495,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_008"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_009",
+      "name": "solid_009",
+      "mesh_file": "meshes/part_009_solid_009.stl",
+      "bbox": {
+        "min": [
+          -0.84494156,
+          -50.35051727,
+          1004.64749528
+        ],
+        "max": [
+          1.07318068,
+          -48.05059051,
+          1007.15228653
+        ]
+      },
+      "volume_estimate": 4.048747266818113,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_009"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_010",
+      "name": "solid_010",
+      "mesh_file": "meshes/part_010_solid_010.stl",
+      "bbox": {
+        "min": [
+          0.93304366,
+          -50.35051727,
+          1001.06437303
+        ],
+        "max": [
+          2.85116577,
+          -48.05059051,
+          1003.56916429
+        ]
+      },
+      "volume_estimate": 4.048745389225393,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_010"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_011",
+      "name": "solid_011",
+      "mesh_file": "meshes/part_011_solid_011.stl",
+      "bbox": {
+        "min": [
+          -14.41209412,
+          -51.20049286,
+          1006.52698518
+        ],
+        "max": [
+          -1.37476325,
+          -46.95049286,
+          1015.05297852
+        ]
+      },
+      "volume_estimate": 225.24204500077823,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_011"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "geometry_hint_file": "geometry/part_011.json"
+    },
+    {
+      "part_id": "part_012",
+      "name": "solid_012",
+      "mesh_file": "meshes/part_012_solid_012.stl",
+      "bbox": {
+        "min": [
+          -2.8392415,
+          -50.45049286,
+          1003.89422989
+        ],
+        "max": [
+          87.45001984,
+          -47.95049286,
+          1049.77710868
+        ]
+      },
+      "volume_estimate": 464.79141086836836,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_012"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_013",
+      "name": "solid_013",
+      "mesh_file": "meshes/part_013_solid_013.stl",
+      "bbox": {
+        "min": [
+          -1.06125629,
+          -50.45049286,
+          1000.31110765
+        ],
+        "max": [
+          89.22800446,
+          -47.95049286,
+          1046.19398595
+        ]
+      },
+      "volume_estimate": 464.7916206020879,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_013"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_014",
+      "name": "solid_014",
+      "mesh_file": "meshes/part_014_solid_014.stl",
+      "bbox": {
+        "min": [
+          0.71672899,
+          -50.45049286,
+          996.72798157
+        ],
+        "max": [
+          91.00598907,
+          -47.95049286,
+          1042.61086369
+        ]
+      },
+      "volume_estimate": 464.79165673200464,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_014"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_015",
+      "name": "surface_shell_015",
+      "mesh_file": "meshes/part_015_surface_shell_015.stl",
+      "bbox": {
+        "min": [
+          82.68334198,
+          -51.65166474,
+          1038.62495613
+        ],
+        "max": [
+          93.30872345,
+          -46.74944306,
+          1051.69624902
+        ]
+      },
+      "volume_estimate": 179.87378842260745,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_015"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "geometry_hint_file": "geometry/part_015.json"
+    },
+    {
+      "part_id": "part_016",
+      "name": "surface_shell_016",
+      "mesh_file": "meshes/part_016_surface_shell_016.stl",
+      "bbox": {
+        "min": [
+          93.28438568,
+          -49.07549286,
+          1050.68009092
+        ],
+        "max": [
+          96.95678711,
+          -48.13335418,
+          1053.20774199
+        ]
+      },
+      "volume_estimate": 322.85543500404117,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_016"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_017",
+      "name": "surface_shell_017",
+      "mesh_file": "meshes/part_017_surface_shell_017.stl",
+      "bbox": {
+        "min": [
+          92.79901886,
+          -49.07549286,
+          1051.65824224
+        ],
+        "max": [
+          96.74723816,
+          -48.13335418,
+          1054.00026156
+        ]
+      },
+      "volume_estimate": 1138.5093203435083,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_017"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_018",
+      "name": "surface_shell_018",
+      "mesh_file": "meshes/part_018_surface_shell_018.stl",
+      "bbox": {
+        "min": [
+          87.76903534,
+          -50.44927216,
+          1040.20006181
+        ],
+        "max": [
+          93.67111206,
+          -47.95171356,
+          1044.7953434
+        ]
+      },
+      "volume_estimate": 75.19399083660248,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_018"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_019",
+      "name": "surface_shell_019",
+      "mesh_file": "meshes/part_019_surface_shell_019.stl",
+      "bbox": {
+        "min": [
+          95.91049194,
+          -50.2677536,
+          1045.38777734
+        ],
+        "max": [
+          99.85871124,
+          -49.32549286,
+          1047.73209955
+        ]
+      },
+      "volume_estimate": 290.2914850800554,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_019"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_020",
+      "name": "surface_shell_020",
+      "mesh_file": "meshes/part_020_surface_shell_020.stl",
+      "bbox": {
+        "min": [
+          96.39585876,
+          -50.2677536,
+          1044.40962602
+        ],
+        "max": [
+          100.06752014,
+          -49.32549286,
+          1046.93727684
+        ]
+      },
+      "volume_estimate": 1109.0584259403402,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_020"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_021",
+      "name": "surface_shell_021",
+      "mesh_file": "meshes/part_021_surface_shell_021.stl",
+      "bbox": {
+        "min": [
+          92.79901886,
+          -50.2677536,
+          1051.65824224
+        ],
+        "max": [
+          96.74723816,
+          -49.32549286,
+          1054.00256419
+        ]
+      },
+      "volume_estimate": 1015.1006569021545,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_021"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_022",
+      "name": "surface_shell_022",
+      "mesh_file": "meshes/part_022_surface_shell_022.stl",
+      "bbox": {
+        "min": [
+          95.91049194,
+          -49.07549286,
+          1045.38777734
+        ],
+        "max": [
+          99.85871124,
+          -48.13335418,
+          1047.72979641
+        ]
+      },
+      "volume_estimate": 350.82134438753906,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_022"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_023",
+      "name": "surface_shell_023",
+      "mesh_file": "meshes/part_023_surface_shell_023.stl",
+      "bbox": {
+        "min": [
+          93.28438568,
+          -50.2677536,
+          1050.68009092
+        ],
+        "max": [
+          96.95603943,
+          -49.32549286,
+          1053.20774199
+        ]
+      },
+      "volume_estimate": 318.26265732447786,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_023"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_024",
+      "name": "surface_shell_024",
+      "mesh_file": "meshes/part_024_surface_shell_024.stl",
+      "bbox": {
+        "min": [
+          84.65756226,
+          -50.44927216,
+          1046.4705267
+        ],
+        "max": [
+          90.55963135,
+          -47.95171356,
+          1051.06580879
+        ]
+      },
+      "volume_estimate": 75.19178509863751,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_024"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_025",
+      "name": "surface_shell_025",
+      "mesh_file": "meshes/part_025_surface_shell_025.stl",
+      "bbox": {
+        "min": [
+          94.35475159,
+          -49.07549286,
+          1048.52300931
+        ],
+        "max": [
+          98.30297089,
+          -48.13335418,
+          1050.86502934
+        ]
+      },
+      "volume_estimate": 349.8393980680687,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_025"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_026",
+      "name": "surface_shell_026",
+      "mesh_file": "meshes/part_026_surface_shell_026.stl",
+      "bbox": {
+        "min": [
+          94.35475159,
+          -50.2677536,
+          1048.52300931
+        ],
+        "max": [
+          98.30297089,
+          -49.32549286,
+          1050.86733199
+        ]
+      },
+      "volume_estimate": 291.2764994323326,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_026"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_027",
+      "name": "surface_shell_027",
+      "mesh_file": "meshes/part_027_surface_shell_027.stl",
+      "bbox": {
+        "min": [
+          94.84012604,
+          -49.07549286,
+          1047.54485799
+        ],
+        "max": [
+          98.50802612,
+          -48.13335418,
+          1050.07250977
+        ]
+      },
+      "volume_estimate": 321.87483729146527,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_027"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_028",
+      "name": "surface_shell_028",
+      "mesh_file": "meshes/part_028_surface_shell_028.stl",
+      "bbox": {
+        "min": [
+          86.21330261,
+          -50.44927216,
+          1043.33529377
+        ],
+        "max": [
+          92.1153717,
+          -47.95171356,
+          1047.93057633
+        ]
+      },
+      "volume_estimate": 75.23286682129849,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_028"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_029",
+      "name": "surface_shell_029",
+      "mesh_file": "meshes/part_029_surface_shell_029.stl",
+      "bbox": {
+        "min": [
+          96.39585876,
+          -49.07549286,
+          1044.40962602
+        ],
+        "max": [
+          100.06375885,
+          -48.13335418,
+          1046.93727684
+        ]
+      },
+      "volume_estimate": 1044.5683762028955,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_029"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_030",
+      "name": "surface_shell_030",
+      "mesh_file": "meshes/part_030_surface_shell_030.stl",
+      "bbox": {
+        "min": [
+          94.84012604,
+          -50.2677536,
+          1047.54485799
+        ],
+        "max": [
+          98.51177979,
+          -49.32549286,
+          1050.07250977
+        ]
+      },
+      "volume_estimate": 319.24474397807245,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_030"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_031",
+      "name": "surface_shell_032",
+      "mesh_file": "meshes/part_031_surface_shell_032.stl",
+      "bbox": {
+        "min": [
+          87.07627106,
+          -51.85051727,
+          1040.85730363
+        ],
+        "max": [
+          101.32630157,
+          -46.55059051,
+          1055.60713793
+        ]
+      },
+      "volume_estimate": 332.2774494317182,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_032"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "geometry_hint_file": "geometry/part_031.json"
+    },
+    {
+      "part_id": "part_032",
+      "name": "solid_034",
+      "mesh_file": "meshes/part_032_solid_034.stl",
+      "bbox": {
+        "min": [
+          -22.10022926,
+          -93.75054168,
+          985.43216707
+        ],
+        "max": [
+          -2.33265257,
+          -93.55059051,
+          1005.19974137
+        ]
+      },
+      "volume_estimate": 33.323579722120485,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_034"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_033",
+      "name": "solid_035",
+      "mesh_file": "meshes/part_033_solid_035.stl",
+      "bbox": {
+        "min": [
+          -23.08860779,
+          -94.05059051,
+          984.44378662
+        ],
+        "max": [
+          -1.34427381,
+          -88.05059051,
+          1006.18811799
+        ]
+      },
+      "volume_estimate": 1566.4923714822753,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_035"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_034",
+      "name": "solid_036",
+      "mesh_file": "meshes/part_034_solid_036.stl",
+      "bbox": {
+        "min": [
+          -22.10022926,
+          -88.55059051,
+          985.43216707
+        ],
+        "max": [
+          -2.33265257,
+          -88.35051727,
+          1005.19974137
+        ]
+      },
+      "volume_estimate": 33.343923787858785,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_036"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_035",
+      "name": "solid_037",
+      "mesh_file": "meshes/part_035_solid_037.stl",
+      "bbox": {
+        "min": [
+          -22.10022926,
+          -86.25054168,
+          985.43216707
+        ],
+        "max": [
+          -2.33265257,
+          -86.05059051,
+          1005.19974137
+        ]
+      },
+      "volume_estimate": 33.32357972213504,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_037"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_036",
+      "name": "solid_038",
+      "mesh_file": "meshes/part_036_solid_038.stl",
+      "bbox": {
+        "min": [
+          -23.08860779,
+          -86.55059051,
+          984.44378662
+        ],
+        "max": [
+          -1.34427381,
+          -80.55059051,
+          1006.18811799
+        ]
+      },
+      "volume_estimate": 1566.4923714819365,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_038"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_037",
+      "name": "solid_039",
+      "mesh_file": "meshes/part_037_solid_039.stl",
+      "bbox": {
+        "min": [
+          -22.10022926,
+          -81.05059051,
+          985.43216707
+        ],
+        "max": [
+          -2.33265257,
+          -80.85051727,
+          1005.19974137
+        ]
+      },
+      "volume_estimate": 33.34392378787743,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_039"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_038",
+      "name": "solid_040",
+      "mesh_file": "meshes/part_038_solid_040.stl",
+      "bbox": {
+        "min": [
+          -20.43795013,
+          -95.55059051,
+          986.97790529
+        ],
+        "max": [
+          -4.56297159,
+          -94.55059051,
+          1003.65755845
+        ]
+      },
+      "volume_estimate": 89.35139376898852,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_040"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_039",
+      "name": "solid_041",
+      "mesh_file": "meshes/part_039_solid_041.stl",
+      "bbox": {
+        "min": [
+          2.05948734,
+          -90.55059051,
+          988.41999817
+        ],
+        "max": [
+          7.49557114,
+          -52.75054168,
+          993.85607911
+        ]
+      },
+      "volume_estimate": 283.1045496552923,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_041"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_040",
+      "name": "solid_042",
+      "mesh_file": "meshes/part_040_solid_042.stl",
+      "bbox": {
+        "min": [
+          -25.067276,
+          -119.85051727,
+          982.46511841
+        ],
+        "max": [
+          0.63439357,
+          -75.85051727,
+          1008.1667862
+        ]
+      },
+      "volume_estimate": 5042.6921966727095,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_042"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_041",
+      "name": "solid_043",
+      "mesh_file": "meshes/part_041_solid_043.stl",
+      "bbox": {
+        "min": [
+          -32.97548294,
+          -94.55059051,
+          974.5569153
+        ],
+        "max": [
+          8.54259968,
+          -80.55059051,
+          1016.07499315
+        ]
+      },
+      "volume_estimate": 9442.151261459354,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_043"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_042",
+      "name": "solid_044",
+      "mesh_file": "meshes/part_042_solid_044.stl",
+      "bbox": {
+        "min": [
+          -19.11239815,
+          -90.55059051,
+          975.60394287
+        ],
+        "max": [
+          -13.67631531,
+          -52.75054168,
+          981.04002381
+        ]
+      },
+      "volume_estimate": 283.10448242928,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_044"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_043",
+      "name": "solid_045",
+      "mesh_file": "meshes/part_043_solid_045.stl",
+      "bbox": {
+        "min": [
+          -33.17613602,
+          -82.55059051,
+          974.5569153
+        ],
+        "max": [
+          8.54259968,
+          -56.55059051,
+          1016.07499315
+        ]
+      },
+      "volume_estimate": 27687.27541484818,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_045"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "geometry_hint_file": "geometry/part_043.json"
+    },
+    {
+      "part_id": "part_044",
+      "name": "solid_046",
+      "mesh_file": "meshes/part_044_solid_046.stl",
+      "bbox": {
+        "min": [
+          -31.92845345,
+          -90.55059051,
+          996.7758255
+        ],
+        "max": [
+          -26.4923687,
+          -52.75054168,
+          1002.21191025
+        ]
+      },
+      "volume_estimate": 283.1045461015351,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_046"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_045",
+      "name": "solid_047",
+      "mesh_file": "meshes/part_045_solid_047.stl",
+      "bbox": {
+        "min": [
+          -10.756567,
+          -90.55059051,
+          1009.5918808
+        ],
+        "max": [
+          -5.32048321,
+          -52.75054168,
+          1015.02796555
+        ]
+      },
+      "volume_estimate": 283.1046140543816,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_047"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_046",
+      "name": "solid_048",
+      "mesh_file": "meshes/part_046_solid_048.stl",
+      "bbox": {
+        "min": [
+          -20.12347221,
+          -94.47051238,
+          987.4089203
+        ],
+        "max": [
+          -4.3094101,
+          -94.05059051,
+          1003.22298433
+        ]
+      },
+      "volume_estimate": 48.83907829211307,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_048"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_047",
+      "name": "solid_049",
+      "mesh_file": "meshes/part_047_solid_049.stl",
+      "bbox": {
+        "min": [
+          -33.19369507,
+          -64.85051727,
+          974.33869935
+        ],
+        "max": [
+          8.76081467,
+          -21.45049286,
+          1016.2955742
+        ]
+      },
+      "volume_estimate": 37353.808895468515,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_049"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "geometry_hint_file": "geometry/part_047.json"
+    },
+    {
+      "part_id": "part_048",
+      "name": "solid_050",
+      "mesh_file": "meshes/part_048_solid_050.stl",
+      "bbox": {
+        "min": [
+          0.70369661,
+          -51.20049286,
+          997.38993836
+        ],
+        "max": [
+          11.23332787,
+          -47.20049286,
+          1011.2781334
+        ]
+      },
+      "volume_estimate": 154.97126353623491,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_050"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_049",
+      "name": "solid_051",
+      "mesh_file": "meshes/part_049_solid_051.stl",
+      "bbox": {
+        "min": [
+          -50.88810349,
+          -130.1505661,
+          956.64229584
+        ],
+        "max": [
+          26.31580734,
+          -110.1505661,
+          1033.84620858
+        ]
+      },
+      "volume_estimate": 32999.21681832761,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_051"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_050",
+      "name": "solid_052",
+      "mesh_file": "meshes/part_050_solid_052.stl",
+      "bbox": {
+        "min": [
+          -70.26531219,
+          -67.00054168,
+          1049.85770083
+        ],
+        "max": [
+          -0.26530847,
+          -25.00054168,
+          1103.35770036
+        ]
+      },
+      "volume_estimate": 33460.718516013854,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_052"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_051",
+      "name": "solid_053",
+      "mesh_file": "meshes/part_051_solid_053.stl",
+      "bbox": {
+        "min": [
+          16.73469162,
+          -90.30059051,
+          1058.85770096
+        ],
+        "max": [
+          58.73469162,
+          1.19940949,
+          1100.85770036
+        ]
+      },
+      "volume_estimate": 87869.96735895479,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_053"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_052",
+      "name": "solid_054",
+      "mesh_file": "meshes/part_052_solid_054.stl",
+      "bbox": {
+        "min": [
+          2.73469162,
+          -67.00054168,
+          1049.85770083
+        ],
+        "max": [
+          72.73468781,
+          -25.00054168,
+          1103.35770036
+        ]
+      },
+      "volume_estimate": 33460.718267670294,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_054"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_053",
+      "name": "solid_055",
+      "mesh_file": "meshes/part_053_solid_055.stl",
+      "bbox": {
+        "min": [
+          -93.0421524,
+          -97.45049286,
+          1062.93458701
+        ],
+        "max": [
+          -76.05677032,
+          -92.45049286,
+          1079.91996957
+        ]
+      },
+      "volume_estimate": 772.2551541219777,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_055"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_054",
+      "name": "solid_056",
+      "mesh_file": "meshes/part_054_solid_056.stl",
+      "bbox": {
+        "min": [
+          -92.98409271,
+          -92.25054168,
+          1062.99264957
+        ],
+        "max": [
+          -76.11483765,
+          -87.25054168,
+          1079.86190606
+        ]
+      },
+      "volume_estimate": 772.2552225128698,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_056"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_055",
+      "name": "solid_057",
+      "mesh_file": "meshes/part_055_solid_057.stl",
+      "bbox": {
+        "min": [
+          -90.04944611,
+          -97.95049286,
+          1065.92729761
+        ],
+        "max": [
+          -79.04948425,
+          -97.45049286,
+          1076.92725755
+        ]
+      },
+      "volume_estimate": 32.528093844457224,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_057"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_056",
+      "name": "solid_058",
+      "mesh_file": "meshes/part_056_solid_058.stl",
+      "bbox": {
+        "min": [
+          15.82234859,
+          -94.30059051,
+          1079.17889215
+        ],
+        "max": [
+          62.45786285,
+          -84.30059051,
+          1106.1538849
+        ]
+      },
+      "volume_estimate": 5432.769448638403,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_058"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_057",
+      "name": "solid_059",
+      "mesh_file": "meshes/part_057_solid_059.stl",
+      "bbox": {
+        "min": [
+          13.03715229,
+          -94.30059051,
+          1053.56151581
+        ],
+        "max": [
+          59.67277145,
+          -84.30059051,
+          1080.53651047
+        ]
+      },
+      "volume_estimate": 5735.055795828026,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_059"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_058",
+      "name": "solid_060",
+      "mesh_file": "meshes/part_058_solid_060.stl",
+      "bbox": {
+        "min": [
+          -47.01131058,
+          -88.25054168,
+          1054.75430703
+        ],
+        "max": [
+          -9.10449505,
+          -78.25054168,
+          1087.71299936
+        ]
+      },
+      "volume_estimate": 5432.759130363042,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_060"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_059",
+      "name": "solid_061",
+      "mesh_file": "meshes/part_059_solid_061.stl",
+      "bbox": {
+        "min": [
+          -61.38602829,
+          -88.25054168,
+          1072.00240326
+        ],
+        "max": [
+          -23.48664856,
+          -78.25054168,
+          1104.94408799
+        ]
+      },
+      "volume_estimate": 5735.052793078991,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_061"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_060",
+      "name": "solid_062",
+      "mesh_file": "meshes/part_060_solid_062.stl",
+      "bbox": {
+        "min": [
+          -28.21643257,
+          -98.05059051,
+          979.31596376
+        ],
+        "max": [
+          3.78355002,
+          -97.55059051,
+          1011.31594467
+        ]
+      },
+      "volume_estimate": 152.69070769408225,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_062"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_061",
+      "name": "solid_063",
+      "mesh_file": "meshes/part_061_solid_063.stl",
+      "bbox": {
+        "min": [
+          16.73469162,
+          34.79950714,
+          1058.85770096
+        ],
+        "max": [
+          58.73469162,
+          126.29944611,
+          1100.85770036
+        ]
+      },
+      "volume_estimate": 87869.96281253145,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_063"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_062",
+      "name": "solid_064",
+      "mesh_file": "meshes/part_062_solid_064.stl",
+      "bbox": {
+        "min": [
+          -36.9295845,
+          100.54944611,
+          970.60280609
+        ],
+        "max": [
+          91.44762421,
+          139.54944611,
+          1063.52922632
+        ]
+      },
+      "volume_estimate": 51116.209666477815,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_064"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_063",
+      "name": "solid_065",
+      "mesh_file": "meshes/part_063_solid_065.stl",
+      "bbox": {
+        "min": [
+          -28.21643257,
+          133.54944611,
+          979.31596376
+        ],
+        "max": [
+          3.78355002,
+          134.04944611,
+          1011.31594467
+        ]
+      },
+      "volume_estimate": 152.69070769415188,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_065"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_064",
+      "name": "solid_066",
+      "mesh_file": "meshes/part_064_solid_066.stl",
+      "bbox": {
+        "min": [
+          -92.98409271,
+          123.24945832,
+          1062.99264957
+        ],
+        "max": [
+          -76.11483765,
+          128.24945832,
+          1079.86190606
+        ]
+      },
+      "volume_estimate": 772.2552225128743,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_066"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_065",
+      "name": "solid_067",
+      "mesh_file": "meshes/part_065_solid_067.stl",
+      "bbox": {
+        "min": [
+          -47.01131058,
+          114.24945832,
+          1054.75430703
+        ],
+        "max": [
+          -9.10449505,
+          124.24945832,
+          1087.71299936
+        ]
+      },
+      "volume_estimate": 5432.7591303634,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_067"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_066",
+      "name": "solid_068",
+      "mesh_file": "meshes/part_066_solid_068.stl",
+      "bbox": {
+        "min": [
+          -61.38602829,
+          114.24945832,
+          1072.00240326
+        ],
+        "max": [
+          -23.48664856,
+          124.24945832,
+          1104.94408799
+        ]
+      },
+      "volume_estimate": 5735.052793078889,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_068"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_067",
+      "name": "solid_069",
+      "mesh_file": "meshes/part_067_solid_069.stl",
+      "bbox": {
+        "min": [
+          15.82234859,
+          120.29944611,
+          1079.17889215
+        ],
+        "max": [
+          62.45786285,
+          130.29944611,
+          1106.1538849
+        ]
+      },
+      "volume_estimate": 5432.759686323965,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_069"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_068",
+      "name": "solid_070",
+      "mesh_file": "meshes/part_068_solid_070.stl",
+      "bbox": {
+        "min": [
+          13.03715229,
+          120.29944611,
+          1053.56151581
+        ],
+        "max": [
+          59.67277145,
+          130.29944611,
+          1080.53651047
+        ]
+      },
+      "volume_estimate": 5735.05318067276,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_070"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_069",
+      "name": "solid_071",
+      "mesh_file": "meshes/part_069_solid_071.stl",
+      "bbox": {
+        "min": [
+          -90.04944611,
+          133.44947052,
+          1065.92729761
+        ],
+        "max": [
+          -79.04948425,
+          133.94947052,
+          1076.92725755
+        ]
+      },
+      "volume_estimate": 32.528093844423964,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_071"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_070",
+      "name": "solid_072",
+      "mesh_file": "meshes/part_070_solid_072.stl",
+      "bbox": {
+        "min": [
+          -93.0421524,
+          128.44947052,
+          1062.93458701
+        ],
+        "max": [
+          -76.05677032,
+          133.44947052,
+          1079.91996957
+        ]
+      },
+      "volume_estimate": 772.2551541220896,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_072"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_071",
+      "name": "solid_073",
+      "mesh_file": "meshes/part_071_solid_073.stl",
+      "bbox": {
+        "min": [
+          -50.88810349,
+          146.14948273,
+          956.64229584
+        ],
+        "max": [
+          26.31580734,
+          166.14948273,
+          1033.84620858
+        ]
+      },
+      "volume_estimate": 32999.21149554568,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_073"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_072",
+      "name": "solid_074",
+      "mesh_file": "meshes/part_072_solid_074.stl",
+      "bbox": {
+        "min": [
+          -56.26530838,
+          34.79950714,
+          1058.85770096
+        ],
+        "max": [
+          -14.26530838,
+          126.29944611,
+          1100.85770036
+        ]
+      },
+      "volume_estimate": 87869.96442642293,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_074"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_073",
+      "name": "solid_075",
+      "mesh_file": "meshes/part_073_solid_075.stl",
+      "bbox": {
+        "min": [
+          10.99024487,
+          112.0994339,
+          1035.86359024
+        ],
+        "max": [
+          91.5114212,
+          120.29944611,
+          1106.60214616
+        ]
+      },
+      "volume_estimate": 23386.79391970746,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_075"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_074",
+      "name": "solid_076",
+      "mesh_file": "meshes/part_074_solid_076.stl",
+      "bbox": {
+        "min": [
+          -70.26531219,
+          60.99945832,
+          1049.85770083
+        ],
+        "max": [
+          -0.26530847,
+          102.99945832,
+          1103.35770036
+        ]
+      },
+      "volume_estimate": 33460.71452476686,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_076"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_075",
+      "name": "solid_077",
+      "mesh_file": "meshes/part_075_solid_077.stl",
+      "bbox": {
+        "min": [
+          -31.87002563,
+          134.04944611,
+          975.66236879
+        ],
+        "max": [
+          7.4371438,
+          141.04944611,
+          1014.96953584
+        ]
+      },
+      "volume_estimate": 3977.994430435659,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_077"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_076",
+      "name": "solid_078",
+      "mesh_file": "meshes/part_076_solid_078.stl",
+      "bbox": {
+        "min": [
+          -97.04541779,
+          134.44947052,
+          973.32307435
+        ],
+        "max": [
+          9.77643585,
+          143.14948273,
+          1083.92323114
+        ]
+      },
+      "volume_estimate": 23541.36444208867,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_078"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_077",
+      "name": "solid_079",
+      "mesh_file": "meshes/part_077_solid_079.stl",
+      "bbox": {
+        "min": [
+          -98.34902954,
+          124.24945832,
+          1052.9370289
+        ],
+        "max": [
+          -8.65186501,
+          132.44947052,
+          1106.47114563
+        ]
+      },
+      "volume_estimate": 23386.793333993148,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_079"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_078",
+      "name": "solid_080",
+      "mesh_file": "meshes/part_078_solid_080.stl",
+      "bbox": {
+        "min": [
+          2.73469162,
+          60.99945832,
+          1049.85770083
+        ],
+        "max": [
+          72.73468781,
+          102.99945832,
+          1103.35770036
+        ]
+      },
+      "volume_estimate": 33460.714284098976,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_080"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_079",
+      "name": "solid_081",
+      "mesh_file": "meshes/part_079_solid_081.stl",
+      "bbox": {
+        "min": [
+          -105.56530762,
+          52.04950714,
+          1134.10770417
+        ],
+        "max": [
+          -59.96530914,
+          64.04950714,
+          1168.10770417
+        ]
+      },
+      "volume_estimate": 5441.615870504911,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_081"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "geometry_hint_file": "geometry/part_079.json"
+    },
+    {
+      "part_id": "part_080",
+      "name": "solid_082",
+      "mesh_file": "meshes/part_080_solid_082.stl",
+      "bbox": {
+        "min": [
+          -54.56530762,
+          3.74945832,
+          1152.35770417
+        ],
+        "max": [
+          -40.56530762,
+          38.74945832,
+          1163.35770417
+        ]
+      },
+      "volume_estimate": 1020.926112130063,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_082"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_081",
+      "name": "solid_083",
+      "mesh_file": "meshes/part_081_solid_083.stl",
+      "bbox": {
+        "min": [
+          -55.56530762,
+          10.74945832,
+          1131.35770417
+        ],
+        "max": [
+          -40.56530762,
+          31.74945832,
+          1168.26082611
+        ]
+      },
+      "volume_estimate": 2890.1811920363916,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_083"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_082",
+      "name": "solid_084",
+      "mesh_file": "meshes/part_082_solid_084.stl",
+      "bbox": {
+        "min": [
+          -59.86530685,
+          32.90424348,
+          1155.51254274
+        ],
+        "max": [
+          -50.66530991,
+          37.5792923,
+          1160.1381302
+        ]
+      },
+      "volume_estimate": 65.24243979842285,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_084"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_083",
+      "name": "solid_085",
+      "mesh_file": "meshes/part_083_solid_085.stl",
+      "bbox": {
+        "min": [
+          -59.86530685,
+          4.90009308,
+          1155.50828554
+        ],
+        "max": [
+          -50.66530991,
+          9.59235383,
+          1160.20711519
+        ]
+      },
+      "volume_estimate": 65.24252291705353,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_085"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_084",
+      "name": "solid_086",
+      "mesh_file": "meshes/part_084_solid_086.stl",
+      "bbox": {
+        "min": [
+          -64.99478149,
+          53.67060089,
+          1146.60998536
+        ],
+        "max": [
+          -60.51758957,
+          60.77057648,
+          1151.05117035
+        ]
+      },
+      "volume_estimate": 41.575059877851615,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_086"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_085",
+      "name": "solid_087",
+      "mesh_file": "meshes/part_085_solid_087.stl",
+      "bbox": {
+        "min": [
+          -105.00974274,
+          53.67060089,
+          1146.60771179
+        ],
+        "max": [
+          -100.51531982,
+          60.77057648,
+          1151.10768892
+        ]
+      },
+      "volume_estimate": 41.5750613816448,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_087"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_086",
+      "name": "solid_088",
+      "mesh_file": "meshes/part_086_solid_088.stl",
+      "bbox": {
+        "min": [
+          -109.96530914,
+          -33.75054168,
+          1133.35770417
+        ],
+        "max": [
+          -54.56530762,
+          69.74945832,
+          1170.85770417
+        ]
+      },
+      "volume_estimate": 17790.347033392132,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_088"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "geometry_hint_file": "geometry/part_086.json"
+    },
+    {
+      "part_id": "part_087",
+      "name": "solid_089",
+      "mesh_file": "meshes/part_087_solid_089.stl",
+      "bbox": {
+        "min": [
+          -103.51531219,
+          -32.52056121,
+          1058.35770096
+        ],
+        "max": [
+          -61.01530838,
+          68.51947784,
+          1193.35770417
+        ]
+      },
+      "volume_estimate": 420266.6404975934,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_089"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "geometry_hint_file": "geometry/part_087.json"
+    },
+    {
+      "part_id": "part_088",
+      "name": "solid_090",
+      "mesh_file": "meshes/part_088_solid_090.stl",
+      "bbox": {
+        "min": [
+          96.23468781,
+          -52.00054168,
+          1049.85770083
+        ],
+        "max": [
+          136.23469543,
+          87.99945832,
+          1169.85770417
+        ]
+      },
+      "volume_estimate": 672000.1468658487,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_090"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_089",
+      "name": "solid_091",
+      "mesh_file": "meshes/part_089_solid_091.stl",
+      "bbox": {
+        "min": [
+          -109.26531219,
+          55.74945832,
+          1049.85770083
+        ],
+        "max": [
+          -55.26530838,
+          74.74945832,
+          1160.85770417
+        ]
+      },
+      "volume_estimate": 25451.39489702772,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_091"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_090",
+      "name": "solid_092",
+      "mesh_file": "meshes/part_090_solid_092.stl",
+      "bbox": {
+        "min": [
+          -109.26531219,
+          -38.75054168,
+          1049.85770083
+        ],
+        "max": [
+          -55.26530838,
+          -19.75054168,
+          1157.85770417
+        ]
+      },
+      "volume_estimate": 24434.5570391476,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_092"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_091",
+      "name": "solid_093",
+      "mesh_file": "meshes/part_091_solid_093.stl",
+      "bbox": {
+        "min": [
+          -38.5993309,
+          -120.1505661,
+          969.09555055
+        ],
+        "max": [
+          -1.66236341,
+          -110.1505661,
+          1005.26010515
+        ]
+      },
+      "volume_estimate": 5965.390845658809,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_093"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_092",
+      "name": "solid_094",
+      "mesh_file": "meshes/part_092_solid_094.stl",
+      "bbox": {
+        "min": [
+          -22.77051926,
+          -120.1505661,
+          985.37180329
+        ],
+        "max": [
+          14.15442085,
+          -110.1505661,
+          1021.50136566
+        ]
+      },
+      "volume_estimate": 7591.560069680179,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_094"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_093",
+      "name": "solid_095",
+      "mesh_file": "meshes/part_093_solid_095.stl",
+      "bbox": {
+        "min": [
+          87.28141785,
+          86.04621125,
+          1049.85770083
+        ],
+        "max": [
+          95.18796539,
+          93.95270538,
+          1109.85770036
+        ]
+      },
+      "volume_estimate": 2468.7546908237587,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_095"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_094",
+      "name": "solid_096",
+      "mesh_file": "meshes/part_094_solid_096.stl",
+      "bbox": {
+        "min": [
+          -2.74581385,
+          86.01892853,
+          1049.85770083
+        ],
+        "max": [
+          5.21519709,
+          93.9799881,
+          1109.85770036
+        ]
+      },
+      "volume_estimate": 2468.771154892136,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_096"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_095",
+      "name": "solid_097",
+      "mesh_file": "meshes/part_095_solid_097.stl",
+      "bbox": {
+        "min": [
+          87.25600433,
+          -57.97917939,
+          1049.85770083
+        ],
+        "max": [
+          95.21337891,
+          -50.02190398,
+          1109.85770036
+        ]
+      },
+      "volume_estimate": 2468.76813114986,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_097"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_096",
+      "name": "solid_098",
+      "mesh_file": "meshes/part_096_solid_098.stl",
+      "bbox": {
+        "min": [
+          -2.76515603,
+          -58.00041961,
+          1049.85770083
+        ],
+        "max": [
+          5.23453903,
+          -50.00066376,
+          1109.85770036
+        ]
+      },
+      "volume_estimate": 2468.7693972874213,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_098"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_097",
+      "name": "solid_099",
+      "mesh_file": "meshes/part_097_solid_099.stl",
+      "bbox": {
+        "min": [
+          -92.74581146,
+          86.01892853,
+          1049.85770083
+        ],
+        "max": [
+          -84.7848053,
+          93.9799881,
+          1109.85770036
+        ]
+      },
+      "volume_estimate": 2468.769702881098,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_099"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_098",
+      "name": "solid_100",
+      "mesh_file": "meshes/part_098_solid_100.stl",
+      "bbox": {
+        "min": [
+          -92.73518372,
+          -57.97039031,
+          1049.85770083
+        ],
+        "max": [
+          -84.79543304,
+          -50.03069306,
+          1109.85770036
+        ]
+      },
+      "volume_estimate": 2468.777131189493,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_100"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_099",
+      "name": "solid_101",
+      "mesh_file": "meshes/part_099_solid_101.stl",
+      "bbox": {
+        "min": [
+          -22.2164402,
+          -110.1505661,
+          985.31595613
+        ],
+        "max": [
+          -2.21644092,
+          -107.1505661,
+          1005.3159523
+        ]
+      },
+      "volume_estimate": 688.8301426045069,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_101"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_100",
+      "name": "solid_102",
+      "mesh_file": "meshes/part_100_solid_102.stl",
+      "bbox": {
+        "min": [
+          69.11557007,
+          -85.30059051,
+          1041.19717503
+        ],
+        "max": [
+          86.10095215,
+          -80.30059051,
+          1058.18255711
+        ]
+      },
+      "volume_estimate": 772.2551533818705,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_102"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_101",
+      "name": "solid_103",
+      "mesh_file": "meshes/part_101_solid_103.stl",
+      "bbox": {
+        "min": [
+          69.17363739,
+          -80.10051727,
+          1041.25523854
+        ],
+        "max": [
+          86.04289246,
+          -75.10051727,
+          1058.12449432
+        ]
+      },
+      "volume_estimate": 772.2551935711822,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_103"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_102",
+      "name": "solid_104",
+      "mesh_file": "meshes/part_102_solid_104.stl",
+      "bbox": {
+        "min": [
+          -90.04444122,
+          -98.45049286,
+          1065.93229676
+        ],
+        "max": [
+          -79.05448151,
+          -97.95049286,
+          1076.92225838
+        ]
+      },
+      "volume_estimate": 32.528088562231,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_104"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_103",
+      "name": "solid_105",
+      "mesh_file": "meshes/part_103_solid_105.stl",
+      "bbox": {
+        "min": [
+          72.10913849,
+          -85.80059051,
+          1044.19074059
+        ],
+        "max": [
+          83.10739136,
+          -85.30059051,
+          1055.18899191
+        ]
+      },
+      "volume_estimate": 32.52808979854908,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_105"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_104",
+      "name": "solid_106",
+      "mesh_file": "meshes/part_104_solid_106.stl",
+      "bbox": {
+        "min": [
+          72.10913849,
+          -86.30059051,
+          1044.19074059
+        ],
+        "max": [
+          83.10739136,
+          -85.80059051,
+          1055.18899191
+        ]
+      },
+      "volume_estimate": 32.52808979855351,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_106"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_105",
+      "name": "solid_107",
+      "mesh_file": "meshes/part_105_solid_107.stl",
+      "bbox": {
+        "min": [
+          -93.76531219,
+          -59.00054168,
+          1109.85770036
+        ],
+        "max": [
+          96.23468781,
+          94.99945832,
+          1112.85770036
+        ]
+      },
+      "volume_estimate": 49170.15838736071,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_107"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_106",
+      "name": "surface_shell_108",
+      "mesh_file": "meshes/part_106_surface_shell_108.stl",
+      "bbox": {
+        "min": [
+          -28.76530838,
+          -11.70049286,
+          1112.85770036
+        ],
+        "max": [
+          14.63469124,
+          47.69940949,
+          1118.85770036
+        ]
+      },
+      "volume_estimate": 4192.548913729056,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_108"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_107",
+      "name": "surface_shell_109",
+      "mesh_file": "meshes/part_107_surface_shell_109.stl",
+      "bbox": {
+        "min": [
+          -28.56530762,
+          -11.50054168,
+          1112.85770036
+        ],
+        "max": [
+          14.43469143,
+          47.49945832,
+          1118.85770036
+        ]
+      },
+      "volume_estimate": 4053.510081972423,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_109"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_108",
+      "name": "solid_110",
+      "mesh_file": "meshes/part_108_solid_110.stl",
+      "bbox": {
+        "min": [
+          -28.76530838,
+          -11.60051727,
+          1118.85770036
+        ],
+        "max": [
+          14.63469124,
+          47.79950714,
+          1124.35770418
+        ]
+      },
+      "volume_estimate": 2711.0613822517407,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_110"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "geometry_hint_file": "geometry/part_108.json"
+    },
+    {
+      "part_id": "part_109",
+      "name": "solid_111",
+      "mesh_file": "meshes/part_109_solid_111.stl",
+      "bbox": {
+        "min": [
+          41.23469162,
+          -12.00054168,
+          1112.85770036
+        ],
+        "max": [
+          81.23468781,
+          47.99945832,
+          1152.85770417
+        ]
+      },
+      "volume_estimate": 95999.999999999,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_111"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_110",
+      "name": "solid_112",
+      "mesh_file": "meshes/part_110_solid_112.stl",
+      "bbox": {
+        "min": [
+          -38.5993309,
+          146.14948273,
+          969.09555055
+        ],
+        "max": [
+          -1.66236341,
+          156.14948273,
+          1005.26010515
+        ]
+      },
+      "volume_estimate": 5965.396305884082,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_112"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_111",
+      "name": "solid_113",
+      "mesh_file": "meshes/part_111_solid_113.stl",
+      "bbox": {
+        "min": [
+          -22.77051926,
+          146.14948273,
+          985.37180329
+        ],
+        "max": [
+          14.15442085,
+          156.14948273,
+          1021.50136566
+        ]
+      },
+      "volume_estimate": 7591.564636217539,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_113"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_112",
+      "name": "solid_114",
+      "mesh_file": "meshes/part_112_solid_114.stl",
+      "bbox": {
+        "min": [
+          69.11557007,
+          116.29944611,
+          1041.19717503
+        ],
+        "max": [
+          86.10095215,
+          121.29944611,
+          1058.18255711
+        ]
+      },
+      "volume_estimate": 772.2551533818364,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_114"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_113",
+      "name": "solid_115",
+      "mesh_file": "meshes/part_113_solid_115.stl",
+      "bbox": {
+        "min": [
+          69.17363739,
+          111.0994339,
+          1041.25523854
+        ],
+        "max": [
+          86.04289246,
+          116.0994339,
+          1058.12449432
+        ]
+      },
+      "volume_estimate": 772.2551935711522,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_115"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_114",
+      "name": "solid_116",
+      "mesh_file": "meshes/part_114_solid_116.stl",
+      "bbox": {
+        "min": [
+          -22.2164402,
+          143.14948273,
+          985.31595613
+        ],
+        "max": [
+          -2.21644092,
+          146.14948273,
+          1005.3159523
+        ]
+      },
+      "volume_estimate": 688.8301426045148,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_116"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_115",
+      "name": "solid_117",
+      "mesh_file": "meshes/part_115_solid_117.stl",
+      "bbox": {
+        "min": [
+          72.10913849,
+          121.29944611,
+          1044.19074059
+        ],
+        "max": [
+          83.10739136,
+          121.79944611,
+          1055.18899191
+        ]
+      },
+      "volume_estimate": 32.52808979856599,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_117"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_116",
+      "name": "solid_118",
+      "mesh_file": "meshes/part_116_solid_118.stl",
+      "bbox": {
+        "min": [
+          72.10913849,
+          121.79944611,
+          1044.19074059
+        ],
+        "max": [
+          83.10739136,
+          122.29944611,
+          1055.18899191
+        ]
+      },
+      "volume_estimate": 32.52808979854444,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_118"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_117",
+      "name": "solid_119",
+      "mesh_file": "meshes/part_117_solid_119.stl",
+      "bbox": {
+        "min": [
+          3.28728604,
+          84.04944611,
+          995.73337938
+        ],
+        "max": [
+          4.61618137,
+          86.3494339,
+          998.15590287
+        ]
+      },
+      "volume_estimate": 4.04880350308054,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_119"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_118",
+      "name": "solid_120",
+      "mesh_file": "meshes/part_118_solid_120.stl",
+      "bbox": {
+        "min": [
+          2.10511565,
+          84.04944611,
+          987.82120514
+        ],
+        "max": [
+          3.43401122,
+          86.3494339,
+          990.24372865
+        ]
+      },
+      "volume_estimate": 4.048801833818578,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_120"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_119",
+      "name": "solid_121",
+      "mesh_file": "meshes/part_119_solid_121.stl",
+      "bbox": {
+        "min": [
+          2.69620085,
+          84.04944611,
+          991.77729035
+        ],
+        "max": [
+          4.02509642,
+          86.3494339,
+          994.19981385
+        ]
+      },
+      "volume_estimate": 4.048806333035115,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_121"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_120",
+      "name": "solid_122",
+      "mesh_file": "meshes/part_120_solid_122.stl",
+      "bbox": {
+        "min": [
+          -9.86930466,
+          82.94947052,
+          976.31368257
+        ],
+        "max": [
+          3.17289996,
+          87.19947052,
+          987.5235672
+        ]
+      },
+      "volume_estimate": 225.24198494295794,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_122"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "geometry_hint_file": "geometry/part_120.json"
+    },
+    {
+      "part_id": "part_121",
+      "name": "solid_123",
+      "mesh_file": "meshes/part_121_solid_123.stl",
+      "bbox": {
+        "min": [
+          -0.21681623,
+          83.94947052,
+          973.80224611
+        ],
+        "max": [
+          98.92177582,
+          86.44947052,
+          990.34262849
+        ]
+      },
+      "volume_estimate": 464.79780867126544,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_123"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_122",
+      "name": "solid_124",
+      "mesh_file": "meshes/part_122_solid_124.stl",
+      "bbox": {
+        "min": [
+          0.37426901,
+          83.94947052,
+          977.75833131
+        ],
+        "max": [
+          99.51285553,
+          86.44947052,
+          994.2987175
+        ]
+      },
+      "volume_estimate": 464.79746260445796,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_124"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_123",
+      "name": "solid_125",
+      "mesh_file": "meshes/part_123_solid_125.stl",
+      "bbox": {
+        "min": [
+          0.96535426,
+          83.94947052,
+          981.71442414
+        ],
+        "max": [
+          100.10394287,
+          86.44947052,
+          998.25480271
+        ]
+      },
+      "volume_estimate": 464.7976619265343,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_125"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_124",
+      "name": "surface_shell_126",
+      "mesh_file": "meshes/part_124_surface_shell_126.stl",
+      "bbox": {
+        "min": [
+          94.29573059,
+          82.74835969,
+          972.45973969
+        ],
+        "max": [
+          102.25192261,
+          87.65052033,
+          984.93358613
+        ]
+      },
+      "volume_estimate": 202.49200918509112,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_126"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "geometry_hint_file": "geometry/part_124.json"
+    },
+    {
+      "part_id": "part_125",
+      "name": "surface_shell_127",
+      "mesh_file": "meshes/part_125_surface_shell_127.stl",
+      "bbox": {
+        "min": [
+          105.42345428,
+          84.13227082,
+          973.73714448
+        ],
+        "max": [
+          109.36943817,
+          85.07447052,
+          975.15943147
+        ]
+      },
+      "volume_estimate": 242.9571088860464,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_127"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_126",
+      "name": "surface_shell_128",
+      "mesh_file": "meshes/part_126_surface_shell_128.stl",
+      "bbox": {
+        "min": [
+          105.26209259,
+          84.13227082,
+          972.67083741
+        ],
+        "max": [
+          109.33249664,
+          85.07447052,
+          974.07946779
+        ]
+      },
+      "volume_estimate": 987.050419297772,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_128"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_127",
+      "name": "surface_shell_129",
+      "mesh_file": "meshes/part_127_surface_shell_129.stl",
+      "bbox": {
+        "min": [
+          97.36889648,
+          83.95069123,
+          980.42194368
+        ],
+        "max": [
+          103.06362152,
+          86.44824981,
+          983.67768861
+        ]
+      },
+      "volume_estimate": 116.53577175197525,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_129"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_128",
+      "name": "surface_shell_130",
+      "mesh_file": "meshes/part_128_surface_shell_130.stl",
+      "bbox": {
+        "min": [
+          106.29649353,
+          85.32447052,
+          979.58650208
+        ],
+        "max": [
+          110.36689758,
+          86.2666092,
+          981.00261689
+        ]
+      },
+      "volume_estimate": 287.46754688395805,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_130"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_129",
+      "name": "surface_shell_131",
+      "mesh_file": "meshes/part_129_surface_shell_131.stl",
+      "bbox": {
+        "min": [
+          106.45785522,
+          85.32447052,
+          980.66029358
+        ],
+        "max": [
+          110.40383911,
+          86.2666092,
+          982.08258057
+        ]
+      },
+      "volume_estimate": 1031.5882759158217,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_131"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_130",
+      "name": "surface_shell_132",
+      "mesh_file": "meshes/part_130_surface_shell_132.stl",
+      "bbox": {
+        "min": [
+          105.26209259,
+          85.32447052,
+          972.66335298
+        ],
+        "max": [
+          109.33249664,
+          86.2666092,
+          974.07946779
+        ]
+      },
+      "volume_estimate": 913.1567882801716,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_132"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_131",
+      "name": "surface_shell_133",
+      "mesh_file": "meshes/part_131_surface_shell_133.stl",
+      "bbox": {
+        "min": [
+          106.29649353,
+          84.13227082,
+          979.59398651
+        ],
+        "max": [
+          110.36689758,
+          85.07447052,
+          981.00261689
+        ]
+      },
+      "volume_estimate": 278.2151296234891,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_133"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_132",
+      "name": "surface_shell_134",
+      "mesh_file": "meshes/part_132_surface_shell_134.stl",
+      "bbox": {
+        "min": [
+          105.42345428,
+          85.32447052,
+          973.73714448
+        ],
+        "max": [
+          109.36943817,
+          86.2666092,
+          975.15943147
+        ]
+      },
+      "volume_estimate": 322.7223764613077,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_134"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_133",
+      "name": "surface_shell_135",
+      "mesh_file": "meshes/part_133_surface_shell_135.stl",
+      "bbox": {
+        "min": [
+          96.33449554,
+          83.95069123,
+          973.49879456
+        ],
+        "max": [
+          102.02922058,
+          86.44824981,
+          976.75453949
+        ]
+      },
+      "volume_estimate": 116.5359314316435,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_135"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_134",
+      "name": "surface_shell_136",
+      "mesh_file": "meshes/part_134_surface_shell_136.stl",
+      "bbox": {
+        "min": [
+          105.77929688,
+          84.13227082,
+          976.13240815
+        ],
+        "max": [
+          109.8496933,
+          85.07447052,
+          977.54103853
+        ]
+      },
+      "volume_estimate": 279.1963120592428,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_136"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_135",
+      "name": "surface_shell_137",
+      "mesh_file": "meshes/part_135_surface_shell_137.stl",
+      "bbox": {
+        "min": [
+          105.77929688,
+          85.32447052,
+          976.12492371
+        ],
+        "max": [
+          109.8496933,
+          86.2666092,
+          977.54103853
+        ]
+      },
+      "volume_estimate": 286.4831972604413,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_137"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_136",
+      "name": "surface_shell_138",
+      "mesh_file": "meshes/part_136_surface_shell_138.stl",
+      "bbox": {
+        "min": [
+          105.94065857,
+          84.13227082,
+          977.19872284
+        ],
+        "max": [
+          109.88664246,
+          85.07447052,
+          978.62100984
+        ]
+      },
+      "volume_estimate": 243.93713113647917,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_138"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_137",
+      "name": "surface_shell_139",
+      "mesh_file": "meshes/part_137_surface_shell_139.stl",
+      "bbox": {
+        "min": [
+          96.85169983,
+          83.95069123,
+          976.96037294
+        ],
+        "max": [
+          102.54641724,
+          86.44824981,
+          980.21611023
+        ]
+      },
+      "volume_estimate": 116.57462555230262,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_139"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_138",
+      "name": "surface_shell_140",
+      "mesh_file": "meshes/part_138_surface_shell_140.stl",
+      "bbox": {
+        "min": [
+          106.45785522,
+          84.13227082,
+          980.66029358
+        ],
+        "max": [
+          110.40383911,
+          85.07447052,
+          982.08258057
+        ]
+      },
+      "volume_estimate": 868.6158620733927,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_140"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_139",
+      "name": "surface_shell_141",
+      "mesh_file": "meshes/part_139_surface_shell_141.stl",
+      "bbox": {
+        "min": [
+          105.94065857,
+          85.32447052,
+          977.19872284
+        ],
+        "max": [
+          109.88664246,
+          86.2666092,
+          978.62100984
+        ]
+      },
+      "volume_estimate": 321.74039224130723,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_141"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_140",
+      "name": "surface_shell_143",
+      "mesh_file": "meshes/part_140_surface_shell_143.stl",
+      "bbox": {
+        "min": [
+          99.21225739,
+          82.54944611,
+          971.22869873
+        ],
+        "max": [
+          111.13834381,
+          87.8494339,
+          984.42690278
+        ]
+      },
+      "volume_estimate": 591.1438573132561,
+      "source_kind": "solid",
+      "source_names": [
+        "surface_shell_143"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "geometry_hint_file": "geometry/part_140.json"
+    },
+    {
+      "part_id": "part_141",
+      "name": "solid_145",
+      "mesh_file": "meshes/part_141_solid_145.stl",
+      "bbox": {
+        "min": [
+          -22.08919907,
+          129.54944611,
+          985.44319153
+        ],
+        "max": [
+          -2.34368277,
+          129.74945832,
+          1005.18870927
+        ]
+      },
+      "volume_estimate": 33.33376384584881,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_145"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_142",
+      "name": "solid_146",
+      "mesh_file": "meshes/part_142_solid_146.stl",
+      "bbox": {
+        "min": [
+          -23.07647514,
+          124.04944611,
+          984.45591737
+        ],
+        "max": [
+          -1.35640681,
+          130.04944611,
+          1006.17598725
+        ]
+      },
+      "volume_estimate": 1566.4917587537352,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_146"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_143",
+      "name": "solid_147",
+      "mesh_file": "meshes/part_143_solid_147.stl",
+      "bbox": {
+        "min": [
+          -22.08919907,
+          124.3494339,
+          985.44319153
+        ],
+        "max": [
+          -2.34368277,
+          124.54944611,
+          1005.18870927
+        ]
+      },
+      "volume_estimate": 33.33376384582084,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_147"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_144",
+      "name": "solid_148",
+      "mesh_file": "meshes/part_144_solid_148.stl",
+      "bbox": {
+        "min": [
+          -22.08919907,
+          122.04944611,
+          985.44319153
+        ],
+        "max": [
+          -2.34368277,
+          122.24945832,
+          1005.18870927
+        ]
+      },
+      "volume_estimate": 33.33376384578287,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_148"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_145",
+      "name": "solid_149",
+      "mesh_file": "meshes/part_145_solid_149.stl",
+      "bbox": {
+        "min": [
+          -23.07647514,
+          116.54944611,
+          984.45591737
+        ],
+        "max": [
+          -1.35640681,
+          122.54944611,
+          1006.17598725
+        ]
+      },
+      "volume_estimate": 1566.4917587537966,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_149"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_146",
+      "name": "solid_150",
+      "mesh_file": "meshes/part_146_solid_150.stl",
+      "bbox": {
+        "min": [
+          -22.08919907,
+          116.8494339,
+          985.44319153
+        ],
+        "max": [
+          -2.34368277,
+          117.04944611,
+          1005.18870927
+        ]
+      },
+      "volume_estimate": 33.333763845836984,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_150"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_147",
+      "name": "solid_151",
+      "mesh_file": "meshes/part_147_solid_151.stl",
+      "bbox": {
+        "min": [
+          -20.49817276,
+          130.54944611,
+          986.96598817
+        ],
+        "max": [
+          -5.83915234,
+          131.54944611,
+          1003.62321472
+        ]
+      },
+      "volume_estimate": 89.35135140723708,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_151"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_148",
+      "name": "solid_152",
+      "mesh_file": "meshes/part_148_solid_152.stl",
+      "bbox": {
+        "min": [
+          -0.04312106,
+          88.74945832,
+          1001.79809953
+        ],
+        "max": [
+          5.38689613,
+          126.54944611,
+          1007.22811891
+        ]
+      },
+      "volume_estimate": 283.1043120848956,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_152"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_149",
+      "name": "solid_153",
+      "mesh_file": "meshes/part_149_solid_153.stl",
+      "bbox": {
+        "min": [
+          -25.04901695,
+          111.8494339,
+          982.48337555
+        ],
+        "max": [
+          0.6161347,
+          155.8494339,
+          1008.14852906
+        ]
+      },
+      "volume_estimate": 5042.6874438063805,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_153"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_150",
+      "name": "solid_154",
+      "mesh_file": "meshes/part_150_solid_154.stl",
+      "bbox": {
+        "min": [
+          -32.9459877,
+          116.54944611,
+          974.58641054
+        ],
+        "max": [
+          8.51310444,
+          130.54944611,
+          1016.0454979
+        ]
+      },
+      "volume_estimate": 9442.151548012642,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_154"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_151",
+      "name": "solid_155",
+      "mesh_file": "meshes/part_151_solid_155.stl",
+      "bbox": {
+        "min": [
+          -24.12860489,
+          88.74945832,
+          1007.48927307
+        ],
+        "max": [
+          -18.69858742,
+          126.54944611,
+          1012.91928864
+        ]
+      },
+      "volume_estimate": 283.1043194624224,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_155"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_152",
+      "name": "solid_156",
+      "mesh_file": "meshes/part_152_solid_156.stl",
+      "bbox": {
+        "min": [
+          -33.22644043,
+          92.54944611,
+          974.58641054
+        ],
+        "max": [
+          8.51310444,
+          118.54944611,
+          1016.0454979
+        ]
+      },
+      "volume_estimate": 27687.276404207845,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_156"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "geometry_hint_file": "geometry/part_152.json"
+    },
+    {
+      "part_id": "part_153",
+      "name": "solid_157",
+      "mesh_file": "meshes/part_153_solid_157.stl",
+      "bbox": {
+        "min": [
+          -29.81977844,
+          88.74945832,
+          983.40378572
+        ],
+        "max": [
+          -24.38976097,
+          126.54944611,
+          988.8338089
+        ]
+      },
+      "volume_estimate": 283.1043317190912,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_157"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_154",
+      "name": "solid_158",
+      "mesh_file": "meshes/part_154_solid_158.stl",
+      "bbox": {
+        "min": [
+          -5.73429346,
+          88.74945832,
+          977.71261597
+        ],
+        "max": [
+          -0.3042765,
+          126.54944611,
+          983.14263154
+        ]
+      },
+      "volume_estimate": 283.1041474401384,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_158"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_155",
+      "name": "solid_159",
+      "mesh_file": "meshes/part_155_solid_159.stl",
+      "bbox": {
+        "min": [
+          -20.11464691,
+          130.04944611,
+          987.4177475
+        ],
+        "max": [
+          -4.31823444,
+          130.46942901,
+          1003.21416093
+        ]
+      },
+      "volume_estimate": 48.84616261014753,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_159"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "part_id": "part_156",
+      "name": "solid_160",
+      "mesh_file": "meshes/part_156_solid_160.stl",
+      "bbox": {
+        "min": [
+          -33.17612076,
+          57.44940949,
+          974.35626984
+        ],
+        "max": [
+          8.77063656,
+          100.8494339,
+          1016.27563096
+        ]
+      },
+      "volume_estimate": 37353.67303628319,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_160"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "geometry_hint_file": "geometry/part_156.json"
+    },
+    {
+      "part_id": "part_157",
+      "name": "solid_161",
+      "mesh_file": "meshes/part_157_solid_161.stl",
+      "bbox": {
+        "min": [
+          4.20884848,
+          83.19947052,
+          984.99801636
+        ],
+        "max": [
+          11.68483448,
+          87.19947052,
+          999.56048585
+        ]
+      },
+      "volume_estimate": 154.97117885015535,
+      "source_kind": "solid",
+      "source_names": [
+        "solid_161"
+      ],
+      "source_part_count": 1,
+      "transform": {
+        "xyz": [
+          0,
+          1092.999458315,
+          1057.0005416949998
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "warnings": [
+    "CAD conversion completed locally in the browser; CAD file was not uploaded.",
+    "Imported 40 non-solid surface/shell geometries as 36 STL surface parts.",
+    "Applied import pre-rotation: X +90°."
+  ]
+}

@@ -1,0 +1,145 @@
+"""Train a real two-wheel PPO policy in the team's 3D wheel-legged model."""
+import argparse
+from datetime import datetime
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+import numpy as np
+import torch
+from stable_baselines3 import PPO
+from stable_baselines3.common.callbacks import BaseCallback
+from stable_baselines3.common.monitor import Monitor
+from stable_baselines3.common.vec_env import SubprocVecEnv, DummyVecEnv
+
+from .env import DEFAULT_MODEL, DEFAULT_SPEC, PROJECT, WheelLegBalanceEnv
+from .evaluate import evaluate
+
+
+def factory(model_path, spec_path, rank, log_dir):
+    def create():
+        return Monitor(WheelLegBalanceEnv(model_path=model_path, spec_path=spec_path),
+                       str(Path(log_dir)/f"worker-{rank}.monitor.csv"))
+    return create
+
+
+class EvaluationCallback(BaseCallback):
+    def __init__(self, run, interval=65536):
+        super().__init__()
+        self.run = run
+        self.interval = interval
+        self.next_at = interval
+        self.best = (-float("inf"), -float("inf"), -float("inf"))
+        self.history = []
+        self.started = time.perf_counter()
+
+    def _on_step(self):
+        if self.num_timesteps < self.next_at:
+            return True
+        self.next_at += self.interval
+        r = evaluate(self.model, self.run/"model"/"robot.xml", self.run/"policy_spec.json", episodes=8, seed=20000)
+        summary = {"timesteps": self.num_timesteps, "wall_seconds": time.perf_counter()-self.started,
+                   **{k:v for k,v in r.items() if k != "trials"}}
+        self.history.append(summary)
+        self.model.save(self.run/"latest_model")
+        key = (r["qualified_balance_rate"], r["horizon_success_rate"], r["mean_return"])
+        if key > self.best:
+            self.best = key
+            self.model.save(self.run/"best_model")
+            (self.run/"best-validation.json").write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
+            (self.run/"best-selection.json").write_text(json.dumps({"timesteps":self.num_timesteps,
+                "selection_priority":["qualified_balance_rate", "horizon_success_rate", "mean_return"],
+                "score":key}, indent=2), encoding="utf-8")
+        (self.run/"training-history.json").write_text(json.dumps(self.history, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("EVALUATION " + json.dumps(summary, ensure_ascii=False), flush=True)
+        return True
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--steps", type=int, default=524288)
+    p.add_argument("--envs", type=int, default=8)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--resume", type=Path)
+    p.add_argument("--learning-rate", type=float, default=1e-4)
+    p.add_argument("--run-dir", type=Path)
+    args = p.parse_args()
+    if args.steps <= 0 or not 1 <= args.envs <= 16:
+        p.error("--steps must be positive and --envs between 1 and 16")
+    if not np.isfinite(args.learning_rate) or args.learning_rate <= 0:
+        p.error("--learning-rate must be finite and positive")
+    torch.set_num_threads(1)
+    run = args.run_dir or PROJECT / "outputs" / "wheelleg-ppo" / datetime.now().strftime("%Y%m%d-%H%M%S")
+    run.mkdir(parents=True, exist_ok=False)
+    (run/"model").mkdir()
+    xml = DEFAULT_MODEL.read_text(encoding="utf-8")
+    (run/"model"/"robot.xml").write_text(xml, encoding="utf-8")
+    for mesh in ET.fromstring(xml).findall("./asset/mesh"):
+        file = mesh.get("file")
+        target = run/"model"/file
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(DEFAULT_MODEL.parent/file, target)
+    shutil.copy2(DEFAULT_SPEC, run/"policy_spec.json")
+    # Preserve exact environment code for this experiment's provenance.
+    shutil.copy2(Path(__file__).with_name("env.py"), run/"env-source.py")
+    (run/"source"/"wheelleg_rl").mkdir(parents=True)
+    (run/"source"/"robot_interface").mkdir()
+    for file in Path(__file__).parent.glob("*.py"):
+        shutil.copy2(file, run/"source"/"wheelleg_rl"/file.name)
+    for file in (PROJECT/"robot_interface").glob("*.py"):
+        shutil.copy2(file, run/"source"/"robot_interface"/file.name)
+    config = {"seed": args.seed, "n_envs": args.envs, "requested_steps": args.steps,
+              "model_sha256": hashlib.sha256(xml.encode()).hexdigest(),
+              "policy_hz": 100, "physics_hz": 1000, "observation_dimensions": 18,
+              "action_dimensions": 2, "hip_pd": {"kp":50, "kd":.8},
+              "wheel_torque_cap_nm":2.8, "hip_torque_cap_nm":3.5,
+              "episode_seconds":10, "initial_pitch_range_deg":[-3,3],
+              "reward_version":"balance_v3_velocity_penalty", "yaw_rate_penalty":2.0,
+              "horizontal_velocity_penalty":20.0, "learning_rate":args.learning_rate,
+              "device":"cpu", "resume_checkpoint":str(args.resume) if args.resume else None,
+              "source_env_sha256":hashlib.sha256(Path(__file__).with_name("env.py").read_bytes()).hexdigest()}
+    (run/"config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
+    (PROJECT/"outputs"/"wheelleg-ppo"/"latest-run.txt").write_text(str(run.resolve()), encoding="utf-8")
+    model_path, spec_path = run/"model"/"robot.xml", run/"policy_spec.json"
+    baseline = evaluate(None, model_path, spec_path, episodes=20)
+    (run/"zero-torque-baseline.json").write_text(json.dumps(baseline, ensure_ascii=False, indent=2), encoding="utf-8")
+    funcs = [factory(model_path, spec_path, i, run) for i in range(args.envs)]
+    env = SubprocVecEnv(funcs, start_method="spawn") if args.envs > 1 else DummyVecEnv(funcs)
+    env.seed(args.seed)
+    if args.resume:
+        model = PPO.load(args.resume, env=env, device="cpu", learning_rate=args.learning_rate,
+                         tensorboard_log=str(PROJECT/"logs"/"wheelleg"))
+    else:
+        model = PPO("MlpPolicy", env, device="cpu", seed=args.seed, verbose=0,
+                    learning_rate=args.learning_rate, n_steps=512, batch_size=256, n_epochs=10,
+                    gamma=.995, gae_lambda=.95, clip_range=.2, ent_coef=0.0,
+                    policy_kwargs={"net_arch":{"pi":[64,64],"vf":[64,64]}, "log_std_init":-2.0},
+                    tensorboard_log=str(PROJECT/"logs"/"wheelleg"))
+    callback = EvaluationCallback(run)
+    print(f"RUN_DIR {run}", flush=True)
+    print(f"Training {args.steps} steps with {args.envs} CPU environments", flush=True)
+    started = time.perf_counter()
+    try:
+        model.learn(total_timesteps=args.steps, callback=callback, tb_log_name=run.name,
+                    reset_num_timesteps=True)
+    except KeyboardInterrupt:
+        print("Interrupted; saving current policy.", flush=True)
+    finally:
+        model.save(run/"final_model")
+        if not (run/"best_model.zip").exists():
+            model.save(run/"best_model")
+        env.close()
+    best = PPO.load(run/"best_model", device="cpu")
+    result = evaluate(best, model_path, spec_path, episodes=30, seed=10000)
+    (run/"evaluation.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("FINAL " + json.dumps({"run":str(run), "steps":model.num_timesteps,
+                "training_wall_seconds":time.perf_counter()-started,
+                **{k:v for k,v in result.items() if k != "trials"}}, ensure_ascii=False), flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,554 @@
+{
+  "version": 1,
+  "table": "../称重表.xlsx",
+  "units": "g per item",
+  "method": "Measured assembly masses; uniform density within each grouped measurement; recombine CAD geometry tensors",
+  "unweighed_parts_policy": "retain_original_geometry_density_1200",
+  "calibration_grade": "quick_approximation_not_full_physical_identification",
+  "groups": [
+    {
+      "name": "DM3519-6",
+      "table_rows": [
+        5
+      ],
+      "part_ids": [
+        "part_006"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四台关节电机，按刚体归属和电机几何识别"
+    },
+    {
+      "name": "DM3519-51",
+      "table_rows": [
+        5
+      ],
+      "part_ids": [
+        "part_051"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四台关节电机，按刚体归属和电机几何识别"
+    },
+    {
+      "name": "DM3519-61",
+      "table_rows": [
+        5
+      ],
+      "part_ids": [
+        "part_061"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四台关节电机，按刚体归属和电机几何识别"
+    },
+    {
+      "name": "DM3519-72",
+      "table_rows": [
+        5
+      ],
+      "part_ids": [
+        "part_072"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四台关节电机，按刚体归属和电机几何识别"
+    },
+    {
+      "name": "电机支架-50",
+      "table_rows": [
+        4
+      ],
+      "part_ids": [
+        "part_050"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个电机安装支架，几何识别"
+    },
+    {
+      "name": "电机支架-52",
+      "table_rows": [
+        4
+      ],
+      "part_ids": [
+        "part_052"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个电机安装支架，几何识别"
+    },
+    {
+      "name": "电机支架-74",
+      "table_rows": [
+        4
+      ],
+      "part_ids": [
+        "part_074"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个电机安装支架，几何识别"
+    },
+    {
+      "name": "电机支架-78",
+      "table_rows": [
+        4
+      ],
+      "part_ids": [
+        "part_078"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个电机安装支架，几何识别"
+    },
+    {
+      "name": "底板",
+      "table_rows": [
+        16
+      ],
+      "part_ids": [
+        "part_001"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "280×170×3 mm 底板"
+    },
+    {
+      "name": "树莓派及保护壳",
+      "table_rows": [
+        8
+      ],
+      "part_ids": [
+        "part_088"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认 40×140×120 mm 大方块对应树莓派及保护壳；110g按该总成计"
+    },
+    {
+      "name": "变压器",
+      "table_rows": [
+        18
+      ],
+      "part_ids": [
+        "part_109"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认 40×60×40 mm 小方块对应变压器"
+    },
+    {
+      "name": "达妙板及模型外壳",
+      "table_rows": [
+        19
+      ],
+      "part_ids": [
+        "part_106",
+        "part_107",
+        "part_108"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "59×43 mm 控制板区域按28g总成近似，壳体与板卡之间按体积分配，待称重范围确认"
+    },
+    {
+      "name": "支架板",
+      "table_rows": [
+        17
+      ],
+      "part_ids": [
+        "part_105"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "190×154×3 mm 镂空支架板，几何识别"
+    },
+    {
+      "name": "电池及电池架开关",
+      "table_rows": [
+        12
+      ],
+      "part_ids": [
+        "part_080",
+        "part_081",
+        "part_082",
+        "part_083",
+        "part_084",
+        "part_085",
+        "part_086",
+        "part_087"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "电池、托架、开关相关几何共用666g预算，按体积近似分配"
+    },
+    {
+      "name": "两组电池固定结构",
+      "table_rows": [
+        14,
+        15
+      ],
+      "part_ids": [
+        "part_089",
+        "part_090",
+        "part_093",
+        "part_094",
+        "part_095",
+        "part_096",
+        "part_097",
+        "part_098"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "暂将两块侧固定件与六根立柱合计按27+27g计；此分组待确认，避免与666g重复"
+    },
+    {
+      "name": "大腿杆-2",
+      "table_rows": [
+        1
+      ],
+      "part_ids": [
+        "part_002"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个大腿裸杆，几何识别"
+    },
+    {
+      "name": "大腿杆-3",
+      "table_rows": [
+        1
+      ],
+      "part_ids": [
+        "part_003"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个大腿裸杆，几何识别"
+    },
+    {
+      "name": "大腿杆-73",
+      "table_rows": [
+        1
+      ],
+      "part_ids": [
+        "part_073"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个大腿裸杆，几何识别"
+    },
+    {
+      "name": "大腿杆-77",
+      "table_rows": [
+        1
+      ],
+      "part_ids": [
+        "part_077"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "四个大腿裸杆，几何识别"
+    },
+    {
+      "name": "内小腿-4",
+      "table_rows": [
+        6
+      ],
+      "part_ids": [
+        "part_004"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "内侧宽支架型小腿按41g；内外命名按几何推定"
+    },
+    {
+      "name": "内小腿-62",
+      "table_rows": [
+        6
+      ],
+      "part_ids": [
+        "part_062"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "内侧宽支架型小腿按41g；内外命名按几何推定"
+    },
+    {
+      "name": "外小腿-5",
+      "table_rows": [
+        7
+      ],
+      "part_ids": [
+        "part_005"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "外侧薄小腿按17g；内外命名按几何推定"
+    },
+    {
+      "name": "外小腿-76",
+      "table_rows": [
+        7
+      ],
+      "part_ids": [
+        "part_076"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "外侧薄小腿按17g；内外命名按几何推定"
+    },
+    {
+      "name": "小法兰轴承-53",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_053"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似"
+    },
+    {
+      "name": "小法兰轴承-54",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_054"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似"
+    },
+    {
+      "name": "小法兰轴承-100",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_100"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似"
+    },
+    {
+      "name": "小法兰轴承-101",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_101"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似"
+    },
+    {
+      "name": "小法兰轴承-64",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_064"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似"
+    },
+    {
+      "name": "小法兰轴承-70",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_070"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似"
+    },
+    {
+      "name": "小法兰轴承-112",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_112"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似"
+    },
+    {
+      "name": "小法兰轴承-113",
+      "table_rows": [
+        10
+      ],
+      "part_ids": [
+        "part_113"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "17mm法兰外径、5mm厚，每个大腿两只，共八只，按6.5g/只近似"
+    },
+    {
+      "name": "打印联轴器-1",
+      "table_rows": [
+        11
+      ],
+      "part_ids": [
+        "part_058",
+        "part_059"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认四个大腿处使用打印联轴器；每对半件合计18g，按体积分配"
+    },
+    {
+      "name": "打印联轴器-2",
+      "table_rows": [
+        11
+      ],
+      "part_ids": [
+        "part_056",
+        "part_057"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认四个大腿处使用打印联轴器；每对半件合计18g，按体积分配"
+    },
+    {
+      "name": "打印联轴器-3",
+      "table_rows": [
+        11
+      ],
+      "part_ids": [
+        "part_067",
+        "part_068"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认四个大腿处使用打印联轴器；每对半件合计18g，按体积分配"
+    },
+    {
+      "name": "打印联轴器-4",
+      "table_rows": [
+        11
+      ],
+      "part_ids": [
+        "part_065",
+        "part_066"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认四个大腿处使用打印联轴器；每对半件合计18g，按体积分配"
+    },
+    {
+      "name": "大法兰轴承-7",
+      "table_rows": [
+        2
+      ],
+      "part_ids": [
+        "part_007"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "39mm法兰外径、7mm厚，轮端每侧一只，共两只，按24g/只近似"
+    },
+    {
+      "name": "大法兰轴承-75",
+      "table_rows": [
+        2
+      ],
+      "part_ids": [
+        "part_075"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "39mm法兰外径、7mm厚，轮端每侧一只，共两只，按24g/只近似"
+    },
+    {
+      "name": "M3508-1",
+      "table_rows": [
+        9
+      ],
+      "part_ids": [
+        "part_008",
+        "part_009",
+        "part_010",
+        "part_011",
+        "part_032",
+        "part_033",
+        "part_034",
+        "part_035",
+        "part_036",
+        "part_037",
+        "part_038",
+        "part_039",
+        "part_040",
+        "part_041",
+        "part_042",
+        "part_043",
+        "part_044",
+        "part_045",
+        "part_046",
+        "part_047",
+        "part_048"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "整台M3508的385g分配给电机和减速器几何；外置大轴承和垫片另计。沿用原模型电机与轮子的运动归属"
+    },
+    {
+      "name": "M3508-2",
+      "table_rows": [
+        9
+      ],
+      "part_ids": [
+        "part_117",
+        "part_118",
+        "part_119",
+        "part_120",
+        "part_141",
+        "part_142",
+        "part_143",
+        "part_144",
+        "part_145",
+        "part_146",
+        "part_147",
+        "part_148",
+        "part_150",
+        "part_151",
+        "part_152",
+        "part_153",
+        "part_154",
+        "part_155",
+        "part_156",
+        "part_157",
+        "part_149"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "整台M3508的385g分配给电机和减速器几何；外置大轴承和垫片另计。沿用原模型电机与轮子的运动归属"
+    },
+    {
+      "name": "轮毂含轮胎-1",
+      "table_rows": [
+        3
+      ],
+      "part_ids": [
+        "part_049"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认58g包含轮胎，按轮几何整体近似"
+    },
+    {
+      "name": "轮毂含轮胎-2",
+      "table_rows": [
+        3
+      ],
+      "part_ids": [
+        "part_071"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认58g包含轮胎，按轮几何整体近似"
+    },
+    {
+      "name": "外购轮联轴器-1",
+      "table_rows": [
+        13
+      ],
+      "part_ids": [
+        "part_091",
+        "part_092"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认两个轮子使用外购联轴器；每对半件合计46.5g，按体积分配"
+    },
+    {
+      "name": "外购轮联轴器-2",
+      "table_rows": [
+        13
+      ],
+      "part_ids": [
+        "part_110",
+        "part_111"
+      ],
+      "distribution": "mesh_volume",
+      "basis": "用户确认两个轮子使用外购联轴器；每对半件合计46.5g，按体积分配"
+    }
+  ],
+  "pending_confirmation": [
+    "两项27g电池固定结构的确切范围及是否被666g总成包含，目前按独立54g分配给侧固定件与立柱。",
+    "内外小腿命名、法兰轴承数量及部件识别来自几何推定。",
+    "达妙板28g、树莓派110g是否包含所示外壳；目前分别作为各自模型区域总成质量使用。",
+    "总成内各零件按体积分配质量，电池和电机内部的实际质量分布仍是近似。",
+    "40个未分配CAD零件未增加几何；其质量可能部分由电机/电池等总成称重涵盖，尚无逐件归属。",
+    "未设置电机转子/减速器等效转动惯量；沿用原模型运动归属和armature，不等于实物辨识。"
+  ]
+}
