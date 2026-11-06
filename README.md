@@ -1,160 +1,153 @@
-# 轮足强化学习：Windows 训练环境
+# 轮足强化学习：仿真训练、V4 实车验证与 V5 预研
 
-本项目已跑通标准倒立摆，并建立你们双五连杆轮足模型的Gymnasium环境与PPO训练流程。轮足策略控制两轮力矩，四个关节由PD保持选定腿姿态。当前成果属于近似模型下的平地仿真验证，尚未接入实物。
+> 更新：2026-11-06  
+> 当前阶段：**V4 已完成仿真与实车短时验证；V5 腿部 RL 只完成接口与可行性验证，尚未训练，不可上实车。**
 
-## 轮足PPO入口
+| 项目 | 当前结果 |
+|---|---|
+| 仿真验收 | `20261106-actuator-rand`：15 种工况 × 30 回合全部合格 |
+| 实车验证 | 2026-11-06 连续自由平衡 **57.5 s**，操作员正常停驱，无故障 |
+| 当前问题 | 实车存在 **8 Hz** 力矩打满极限环，证据指向机械驱动链 |
+| 观测演进 | V1–V3 **18 维** → V4 **21 维**（+航向/轮行程）→ V5 **25 维**（+髋目标回显） |
+| 当前部署 | 树莓派 `/home/robot/wheelleg/upper-ground-actuator-rand-20261106` |
+| 遗留项 | 8 Hz 机械问题；V5 训练与下位机支持；传感器噪声/固定延迟建模 |
 
-详细说明见 [wheelleg_rl/README.md](wheelleg_rl/README.md)，项目进度见 [PROGRESS.md](PROGRESS.md)。以下命令在PowerShell运行：
+## 项目一句话
+
+两轮四关节轮足机器人：四个髋关节由 MC02 本地 PD 保持站姿，PPO 策略只输出两个轮子的输出轴力矩；策略在树莓派上 100 Hz 推理，通过 UART 460800（v2 / profile 5）发给 MC02，再经 CAN 驱动 DM3519 与 M3508+C620。仿真用 MuJoCo，训练用 Stable-Baselines3 PPO。
+
+## 文档入口
+
+- [PROGRESS.md](PROGRESS.md)：按时间倒序的完整进度、决策与证据。
+- [HANDOFF_20261106.md](HANDOFF_20261106.md)：交接摘要、现场要点、下一步。
+- [项目解析.md](项目解析.md)：项目验收视角的整体解析、风险与里程碑。
+- [课设详细解析.md](课设详细解析.md)：课程设计/PPT 用的原理、奖励演化、调试案例与 17 页大纲。
+- [wheelleg_rl/README.md](wheelleg_rl/README.md)：环境、训练、评估、ONNX 导出。
+- [robot_interface/README.md](robot_interface/README.md)：18/21/25 维观测接口、单位与坐标系。
+- [robot_link/README.md](robot_link/README.md)：上位机协议、地面控制、部署与检查。
+- [下位机固件快照](下位机/RM_Ground_Template_20261106.zip)：当前固件源码 + 正式 HEX。
+
+## 快速开始
+
+在 PowerShell 中：
 
 ```powershell
 Set-Location E:\RL
-# 观看已评估后推荐的轮足策略
+
+# 观看当前推荐策略（recommended-run.txt 已指向 20261106-actuator-rand）
 .\.venv\Scripts\python.exe -m wheelleg_rl.watch
+
 # 检查自定义环境
 .\.venv\Scripts\python.exe -m wheelleg_rl.check_env
-# 从头训练一轮，8个并行环境
-.\.venv\Scripts\python.exe -m wheelleg_rl.train --steps 524288 --envs 8
+
+# 评估当前策略（30 回合，实测摩擦/惯量/延迟）
+.\.venv\Scripts\python.exe -m wheelleg_rl.evaluate outputs\wheelleg-ppo\20261106-actuator-rand `
+  --episodes 30 --wheel-friction measured --wheel-torque-cap 0.8 `
+  --wheel-armature 0.0044 --control-delay measured
+
+# 导出 ONNX
+.\.venv\Scripts\python.exe -m wheelleg_rl.export_policy outputs\wheelleg-ppo\20261106-actuator-rand
+
+# 再训练一轮（目录必须是新目录，train.py 不覆盖已有目录）
+.\.venv\Scripts\python.exe -m wheelleg_rl.train --steps 4194304 --envs 14 --seed 41 `
+  --learning-rate 5e-5 `
+  --resume outputs\wheelleg-ppo\20261106-heading-v4\best_model.zip `
+  --run-dir outputs\wheelleg-ppo\my-new-run
 ```
 
-训练输出位于`outputs/wheelleg-ppo/时间戳`，包含冻结模型、策略检查点、独立评估和日志。推荐目录由`recommended-run.txt`记录；最新启动目录由`latest-run.txt`记录。以下标准倒立摆章节保留供学习和环境复现。
+## 当前结果
 
-## 电脑与树莓派通信测试
+### 仿真
 
-已设计WheelLeg Link v1二进制协议，并准备独立测试程序，详见[通信协议与两机测试步骤](robot_link/README.md)。先用局域网TCP测试，再沿用相同帧到UART。电脑模拟MC02、树莓派返回测试/ONNX力矩，程序不发送电机指令。
+当前基准 `outputs/wheelleg-ppo/20261106-actuator-rand`：
 
-```powershell
-Set-Location E:\RL
-# 打包可复制到树莓派的程序、冻结策略及接口
-.\.venv\Scripts\python.exe -m robot_link.make_bundle
-# 先在本机检查协议和TCP收发
-.\.venv\Scripts\python.exe -m unittest robot_link.test_protocol -v
-.\.venv\Scripts\python.exe -m robot_link.self_test
-```
+- 4.19M 步，14 环境，1808 s（约 30 min），best_model 在 3,997,700 步；
+- 15 种工况 × 30 回合全部合格；
+- 基准：俯仰 RMS 0.22°、漂移 0.067 m、航向最大 3.3°、力矩打满 0%；
+- 最坏角（+15 ms、增益 1.25、间隙 1.5°）：俯仰 RMS 0.85°、打满 17%，仍合格；
+- 零力矩对照：平均存活 0.62 s，PPO 10 s。
 
-测试包位于`outputs/robot-link-test.zip`。本机测试通过不代表树莓派网络或UART已经验证；2026-10-29检查旧地址192.168.5.3的SSH连接仍超时。
+### 实车
 
-## 已选择的工具
+- 2026-11-06：连续平衡 **57.5 s**，5748 条 RUN，控制周期中位 10.0 ms，推理中位 0.41 ms；
+- 操作员双下正常停驱，无故障，IMU 未掉数据；
+- 遗留：8 Hz 力矩打满（47–55%），俯仰峰峰值 2–4°，对减速箱/电机不友好；
+- 传递函数证据：轮速/俯仰角速度在实物上随频率下降、多约 +20° 相位，指向机械驱动链柔性/间隙，不是延迟、IMU 或推理链路。
 
-| 工具 | 用途 |
-| --- | --- |
-| Python 3.12 独立虚拟环境 | 隔离项目依赖 |
-| MuJoCo | 刚体动力学、接触和约束仿真 |
-| Gymnasium | 统一观测、动作、奖励、复位接口 |
-| Stable-Baselines3 / PPO | 收集仿真数据和训练策略 |
-| PyTorch CPU | 神经网络计算 |
-| TensorBoard | 查看训练曲线 |
-| ONNX / ONNX Runtime | 为后续模型导出和推理准备依赖 |
+## 目录结构
 
-使用 CPU 版 PyTorch。`torch.cuda.is_available()` 为 False 是这套配置的正常结果，不表示 RTX 4070 显卡故障。常规 MuJoCo 仿真使用 CPU；后续是否改用 GPU，应根据实际训练速度评估。
+| 目录/文件 | 作用 |
+|---|---|
+| `wheelleg_rl/` | Gymnasium 环境、PPO 训练、评估、ONNX 导出、回放 |
+| `robot_interface/` | 仿真/实物共用观测、策略运行时、V1–V5 接口规格 |
+| `robot_link/` | UART v2 协议、地面控制状态机、部署打包、检查脚本 |
+| `model_tools/` | 质量标定、模型生成、姿态标定、方向迁移、模型查看 |
+| `模型/` | MJCF/STL、质量校准、固定机身测试、自由机身地面场景 |
+| `下位机/RM_Ground_Template/` | MC02 固件（独立 Git 仓库）；快照见 `RM_Ground_Template_20261106.zip` |
+| `outputs/wheelleg-ppo/` | 训练轮次、检查点、评估、日志；当前推荐 `20261106-actuator-rand` |
+| `outputs/robot-link/` | 实物日志、通信/摩擦/部署检查与部署证据 |
+| `outputs/baselines/` | 冻结基准包（模型/ONNX/源码快照/哈希） |
+| `logs/` | TensorBoard 事件日志 |
+| `PROGRESS.md` | 全量进度记录 |
+| `项目解析.md`、`课设详细解析.md` | 验收解析与课设 PPT 材料 |
 
-本机：Windows 11、Ryzen 9 7940HX（16 核 32 线程）、约 32 GB 内存、RTX 4070 Laptop（8 GB 显存）。
+> 2026-11-06 已把现有 `outputs/`、`logs/`、`模型/` 纳入 Git 归档；`.gitignore` 仍忽略 `outputs/` 和 `logs/`，以后新训练产生的新文件默认不会自动跟踪，避免仓库继续膨胀。
 
-## 本次验证结果
+## 关键接口
 
-2026-10-12 完成安装和运行验证：
+| 项 | 值 |
+|---|---|
+| 观测 | V1–V3：18 维；V4：21 维；V5：25 维 |
+| 18 维组成 | 重力 3 + 机体角速度 3 + 髋角 4 + 髋角速度 4 + 轮速 2 + 上一步动作 2 |
+| V4 新增 | `heading_rad` 1 + `wheel_travel_rad` 2（缩放 1.0 / 0.1） |
+| V5 新增 | 上一条髋 PD 目标偏移 4（缩放 2.0） |
+| 动作 | V4：2 维轮力矩；V5：6 维（两轮力矩 + 四个髋目标偏移） |
+| 动作缩放 | ×2.8 N·m；实车地面模式夹到 ±0.8 N·m |
+| 策略/物理频率 | 100 Hz / 1000 Hz |
+| 通信 | UART 460800 8N1，v2 / profile 5，100 Hz，30 ms 源期限 |
+| 髋 PD | Kp 50 / Kd 0.8 / ±3.5 N·m / 1 kHz（MC02） |
 
-| 项目 | 结果 |
-| --- | --- |
-| Python | 3.12.15 |
-| PyTorch | 2.14.1+cpu |
-| MuJoCo | 3.15.0 |
-| Gymnasium | 1.4.0 |
-| Stable-Baselines3 | 2.9.0 |
-| TensorBoard | 2.21.0 |
-| ONNX / ONNX Runtime | 1.23.2 / 1.31.0 |
-| pip 依赖检查 | 无冲突 |
-| CartPole 与 MuJoCo 物理运行 | 通过 |
-| MuJoCo 离屏渲染 | 通过 |
-| ONNX Runtime CPU 推理 | 通过 |
-| TensorBoard 事件日志读取 | 通过，49 个记录步点 |
-| PPO 训练 | InvertedPendulum-v5，实际 50,176 步 |
-| 保存模型后重新加载评估 | 10 回合，每回合均达到 1,000 步上限 |
+## V5 预研状态
 
-评估平均回报为 1,000，标准差为 0。这是标准倒立摆上的结果，只证明当前环境与示例训练链路工作正常。完整输出见 `outputs\InvertedPendulum-v5\seed-0\evaluation.json`；训练日志见 `outputs\mujoco-training.log`。
+V5 只完成**接口设计、暖启动和可行性验证**：
 
-## 日常使用
+- 观测 25 维、动作 6 维；
+- 髋目标 = 站姿 + `a[2:6] × 0.5 rad`；
+- 髋 PD 仍在 MC02 1 kHz 运行，不把关节力矩直接交给策略；
+- 奖励增加 `-0.2·‖a_hip‖²`，动作变化惩罚同样作用于髋；
+- 已验证髋范围、随机动作、噪声、暖启动和观测回显；
+- **未训练**；MC02 COMMAND 帧还没有 4 个髋目标字段，`PolicyRuntime` 会拒绝 V5。
 
-在 PowerShell 中先进入项目目录：
+截止前**不要**把 V5 当作可部署结果。
 
-```powershell
-Set-Location E:\RL
-```
+## 下位机与固件快照
 
-以下命令直接使用虚拟环境中的 Python，不需要激活环境，也不需要更改 PowerShell 执行策略。
+当前固件工程：`下位机/RM_Ground_Template/`（独立 Git 仓库）。
 
-### 1. 检查环境
+归档快照：[`下位机/RM_Ground_Template_20261106.zip`](下位机/RM_Ground_Template_20261106.zip)
 
-```powershell
-.\.venv\Scripts\python.exe .\check_env.py
-```
+- 357 个源码/工程/文档文件 + 正式 HEX；
+- 6.15 MB；
+- SHA256：`035fc68ed6ffa3919e5debd6ccc2bcd2a1ce60cf48a372289019b8d07df20af4`；
+- 正式 HEX SHA256：`b17fedfbc58a66405f2de826fbd79a4576b87b759a529626ffcc845075d6953a`；
+- 快照包含工作区改动，排除了 `.git`、`MDK-ARM/Build`、`Objects` 等构建产物；
+- 快照内附 `SNAPSHOT_INFO.md` 和 `SHA256SUMS.txt`。
 
-检查两个环境的观测与动作接口、100 步物理运行、数值有效性，以及 MuJoCo 离屏渲染。检查报告和截图保存到 `outputs\checks`。
+已删除无用的旧下位机目录 `dog_-leg_-hero_-drop_-shot`；当前只保留 `RM_Ground_Template`。
 
-标准 MuJoCo 倒立摆的动作范围为 [-3, 3]，检查时 SB3 会提示建议使用 [-1, 1] 的归一化动作范围。这是通用建议，检查仍能通过；后续自定义轮足环境应明确动作归一化和物理量缩放。
+## 已知问题
 
-### 2. 训练连续动作 MuJoCo 倒立摆
-
-```powershell
-.\.venv\Scripts\python.exe .\train_demo.py
-```
-
-默认环境是 `InvertedPendulum-v5`，策略控制滑块上的连续力，让摆杆保持直立。默认训练请求为 50,000 步，PPO 按完整批次收集数据，实际步数会略多。
-
-脚本执行：创建环境 → PPO 训练 → 保存模型 → 重新加载模型 → 独立评估 10 回合。训练时不实时绘图，以减少开销。
-
-输出保存在 `outputs\InvertedPendulum-v5\seed-0`：
-
-- `ppo.zip`：训练检查点。
-- `evaluation.json`：评估回报、回合长度和训练步数。
-- `train.monitor.csv`：训练期间的回合记录。
-- `trained-preview.png`：加载后的策略在仿真中运行的截图。
-
-同一环境、同一种子的再次训练会覆盖对应模型、评估文件和回合记录。需要保留另一次实验时，可使用不同的 `--seed`。
-
-### 3. 观看保存后的模型
-
-```powershell
-.\.venv\Scripts\python.exe .\train_demo.py --watch
-```
-
-该命令只加载已保存的模型进行推理。结束时在 PowerShell 中按 Ctrl+C。
-
-### 4. 查看训练曲线
-
-```powershell
-.\.venv\Scripts\tensorboard.exe --logdir .\logs --host 127.0.0.1 --port 6006
-```
-
-打开浏览器访问 http://127.0.0.1:6006 。停止服务时按 Ctrl+C。
-
-启动时若提示未安装 TensorFlow，本项目使用 PyTorch，常规训练标量曲线仍可正常显示，不需要额外安装 TensorFlow。
-
-- `rollout/ep_rew_mean`：最近训练回合的平均回报。
-- `rollout/ep_len_mean`：最近训练回合的平均长度。
-- `time/fps`：采样与训练的综合速度。
-
-倒立摆回合越长，通常表示保持平衡越久。仍需结合独立评估判断效果。这个示例每回合上限为 1,000 步。
-
-### 5. 可选：训练离散动作倒立摆
-
-```powershell
-.\.venv\Scripts\python.exe .\train_demo.py --env CartPole-v1
-.\.venv\Scripts\python.exe .\train_demo.py --env CartPole-v1 --watch
-```
-
-CartPole 只选择向左或向右推，与轮足连续电机控制的接口不同，主要用于理解强化学习。
-
-### 6. 修改训练长度或随机种子
-
-```powershell
-.\.venv\Scripts\python.exe .\train_demo.py --steps 100000 --seed 1
-```
+1. **8 Hz 极限环**：仿真打满 0%，实车仍 47–55%；已排除延迟、IMU、推理、接触、横滚；下一步做堵轮空程、轮毂/被动关节晃量、架空正弦响应。
+2. **V5 不可部署**：MC02 缺髋目标字段；髋电机动力学未辨识；训练未开始。
+3. **sim2real 仍有差距**：传感器噪声、固定延迟模式、真实机械柔性/间隙未完全建模。
+4. **可靠性**：IMU/USB 掉线曾导致停驱；长时重复性试验不足。
 
 ## 安装与复现
 
-`requirements.in` 是直接依赖列表，`requirements.lock.txt` 记录本次实际安装的全部版本。
-
-首次安装路线：
+- Windows 11，Python 3.12；
+- PyTorch CPU 版、MuJoCo 3.15、Gymnasium 1.4、Stable-Baselines3 2.9、ONNX Runtime 1.31；
+- 依赖版本见 `requirements.in` / `requirements.lock.txt`；
+- 首次安装：
 
 ```powershell
 py -V:Astral/CPython3.12.15 -m venv .venv
@@ -163,58 +156,21 @@ py -V:Astral/CPython3.12.15 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r .\requirements.in
 ```
 
-在另一台 Windows x64 机器上，先创建 Python 3.12 环境，再按锁定版本复现：
+> 使用 CPU 版 PyTorch 是刻意选择：网络只有 64×64，MuJoCo 主要吃 CPU；`torch.cuda.is_available()` 为 False 属正常现象。
+
+## 标准倒立摆（历史）
+
+项目最初用 `InvertedPendulum-v5` 验证 MuJoCo + Gymnasium + PPO 链路，`train_demo.py` 可完成训练、保存、重载和评估。该示例只证明环境与训练链路工作，不代表轮足能力：
 
 ```powershell
-python -m pip install -r requirements.lock.txt --extra-index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe .\train_demo.py
+.\.venv\Scripts\python.exe .\train_demo.py --watch
 ```
-
-锁定文件针对本次 Windows 环境；不要直接拿它在树莓派安装。树莓派只需要目标平台的推理依赖和实际策略。
-
-## 接入你们的轮足机器人
-
-已知选型：双五连杆、四个 DM3519 关节电机、两个带减速箱的 M3508 轮驱动电机及C620、树莓派 5、MC02 下位机。轮端电流与输出轴力矩的换算系数仍需确认。
-
-已收到CAD导出的五连杆MJCF，并于2026-10-19生成质量速改版。模型位于 `模型\local_mveopfa7_g1s23n_mjcf_stl\robot.mass-calibrated.xml`，总质量约4.380kg。详细映射、近似项和验证结果见同目录 `质量速改说明.md`。
-
-查看速改版：
-
-```powershell
-.\.venv\Scripts\python.exe .\model_tools\view_model.py
-```
-
-已在该模型基础上建立自由机身训练场景和自定义Gymnasium环境，18维观测、2维轮力矩动作、奖励与复位规则已实现，代码位于`wheelleg_rl`。
-
-第一版控制任务：关节 PD 保持选定腿姿态，策略输出两轮力矩。确认三维平衡后，逐步开放腿部动作。关节 PD、力矩限幅、轮力矩到电流的映射、策略周期和延迟需在仿真与实物中保持一致。
-
-质量速改版本身仍保留原固定机身配置。其后已另建固定机身运动测试模型和自由机身地面场景，原模型均保留。轮足PPO已实际进行训练；部分零件归属及总成内部质量分布仍为近似，尚未完成电机动态辨识与实物验证。最新状态见 `PROGRESS.md`。
-
-固定机身四关节运动测试（约30秒）：
-
-```powershell
-.\.venv\Scripts\python.exe .\model_tools\test_leg_motion.py
-```
-
-自由机身地面接触检查（约4秒，轮子零力矩，无平衡控制，会倾斜/机身碰地）：
-
-```powershell
-.\.venv\Scripts\python.exe .\model_tools\test_ground_scene.py
-```
-
-地面场景六路均为输出轴力矩接口，关节±3.5N·m、轮端±2.8N·m；采用简化机器人-地面碰撞体，未启用自碰撞。详细说明见模型目录的`自由机身地面场景说明.md`。
-
-传感器状态转18维观测、ONNX推理与两轮力矩缩放的离线演示：
-
-```powershell
-.\.venv\Scripts\python.exe .\robot_interface\demo_sensor_to_policy.py
-```
-
-该演示读取样例状态，网络固定输出零，不是平衡控制器，也不发送电机指令。状态字段、单位、坐标系、训练部署共用方式及后续通信要求见`robot_interface\README.md`。
 
 ## 官方参考
 
 - MuJoCo Python：https://mujoco.readthedocs.io/en/stable/python.html
-- Gymnasium MuJoCo 倒立摆：https://gymnasium.farama.org/environments/mujoco/inverted_pendulum/
+- Gymnasium MuJoCo：https://gymnasium.farama.org/environments/mujoco/inverted_pendulum/
 - Stable-Baselines3 PPO：https://stable-baselines3.readthedocs.io/en/master/modules/ppo.html
 - 自定义环境：https://stable-baselines3.readthedocs.io/en/master/guide/custom_env.html
 - ONNX Runtime：https://onnxruntime.ai/docs/
