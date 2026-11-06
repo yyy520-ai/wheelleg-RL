@@ -18,6 +18,21 @@ Set-Location E:\RL
 
 训练输出位于`outputs/wheelleg-ppo/时间戳`，包含冻结模型、策略检查点、独立评估和日志。推荐目录由`recommended-run.txt`记录；最新启动目录由`latest-run.txt`记录。以下标准倒立摆章节保留供学习和环境复现。
 
+## 电脑与树莓派通信测试
+
+已设计WheelLeg Link v1二进制协议，并准备独立测试程序，详见[通信协议与两机测试步骤](robot_link/README.md)。先用局域网TCP测试，再沿用相同帧到UART。电脑模拟MC02、树莓派返回测试/ONNX力矩，程序不发送电机指令。
+
+```powershell
+Set-Location E:\RL
+# 打包可复制到树莓派的程序、冻结策略及接口
+.\.venv\Scripts\python.exe -m robot_link.make_bundle
+# 先在本机检查协议和TCP收发
+.\.venv\Scripts\python.exe -m unittest robot_link.test_protocol -v
+.\.venv\Scripts\python.exe -m robot_link.self_test
+```
+
+测试包位于`outputs/robot-link-test.zip`。本机测试通过不代表树莓派网络或UART已经验证；2026-10-29检查旧地址192.168.5.3的SSH连接仍超时。
+
 ## 已选择的工具
 
 | 工具 | 用途 |

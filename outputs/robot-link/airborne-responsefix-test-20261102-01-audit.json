@@ -1,0 +1,217 @@
+{
+  "archive": "E:\\RL\\outputs\\robot-link\\airborne-responsefix-test-20261102-01.zip",
+  "archive_sha256": "5311ae0a67715bcb1e08e3713fb7a290484d65e2997da83c17ee8edd8e8274d9",
+  "policy_hashes": {
+    "policy.onnx": "3f0f71916c8b3963a79cadee2fd95f347dd00baf86e5dbda2d1b274494d94a8b",
+    "policy_spec.json": "0cdb6e368be51e3478d9fca740ffff77dc5c1fd08ecab186cd4af0aa69e89fca"
+  },
+  "run_commands": 501,
+  "run_command_span_s": 4.998446,
+  "all_source_joins_and_epochs_valid": true,
+  "raw_policy_replay_max_per_wheel_error_nm": {
+    "min": 0.0,
+    "median": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "wire_equals_logged_limited": true,
+  "raw_abs_peak_right_left_nm": [
+    0.1779242306947708,
+    0.16117383539676666
+  ],
+  "wire_abs_peak_right_left_nm": [
+    0.1779242306947708,
+    0.15994444489479065
+  ],
+  "limiter": {
+    "first_wire_torque_right_left_nm": [
+      -0.004999999888241291,
+      0.004999999888241291
+    ],
+    "cap_active_commands": 0,
+    "raw_equals_wire_commands": 315,
+    "first_raw_equals_wire_at_s": 0.329183,
+    "max_step_nm": 0.0057564377784729,
+    "max_step_minus_half_command_interval_nm": -1.1175870905794083e-10,
+    "max_overshoot_past_previous_or_target_nm": 0.0,
+    "snapshot_exact_dt_checks": 25,
+    "snapshot_exact_dt_max_wire_replay_error_nm": 0.0,
+    "limitation": "Exact prepare-to-last-send dt is not logged on every command; full-run slew bound uses command-record intervals, while available snapshots permit exact replay."
+  },
+  "run_source_feedback": {
+    "frames": 501,
+    "host_record_span_s": 4.998872,
+    "roll_deg": {
+      "min": 0.7302256093672596,
+      "median": 0.8249719658212666,
+      "p99": 0.8725440199469938,
+      "max": 0.8848043695897254
+    },
+    "pitch_deg": {
+      "min": 1.4413641483772126,
+      "median": 1.4679067971004112,
+      "p99": 1.551238413347446,
+      "max": 1.5646793718603849
+    },
+    "gyro_body_abs_max_xyz_rad_s": [
+      0.028951728716492653,
+      0.01334453746676445,
+      0.014946725219488144
+    ],
+    "wheel_abs_max_right_left_rad_s": [
+      0.1526907980442047,
+      0.016359727829694748
+    ],
+    "history_abs_max_right_left_nm": [
+      0.17777344584465027,
+      0.1597558557987213
+    ],
+    "flags_counts": {
+      "0x37": 2,
+      "0x3f": 499
+    },
+    "wheel_output_enabled_frames": 499,
+    "hip_output_enabled_frames": 501,
+    "nonzero_history_frames": 499,
+    "faulted_frames": 0,
+    "unique_quaternions": 501,
+    "adjacent_identical_quaternions": 0,
+    "unique_gyro_vectors": 466,
+    "imu_age_ms_counts": {
+      "1": 192,
+      "0": 309
+    },
+    "snapshot_age_ms_counts": {
+      "0": 501
+    },
+    "wheel_age_ms": {
+      "min": 0.0,
+      "median": 0.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "wheel_command_age_ms": {
+      "min": 0.0,
+      "median": 3.0,
+      "p99": 5.0,
+      "max": 7.0
+    },
+    "sample_delta_ms": {
+      "min": 7.0,
+      "median": 10.0,
+      "p99": 13.0,
+      "max": 13.0
+    },
+    "feedback_sequence_delta": {
+      "min": 7.0,
+      "median": 10.0,
+      "p99": 12.0,
+      "max": 13.0
+    },
+    "nonincreasing_sample_timestamps": 0
+  },
+  "entire_log_feedback": {
+    "frames": 25923,
+    "host_record_span_s": 259.224862,
+    "roll_deg": {
+      "min": 0.7098474731742621,
+      "median": 0.82926751447897,
+      "p99": 0.8575961573517233,
+      "max": 0.9194497571026746
+    },
+    "pitch_deg": {
+      "min": 1.2836007590933756,
+      "median": 1.4397949124154024,
+      "p99": 1.473989074153005,
+      "max": 1.5646793718603849
+    },
+    "gyro_body_abs_max_xyz_rad_s": [
+      0.08716209977865219,
+      0.0900435820221901,
+      0.03412148728966713
+    ],
+    "wheel_abs_max_right_left_rad_s": [
+      0.1526907980442047,
+      0.016359727829694748
+    ],
+    "history_abs_max_right_left_nm": [
+      0.17777344584465027,
+      0.1597558557987213
+    ],
+    "flags_counts": {
+      "0x3": 24186,
+      "0x13": 1197,
+      "0x37": 40,
+      "0x3f": 500
+    },
+    "wheel_output_enabled_frames": 500,
+    "hip_output_enabled_frames": 540,
+    "nonzero_history_frames": 500,
+    "faulted_frames": 0,
+    "unique_quaternions": 25923,
+    "adjacent_identical_quaternions": 0,
+    "unique_gyro_vectors": 5713,
+    "imu_age_ms_counts": {
+      "1": 25492,
+      "0": 431
+    },
+    "snapshot_age_ms_counts": {
+      "0": 25923
+    },
+    "wheel_age_ms": {
+      "min": 0.0,
+      "median": 0.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "wheel_command_age_ms": {
+      "min": 0.0,
+      "median": 12.0,
+      "p99": 27.0,
+      "max": 27.0
+    },
+    "sample_delta_ms": {
+      "min": 7.0,
+      "median": 10.0,
+      "p99": 12.0,
+      "max": 13.0
+    },
+    "feedback_sequence_delta": {
+      "min": 7.0,
+      "median": 10.0,
+      "p99": 12.0,
+      "max": 13.0
+    },
+    "nonincreasing_sample_timestamps": 0
+  },
+  "source_receive_to_command_record_ms": {
+    "min": 0.663,
+    "median": 0.677,
+    "p99": 0.777,
+    "max": 1.106
+  },
+  "first_enabled_source_time_from_first_command_ms": 17.542,
+  "first_nonzero_history_source_time_from_first_command_ms": 17.542,
+  "stop": {
+    "reason": "airborne_duration_complete",
+    "fault": false,
+    "outputs_disabled_observed": true,
+    "begin_to_confirmation_ms": 16.46
+  },
+  "parser": {
+    "frames": 28521,
+    "bad_header": 0,
+    "bad_crc": 0,
+    "partial_timeout": 0,
+    "discarded_bytes": 0
+  },
+  "findings": [
+    "Raw policy actions replay exactly from each referenced FULL; the limited actions are those written to the wire.",
+    "The 0.8 Nm cap never binds. Only the initial ramp and small fast changes are slew-limited; low torque mainly reflects the recorded near-level state.",
+    "After the initial two source frames, wheel-enable flags remain on and nonzero MCU command history is present; no fault mask or persistent output-inhibit indication appears during RUN.",
+    "MCU history is command history, not measured motor current/torque or per-command acknowledgement.",
+    "Both the run and entire recording show only a small pitch range. Quaternion samples are distinct and reported IMU ages remain 0/1 ms; there is no repeated-frame or timestamp-stall evidence.",
+    "These logs cannot establish whether the operator moved the IMU-bearing body outside the logged interval or whether the mechanical frame/IMU attachment matches the intended body."
+  ],
+  "motor_commands_sent_by_audit": false
+}

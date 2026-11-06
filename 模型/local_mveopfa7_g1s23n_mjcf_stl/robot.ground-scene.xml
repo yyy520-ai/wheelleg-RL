@@ -156,7 +156,7 @@
       <geom name="base_link_mesh_31" type="mesh" mesh="part_097_solid_099" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
       <geom name="base_link_mesh_32" type="mesh" mesh="part_098_solid_100" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
       <body name="1腿大腿" pos="-0.036500004 -0.10624997 -0.040250002" euler="1.5707963 0 0">
-        <joint name="1腿大腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.5707963 1.5707963" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-3.5 3.5" actuatorfrclimited="true" />
+        <joint name="1腿大腿_joint" type="hinge" pos="0 0 0" axis="0 0 -1" range="-1.5707963 1.5707963" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-3.5 3.5" actuatorfrclimited="true" />
         <inertial pos="-0.0161486741747 -0.00270943999548 0.0016956383353" mass="0.0680390337739" quat="0.995907738048 -0.00463007856549 0.0326517693531 0.0841439339914" diaginertia="9.89387845942e-06 4.34907419704e-05 5.05545957853e-05" />
         <geom name="1腿大腿_mesh_1" type="mesh" mesh="part_059_solid_061" pos="0.035265308 -1.0798577 -0.088250542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
         <geom name="1腿大腿_mesh_2" type="mesh" mesh="part_058_solid_060" pos="0.035265308 -1.0798577 -0.088250542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
@@ -165,7 +165,7 @@
         <geom name="1腿大腿_mesh_5" type="mesh" mesh="part_053_solid_055" pos="0.035265308 -1.0798577 -0.088250542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
         <geom name="1腿大腿_mesh_6" type="mesh" mesh="part_055_solid_057" pos="0.035265308 -1.0798577 -0.088250542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
         <body name="1腿小腿" pos="-0.049284155 -0.0084304232 0.0152">
-          <joint name="1腿小腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.57 1.57" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-10 10" actuatorfrclimited="true" />
+          <joint name="1腿小腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" limited="false" damping="0.05" armature="0.0001" actuatorfrcrange="-10 10" actuatorfrclimited="true" />
           <inertial pos="0.0365672182746 -0.0384773404937 -0.000710309889834" mass="0.0170390337051" quat="0.00656873324923 0.394397148753 0.918912287663 -0.00281928742409" diaginertia="1.45149363527e-06 2.31257549669e-05 2.43818056961e-05" />
           <site name="closure_001_a_site" type="sphere" pos="0.072333023 -0.076111325 -0.0029" quat="0.70710678 -0.70710678 -0 0" size="0.003" rgba="0.2 0.8 1 0" group="3" />
           <geom name="1腿小腿_mesh_1" type="mesh" mesh="part_102_solid_104" pos="0.084549464 -1.0714273 -0.10345054" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
@@ -207,7 +207,7 @@
         <geom name="1腿小腿_contact" type="capsule" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" fromto="0 0 0 0.072333023 -0.076111325 -0.0029" size="0.004" /></body>
       <geom name="1腿大腿_contact" type="capsule" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" fromto="0 0 0 -0.049284155 -0.0084304232 0.0152" size="0.004" /></body>
       <body name="2腿大腿" pos="0.036499996 -0.11229997 -0.040250002" euler="1.5707963 0 0">
-        <joint name="2腿大腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.5707963 1.5707963" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-3.5 3.5" actuatorfrclimited="true" />
+        <joint name="2腿大腿_joint" type="hinge" pos="0 0 0" axis="0 0 -1" range="-1.5707963 1.5707963" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-3.5 3.5" actuatorfrclimited="true" />
         <inertial pos="0.0130419874012 -0.00993275179148 -0.0116874656145" mass="0.0680780675668" quat="0.947375997304 0.00864322941039 0.0315535524904 -0.318446836446" diaginertia="9.89534757242e-06 4.35336794897e-05 5.05968016145e-05" />
         <geom name="2腿大腿_mesh_1" type="mesh" mesh="part_002_solid_002" pos="-0.037734692 -1.0798577 -0.094300542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
         <geom name="2腿大腿_mesh_2" type="mesh" mesh="part_056_solid_058" pos="-0.037734692 -1.0798577 -0.094300542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
@@ -217,14 +217,14 @@
         <geom name="2腿大腿_mesh_6" type="mesh" mesh="part_103_solid_105" pos="-0.037734692 -1.0798577 -0.094300542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
         <geom name="2腿大腿_mesh_7" type="mesh" mesh="part_104_solid_106" pos="-0.037734692 -1.0798577 -0.094300542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
         <body name="2腿小腿" pos="0.039873572 -0.030167835 -0.00205">
-          <joint name="2腿小腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.57 1.57" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-10 10" actuatorfrclimited="true" />
+          <joint name="2腿小腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" limited="false" damping="0.05" armature="0.0001" actuatorfrcrange="-10 10" actuatorfrclimited="true" />
           <inertial pos="-0.0641568350094 -0.0388353309517 -0.00376192100433" mass="0.041" quat="0.962220119286 0.0120715325496 -0.0431619611261 0.268558681212" diaginertia="8.7652860488e-06 6.17046131198e-05 6.47981163065e-05" />
           <site name="closure_001_b_site" type="sphere" pos="-0.089824704 -0.054373914 0.0083" quat="0.70710678 -0.70710678 -0 0" size="0.003" rgba="0.2 0.8 1 0" group="3" />
           <geom name="2腿小腿_mesh_1" type="mesh" mesh="part_004_solid_004" pos="-0.077608264 -1.0496899 -0.092250542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
         <geom name="2腿小腿_contact" type="capsule" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" fromto="0 0 0 -0.089824704 -0.054373914 0.0083" size="0.004" /></body>
       <geom name="2腿大腿_contact" type="capsule" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" fromto="0 0 0 0.039873572 -0.030167835 -0.00205" size="0.004" /></body>
       <body name="3大腿" pos="0.036499996 0.10230003 -0.040250002" euler="-1.5707963 0 0">
-        <joint name="3大腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.5707963 1.5707963" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-3.5 3.5" actuatorfrclimited="true" />
+        <joint name="3大腿_joint" type="hinge" pos="0 0 0" axis="0 0 -1" range="-1.5707963 1.5707963" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-3.5 3.5" actuatorfrclimited="true" />
         <inertial pos="0.013041987591 0.00993275442254 -0.00168750606936" mass="0.0680780675668" quat="0.947376007035 -0.0086431481525 0.0315534418955 0.31844682066" diaginertia="9.89533695534e-06 4.35336662832e-05 5.05968005849e-05" />
         <geom name="3大腿_mesh_1" type="mesh" mesh="part_067_solid_069" pos="-0.037734692 1.0798577 -0.12029946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
         <geom name="3大腿_mesh_2" type="mesh" mesh="part_068_solid_070" pos="-0.037734692 1.0798577 -0.12029946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
@@ -234,14 +234,14 @@
         <geom name="3大腿_mesh_6" type="mesh" mesh="part_115_solid_117" pos="-0.037734692 1.0798577 -0.12029946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
         <geom name="3大腿_mesh_7" type="mesh" mesh="part_116_solid_118" pos="-0.037734692 1.0798577 -0.12029946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
         <body name="3小腿" pos="0.039873572 0.030167835 0.00565">
-          <joint name="3小腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.57 1.57" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-10 10" actuatorfrclimited="true" />
+          <joint name="3小腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" limited="false" damping="0.05" armature="0.0001" actuatorfrcrange="-10 10" actuatorfrclimited="true" />
           <inertial pos="-0.064155945439 0.0388367845188 -0.00146197580855" mass="0.041" quat="0.962225953167 -0.0120247891367 -0.0431750071071 -0.268537778088" diaginertia="8.76528841017e-06 6.17046530383e-05 6.47981557599e-05" />
           <site name="closure_002_a_site" type="sphere" pos="-0.089824704 0.054373914 0.0128" quat="0.70710678 0.70710678 -0 -0" size="0.003" rgba="0.2 0.8 1 0" group="3" />
           <geom name="3小腿_mesh_1" type="mesh" mesh="part_062_solid_064" pos="-0.077608264 1.0496899 -0.12594946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
         <geom name="3小腿_contact" type="capsule" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" fromto="0 0 0 -0.089824704 0.054373914 0.0128" size="0.004" /></body>
       <geom name="3大腿_contact" type="capsule" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" fromto="0 0 0 0.039873572 0.030167835 0.00565" size="0.004" /></body>
       <body name="4大腿" pos="-0.036500004 0.11445003 -0.040250002" euler="-1.5707963 0 0">
-        <joint name="4大腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.5707963 1.5707963" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-3.5 3.5" actuatorfrclimited="true" />
+        <joint name="4大腿_joint" type="hinge" pos="0 0 0" axis="0 0 -1" range="-1.5707963 1.5707963" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-3.5 3.5" actuatorfrclimited="true" />
         <inertial pos="-0.016148673234 0.00270944079915 -0.0065043374848" mass="0.0680390337739" quat="0.995907733373 0.00463010066082 0.0326519079025 -0.0841439343412" diaginertia="9.89389139252e-06 4.34907550451e-05 5.05545963543e-05" />
         <geom name="4大腿_mesh_1" type="mesh" mesh="part_066_solid_068" pos="0.035265308 1.0798577 -0.13244946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
         <geom name="4大腿_mesh_2" type="mesh" mesh="part_065_solid_067" pos="0.035265308 1.0798577 -0.13244946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
@@ -250,7 +250,7 @@
         <geom name="4大腿_mesh_5" type="mesh" mesh="part_070_solid_072" pos="0.035265308 1.0798577 -0.13244946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
         <geom name="4大腿_mesh_6" type="mesh" mesh="part_069_solid_071" pos="0.035265308 1.0798577 -0.13244946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
         <body name="4小腿" pos="-0.049284155 0.0084304232 0.01">
-          <joint name="4小腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.57 1.57" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-10 10" actuatorfrclimited="true" />
+          <joint name="4小腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" limited="false" damping="0.05" armature="0.0001" actuatorfrcrange="-10 10" actuatorfrclimited="true" />
           <inertial pos="0.0366512556705 0.0385657535609 -0.00369982667661" mass="0.017" quat="-0.00275137931762 0.918913465347 0.394397488601 0.00641046808711" diaginertia="1.4505568424e-06 2.30143876021e-05 2.42706278967e-05" />
           <site name="closure_002_b_site" type="sphere" pos="0.072333023 0.076111325 -0.0037" quat="0.70710678 0.70710678 -0 -0" size="0.003" rgba="0.2 0.8 1 0" group="3" />
           <geom name="4小腿_mesh_1" type="mesh" mesh="part_076_solid_078" pos="0.084549464 1.0714273 -0.14244946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
@@ -318,4 +318,4 @@
     <connect name="closure_001" solref="0.004 1" solimp="0.99 0.999 0.0001 0.5 2" site1="closure_001_a_site" site2="closure_001_b_site" />
     <connect name="closure_002" solref="0.004 1" solimp="0.99 0.999 0.0001 0.5 2" site1="closure_002_a_site" site2="closure_002_b_site" />
   </equality>
-  <option timestep="0.001" integrator="implicitfast" iterations="100" tolerance="1e-9" gravity="0 0 -9.81" /><visual><global offwidth="960" offheight="720" /><headlight ambient="0.5 0.5 0.5" diffuse="0.6 0.6 0.6" /></visual><actuator><motor name="hip_1_torque" joint="1腿大腿_joint" gear="1" ctrllimited="true" ctrlrange="-3.5 3.5" forcelimited="true" forcerange="-3.5 3.5" /><motor name="hip_2_torque" joint="2腿大腿_joint" gear="1" ctrllimited="true" ctrlrange="-3.5 3.5" forcelimited="true" forcerange="-3.5 3.5" /><motor name="hip_3_torque" joint="3大腿_joint" gear="1" ctrllimited="true" ctrlrange="-3.5 3.5" forcelimited="true" forcerange="-3.5 3.5" /><motor name="hip_4_torque" joint="4大腿_joint" gear="1" ctrllimited="true" ctrlrange="-3.5 3.5" forcelimited="true" forcerange="-3.5 3.5" /><motor name="wheel_1_torque" joint="1腿轮_joint" gear="1" ctrllimited="true" ctrlrange="-2.8 2.8" forcelimited="true" forcerange="-2.8 2.8" /><motor name="wheel_2_torque" joint="2腿轮_joint" gear="1" ctrllimited="true" ctrlrange="-2.8 2.8" forcelimited="true" forcerange="-2.8 2.8" /></actuator><keyframe><key name="home" qpos="0 0 0.1654654351 1 0 0 0 0 0 0 0 0 0 0 0 0 0" /></keyframe></mujoco>
+  <custom><numeric name="motor_hardware_directions_v2" data="1" /></custom><option timestep="0.001" integrator="implicitfast" iterations="100" tolerance="1e-9" gravity="0 0 -9.81" /><visual><global offwidth="960" offheight="720" /><headlight ambient="0.5 0.5 0.5" diffuse="0.6 0.6 0.6" /></visual><actuator><motor name="hip_1_torque" joint="1腿大腿_joint" gear="1" ctrllimited="true" ctrlrange="-3.5 3.5" forcelimited="true" forcerange="-3.5 3.5" /><motor name="hip_2_torque" joint="2腿大腿_joint" gear="1" ctrllimited="true" ctrlrange="-3.5 3.5" forcelimited="true" forcerange="-3.5 3.5" /><motor name="hip_3_torque" joint="3大腿_joint" gear="1" ctrllimited="true" ctrlrange="-3.5 3.5" forcelimited="true" forcerange="-3.5 3.5" /><motor name="hip_4_torque" joint="4大腿_joint" gear="1" ctrllimited="true" ctrlrange="-3.5 3.5" forcelimited="true" forcerange="-3.5 3.5" /><motor name="wheel_1_torque" joint="1腿轮_joint" gear="1" ctrllimited="true" ctrlrange="-2.8 2.8" forcelimited="true" forcerange="-2.8 2.8" /><motor name="wheel_2_torque" joint="2腿轮_joint" gear="1" ctrllimited="true" ctrlrange="-2.8 2.8" forcelimited="true" forcerange="-2.8 2.8" /></actuator><keyframe><key name="home" qpos="0 0 0.1654654351 1 0 0 0 0 0 0 0 0 0 0 0 0 0" /></keyframe></mujoco>

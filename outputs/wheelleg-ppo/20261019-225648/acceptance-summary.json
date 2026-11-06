@@ -1,0 +1,13 @@
+{
+  "rms_pitch_deg": 0.2293128600732125,
+  "max_abs_pitch_deg": 2.7914362043813816,
+  "max_abs_roll_deg": 0.09949490389664252,
+  "max_drift_m": 0.2739545712137262,
+  "max_yaw_deviation_deg": 9.775432086203804,
+  "rms_yaw_rate_rad_s": 0.018803187401454705,
+  "peak_wheel_torque_nm": 0.35542336106300354,
+  "peak_hip_torque_nm": 1.5693485288173556,
+  "peak_closure_gap_mm": 0.044297671009217575,
+  "mean_rms_pitch_deg": 0.16227896193655597,
+  "zero_torque_mean_survival_seconds": 0.3605
+}

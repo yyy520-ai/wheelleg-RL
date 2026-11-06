@@ -1,0 +1,732 @@
+{
+  "transport": "physical_UART",
+  "port": "COM9",
+  "baud": 115200,
+  "seconds": 2.0,
+  "simulated_lower": true,
+  "actual_MCU_tested": false,
+  "motors_driven": false,
+  "profile": 3,
+  "full_states_sent": 54,
+  "test_commands_received": 54,
+  "status_acks": 18,
+  "parser": {
+    "frames": 73,
+    "bad_header": 0,
+    "bad_crc": 0,
+    "partial_timeout": 0,
+    "discarded_bytes": 0
+  },
+  "arrival_ms_min_median_max": [
+    25.576,
+    26.541,
+    28.439
+  ],
+  "legacy_30ms_accept_count": 54,
+  "legacy_nominal_coverage_gaps_ms": [
+    33.479,
+    32.713,
+    33.493,
+    33.702,
+    25.721,
+    34.483,
+    33.136,
+    24.189,
+    41.36,
+    32.157,
+    33.579,
+    32.25,
+    34.003,
+    25.105,
+    33.705,
+    35.021,
+    24.424,
+    39.734,
+    31.651,
+    32.859,
+    42.818,
+    35.255,
+    24.481,
+    43.688,
+    35.326,
+    24.831,
+    41.668,
+    32.911,
+    24.155,
+    42.697,
+    34.532,
+    25.072,
+    43.674,
+    34.453,
+    32.848,
+    39.885,
+    34.118,
+    24.645,
+    41.362,
+    32.979,
+    34.866,
+    33.484,
+    32.9,
+    34.384,
+    43.013,
+    32.078,
+    33.562,
+    34.391,
+    31.6,
+    32.895,
+    40.826,
+    33.668,
+    24.622
+  ],
+  "measurement_note": "Single PC clock from snapshot creation to command read; includes Windows USB receive delay. MCU arrival may be earlier. No cross-device clock subtraction.",
+  "replies": [
+    {
+      "reference_sequence": 3,
+      "source_age_at_pc_receive_ms": 26.516,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794462318,
+      "source_us": 38794435802,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 4,
+      "source_age_at_pc_receive_ms": 25.694,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794499281,
+      "source_us": 38794473587,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 5,
+      "source_age_at_pc_receive_ms": 27.494,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794536300,
+      "source_us": 38794508806,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 7,
+      "source_age_at_pc_receive_ms": 25.671,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794572299,
+      "source_us": 38794546628,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 8,
+      "source_age_at_pc_receive_ms": 27.682,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794610330,
+      "source_us": 38794582648,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 9,
+      "source_age_at_pc_receive_ms": 27.549,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794638369,
+      "source_us": 38794610820,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 11,
+      "source_age_at_pc_receive_ms": 26.09,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794675303,
+      "source_us": 38794649213,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 12,
+      "source_age_at_pc_receive_ms": 27.152,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794712349,
+      "source_us": 38794685197,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 13,
+      "source_age_at_pc_receive_ms": 26.465,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794739386,
+      "source_us": 38794712921,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 15,
+      "source_age_at_pc_receive_ms": 26.148,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794784281,
+      "source_us": 38794758133,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 16,
+      "source_age_at_pc_receive_ms": 26.541,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794820290,
+      "source_us": 38794793749,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 17,
+      "source_age_at_pc_receive_ms": 27.312,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794857328,
+      "source_us": 38794830016,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 19,
+      "source_age_at_pc_receive_ms": 25.945,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794892266,
+      "source_us": 38794866321,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 20,
+      "source_age_at_pc_receive_ms": 27.131,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794930324,
+      "source_us": 38794903193,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 21,
+      "source_age_at_pc_receive_ms": 27.679,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794958298,
+      "source_us": 38794930619,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 23,
+      "source_age_at_pc_receive_ms": 26.073,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38794994324,
+      "source_us": 38794968251,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 24,
+      "source_age_at_pc_receive_ms": 28.439,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795033272,
+      "source_us": 38795004833,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 25,
+      "source_age_at_pc_receive_ms": 25.678,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795059257,
+      "source_us": 38795033579,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 27,
+      "source_age_at_pc_receive_ms": 25.652,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795103313,
+      "source_us": 38795077661,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 28,
+      "source_age_at_pc_receive_ms": 25.867,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795139312,
+      "source_us": 38795113445,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 29,
+      "source_age_at_pc_receive_ms": 26.843,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795176304,
+      "source_us": 38795149461,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 31,
+      "source_age_at_pc_receive_ms": 26.266,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795222279,
+      "source_us": 38795196013,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 32,
+      "source_age_at_pc_receive_ms": 27.473,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795261268,
+      "source_us": 38795233795,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 33,
+      "source_age_at_pc_receive_ms": 26.693,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795288276,
+      "source_us": 38795261583,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 35,
+      "source_age_at_pc_receive_ms": 26.335,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795335271,
+      "source_us": 38795308936,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 36,
+      "source_age_at_pc_receive_ms": 27.726,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795374262,
+      "source_us": 38795346536,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 37,
+      "source_age_at_pc_receive_ms": 26.77,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795401367,
+      "source_us": 38795374597,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 39,
+      "source_age_at_pc_receive_ms": 25.911,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795446265,
+      "source_us": 38795420354,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 40,
+      "source_age_at_pc_receive_ms": 27.144,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795483265,
+      "source_us": 38795456121,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 41,
+      "source_age_at_pc_receive_ms": 26.7,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795510276,
+      "source_us": 38795483576,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 43,
+      "source_age_at_pc_receive_ms": 26.539,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795556273,
+      "source_us": 38795529734,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 44,
+      "source_age_at_pc_receive_ms": 28.018,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795594266,
+      "source_us": 38795566248,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 45,
+      "source_age_at_pc_receive_ms": 26.735,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795621320,
+      "source_us": 38795594585,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 47,
+      "source_age_at_pc_receive_ms": 26.395,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795668259,
+      "source_us": 38795641864,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 48,
+      "source_age_at_pc_receive_ms": 26.872,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795706317,
+      "source_us": 38795679445,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 49,
+      "source_age_at_pc_receive_ms": 25.917,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795742293,
+      "source_us": 38795716376,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 51,
+      "source_age_at_pc_receive_ms": 26.034,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795786261,
+      "source_us": 38795760227,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 52,
+      "source_age_at_pc_receive_ms": 27.727,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795824345,
+      "source_us": 38795796618,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 53,
+      "source_age_at_pc_receive_ms": 26.373,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795851263,
+      "source_us": 38795824890,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 55,
+      "source_age_at_pc_receive_ms": 25.966,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795896252,
+      "source_us": 38795870286,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 56,
+      "source_age_at_pc_receive_ms": 26.869,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795933265,
+      "source_us": 38795906396,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 57,
+      "source_age_at_pc_receive_ms": 27.47,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38795971262,
+      "source_us": 38795943792,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 59,
+      "source_age_at_pc_receive_ms": 25.92,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38796007276,
+      "source_us": 38795981356,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 60,
+      "source_age_at_pc_receive_ms": 26.38,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38796044256,
+      "source_us": 38796017876,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 61,
+      "source_age_at_pc_receive_ms": 27.011,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38796082260,
+      "source_us": 38796055249,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 63,
+      "source_age_at_pc_receive_ms": 26.075,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38796128262,
+      "source_us": 38796102187,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 64,
+      "source_age_at_pc_receive_ms": 25.576,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38796164265,
+      "source_us": 38796138689,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 65,
+      "source_age_at_pc_receive_ms": 27.358,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38796202251,
+      "source_us": 38796174893,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 67,
+      "source_age_at_pc_receive_ms": 25.606,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38796239284,
+      "source_us": 38796213678,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 68,
+      "source_age_at_pc_receive_ms": 25.847,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38796275278,
+      "source_us": 38796249431,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 69,
+      "source_age_at_pc_receive_ms": 26.836,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38796312326,
+      "source_us": 38796285490,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 71,
+      "source_age_at_pc_receive_ms": 25.718,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38796356316,
+      "source_us": 38796330598,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 72,
+      "source_age_at_pc_receive_ms": 27.604,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38796394266,
+      "source_us": 38796366662,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    },
+    {
+      "reference_sequence": 73,
+      "source_age_at_pc_receive_ms": 26.7,
+      "legacy_30ms_would_accept": true,
+      "arrival_us": 38796421284,
+      "source_us": 38796394584,
+      "ttl_ms": 30,
+      "torque_nm": [
+        -0.37645086646080017,
+        -1.5863105058670044
+      ]
+    }
+  ]
+}

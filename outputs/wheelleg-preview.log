@@ -1,0 +1,18 @@
+{
+  "preview_seed": 10001,
+  "final_info": {
+    "reason": "time_limit",
+    "pitch_deg": -0.1549685069032481,
+    "roll_deg": 0.020465429774356007,
+    "drift_m": 0.06418377080394322,
+    "speed_m_s": 0.018721608451206736,
+    "wheel_torque_nm": [
+      0.006923019886016846,
+      0.0063023641705513
+    ],
+    "peak_hip_torque_nm": 0.5818920976891857,
+    "closure_gap_mm": 0.015354879514077695,
+    "success": true,
+    "elapsed_seconds": 10.0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "timesteps": 327680,
+  "selection_priority": [
+    "qualified_balance_rate",
+    "horizon_success_rate",
+    "mean_return"
+  ],
+  "score": [
+    1.0,
+    1.0,
+    2997.8733850150393
+  ]
+}

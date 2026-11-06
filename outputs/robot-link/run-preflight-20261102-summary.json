@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-02",
+  "deployed_path": "/home/robot/wheelleg/upper-run-20261102",
+  "verified_files": 20,
+  "mode": "monitor",
+  "duration_s": 3,
+  "full_frames": 252,
+  "parser": {
+    "frames": 279,
+    "bad_header": 0,
+    "bad_crc": 0,
+    "partial_timeout": 0,
+    "discarded_bytes": 0
+  },
+  "command_counts": {
+    "command_run": 0,
+    "command_test": 0,
+    "command_stop": 0,
+    "run_write_attempts": 0
+  },
+  "readiness": {
+    "joint_reference_valid": false,
+    "full_observation_valid": false,
+    "hip_output_enabled": false,
+    "wheel_output_enabled": false,
+    "pd_target_reached_available_on_wire": false
+  },
+  "rc_online": 0,
+  "reference_mask": 0,
+  "hip_model_valid_mask": 0,
+  "tracking_mask": 15,
+  "imu_valid": true,
+  "wheel_model_valid_mask": 3,
+  "diagnostic_gates": [
+    "rl_not_requested",
+    "full_or_imu_or_remote_invalid",
+    "hip_position_valid_mask",
+    "hip_velocity_valid_mask",
+    "hip_model_valid_mask",
+    "reference_mask"
+  ],
+  "MCU_control_firmware_switched": false,
+  "hardware_RUN_tested": false,
+  "software_checks": [
+    "check_full_v2 C vectors/deadlines/latest-only/epochs/STOP",
+    "check_run_v2 RUN gates, invalidation, normal/failure STOP lifecycle, monitor/test isolation"
+  ]
+}

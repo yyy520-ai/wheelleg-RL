@@ -5,6 +5,8 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 from calibrate_mass import ROOT, TARGET, load_model
+from joint_constraints import apply_passive_joint_correction
+from motor_convention import apply_motor_directions
 
 MOTION_TARGET = ROOT / "robot.motion-test.xml"
 EXCLUSIONS = [("1轮毂电机", "2腿小腿"), ("2轮毂电机", "3小腿")]
@@ -12,6 +14,8 @@ EXCLUSIONS = [("1轮毂电机", "2腿小腿"), ("2轮毂电机", "3小腿")]
 
 def prepare():
     source = ET.fromstring(TARGET.read_text(encoding="utf-8"))
+    apply_passive_joint_correction(source)
+    apply_motor_directions(source)
     result = copy.deepcopy(source)
     contact = result.find("contact")
     if contact is None:

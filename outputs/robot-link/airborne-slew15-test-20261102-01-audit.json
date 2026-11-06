@@ -1,0 +1,40 @@
+{
+  "task_date": "2026-11-02",
+  "active_commands": 38,
+  "active_to_stop_s": 0.380149,
+  "wire_peak_nm": [
+    0.5387636423110962,
+    0.5387636423110962
+  ],
+  "first_speed_limit": {
+    "wheel_velocity_rad_s": [
+      -6.085819244384766,
+      2.5303046703338623
+    ],
+    "wheel_rpm": [
+      -58.11529293045713,
+      24.162629748728573
+    ],
+    "pitch_deg": 4.9396717818155,
+    "since_activation_s": 0.380064
+  },
+  "wheel_abs_peak_rad_s": [
+    6.871086120605469,
+    3.3646509647369385
+  ],
+  "stop_confirmation_ms": 18.951,
+  "stop_result": {
+    "attempted": true,
+    "packet_written": true,
+    "outputs_disabled_observed": true,
+    "reason": "airborne_wheel_speed_limit"
+  },
+  "parser": {
+    "frames": 22972,
+    "bad_header": 0,
+    "bad_crc": 0,
+    "partial_timeout": 0,
+    "discarded_bytes": 0
+  },
+  "ground_balance_validated": false
+}

@@ -1,0 +1,21 @@
+{
+  "source_run": "/sessions/blissful-gallant-darwin/mnt/RL/outputs/wheelleg-ppo/20261106-heading-v4",
+  "checkpoint": "best_model.zip",
+  "checkpoint_sha256": "3c9c3e77832cb2c4eb3c94732c0d8ab4f8d10cfd3841c6ce4d44f3774b6ce2ee",
+  "onnx_sha256": "4fb93fc05ec006ba3fe63c68ec46d4545a2bcf0ee935d8835c7236395e6f373d",
+  "input_shape": [
+    1,
+    21
+  ],
+  "output_shape": [
+    1,
+    2
+  ],
+  "dtype": "float32",
+  "policy_hz": 100,
+  "hip_pd_kp": 50,
+  "hip_pd_kd": 0.8,
+  "hip_torque_limit_nm": 3.5,
+  "wheel_torque_limit_nm": 2.8,
+  "hardware_tested": false
+}

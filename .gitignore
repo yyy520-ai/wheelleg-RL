@@ -2,3 +2,4 @@
 __pycache__/
 outputs/
 logs/
+last_session.jsonl

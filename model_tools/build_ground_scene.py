@@ -7,6 +7,8 @@ import mujoco
 import numpy as np
 
 from calibrate_mass import ROOT, TARGET, load_model, rotation
+from joint_constraints import apply_passive_joint_correction
+from motor_convention import apply_motor_directions
 
 GROUND_TARGET = ROOT / "robot.ground-scene.xml"
 HIP_NAMES = ["1腿大腿_joint", "2腿大腿_joint", "3大腿_joint", "4大腿_joint"]
@@ -19,6 +21,8 @@ def format_vec(v):
 
 def prepare():
     root = ET.fromstring(TARGET.read_text(encoding="utf-8"))
+    apply_passive_joint_correction(root)
+    apply_motor_directions(root)
     original = copy.deepcopy(root)
     base_model = load_model(ET.tostring(root, encoding="unicode"), ROOT)
     base_data = mujoco.MjData(base_model)

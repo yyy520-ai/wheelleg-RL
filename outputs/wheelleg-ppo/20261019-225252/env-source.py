@@ -1,0 +1,206 @@
+"""Full 3D MuJoCo balance task; policy commands only the two wheel torques."""
+from functools import lru_cache
+from pathlib import Path
+import xml.etree.ElementTree as ET
+import time
+
+import gymnasium as gym
+from gymnasium import spaces
+import mujoco
+import numpy as np
+
+from robot_interface.observation import action_to_torque, build_observation, load_spec, state_from_mujoco
+
+PROJECT = Path(__file__).resolve().parents[1]
+DEFAULT_MODEL = PROJECT / "模型" / "local_mveopfa7_g1s23n_mjcf_stl" / "robot.ground-scene.xml"
+DEFAULT_SPEC = PROJECT / "robot_interface" / "policy_spec.json"
+
+
+@lru_cache(maxsize=4)
+def model_inputs(path):
+    path = Path(path)
+    xml = path.read_text(encoding="utf-8")
+    assets = {x.get("file"): (path.parent / x.get("file")).read_bytes()
+              for x in ET.fromstring(xml).findall("./asset/mesh")}
+    return xml, assets
+
+
+class WheelLegBalanceEnv(gym.Env):
+    metadata = {"render_modes": ["human", "rgb_array"], "render_fps": 100}
+
+    def __init__(self, model_path=DEFAULT_MODEL, spec_path=DEFAULT_SPEC, render_mode=None,
+                 episode_seconds=10.0, reset_pitch_deg=3.0):
+        super().__init__()
+        if render_mode not in (None, "human", "rgb_array"):
+            raise ValueError("Unknown render mode")
+        self.render_mode = render_mode
+        self.model_path = Path(model_path).resolve()
+        self.policy_spec = load_spec(spec_path)
+        xml, assets = model_inputs(str(self.model_path))
+        self.model = mujoco.MjModel.from_xml_string(xml, assets)
+        self.data = mujoco.MjData(self.model)
+        self.dt = 1 / self.policy_spec["proposed_policy_rate_hz"]
+        self.frame_skip = round(self.dt / self.model.opt.timestep)
+        if not np.isclose(self.frame_skip*self.model.opt.timestep, self.dt):
+            raise ValueError("Policy period must be a multiple of physics timestep")
+        self.max_steps = round(episode_seconds / self.dt)
+        self.reset_pitch_deg = reset_pitch_deg
+        self.observation_space = spaces.Box(-10, 10, shape=(18,), dtype=np.float32)
+        self.action_space = spaces.Box(-1, 1, shape=(2,), dtype=np.float32)
+        self.base = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, "base_link")
+        self.ground = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, "ground")
+        names = self.policy_spec["joint_order"] + self.policy_spec["wheel_order"]
+        self.joints = np.array([mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, n) for n in names])
+        self.qidx = self.model.jnt_qposadr[self.joints]
+        self.vidx = self.model.jnt_dofadr[self.joints]
+        self.wheels = [mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, f"wheel_{i}_contact") for i in (1, 2)]
+        self.radius = float(self.model.geom_size[self.wheels[0], 0])
+        self.previous_torque = np.zeros(2, np.float32)
+        self.steps = 0
+        self.viewer = None
+        self.renderer = None
+        self.start_xy = np.zeros(2)
+        self._wall = 0
+        self._finished = False
+        assert self.model.nu == 6
+        np.testing.assert_allclose(self.model.actuator_ctrlrange[:, 1], [3.5]*4 + [2.8]*2)
+
+    def _obs(self):
+        state = state_from_mujoco(self.model, self.data, self.previous_torque, self.steps)
+        return build_observation(state, self.policy_spec)[0]
+
+    def _kinematics(self):
+        mat = self.data.xmat[self.base].reshape(3, 3)
+        pitch = float(np.arctan2(-mat[2, 0], np.sqrt(mat[0, 0]**2 + mat[1, 0]**2)))
+        roll = float(np.arctan2(mat[2, 1], mat[2, 2]))
+        velocity = np.zeros(6)
+        mujoco.mj_objectVelocity(self.model, self.data, mujoco.mjtObj.mjOBJ_BODY, self.base, velocity, 0)
+        return pitch, roll, velocity
+
+    def reset(self, *, seed=None, options=None):
+        super().reset(seed=seed)
+        options = options or {}
+        mujoco.mj_resetDataKeyframe(self.model, self.data, 0)
+        pitch = np.deg2rad(options.get("pitch_deg", self.np_random.uniform(-self.reset_pitch_deg, self.reset_pitch_deg)))
+        roll = np.deg2rad(options.get("roll_deg", self.np_random.uniform(-0.1, 0.1)))
+        quaternion = np.zeros(4)
+        mujoco.mju_euler2Quat(quaternion, np.array([roll, pitch, 0.0]), "xyz")
+        self.data.qpos[3:7] = quaternion
+        mujoco.mj_forward(self.model, self.data)
+        # Cylinder support height along the world vertical, including small roll.
+        bottoms = []
+        for g in self.wheels:
+            axis_z = self.data.geom_xmat[g].reshape(3, 3)[2, 2]
+            extent = self.radius*np.sqrt(max(0, 1-axis_z*axis_z)) + self.model.geom_size[g, 1]*abs(axis_z)
+            bottoms.append(self.data.geom_xpos[g, 2] - extent)
+        self.data.qpos[2] += 0.001 - min(bottoms)
+        self.data.qvel[4] = options.get("pitch_rate_rad_s", self.np_random.uniform(-0.05, 0.05))
+        self.data.ctrl[:] = 0
+        self.previous_torque[:] = 0
+        self.steps = 0
+        self._finished = False
+        mujoco.mj_forward(self.model, self.data)
+        self.start_xy = self.data.xpos[self.base, :2].copy()
+        self._wall = time.perf_counter()
+        return self._obs(), {"initial_pitch_deg": float(np.rad2deg(pitch))}
+
+    def step(self, action):
+        if self._finished:
+            raise RuntimeError("Call reset after episode termination")
+        action = np.asarray(action, dtype=np.float32)
+        if action.shape != (2,) or not np.isfinite(action).all():
+            raise ValueError("Expected two finite normalized wheel torques")
+        action = np.clip(action, -1, 1)
+        previous_action = self.previous_torque / self.policy_spec["wheel_torque_scale_nm"]
+        torques = action_to_torque(action[None, :], self.policy_spec)
+        body_contact = False
+        numerical_failure = False
+        actual_peak_hips = 0.0
+        for _ in range(self.frame_skip):
+            self.data.ctrl[:4] = np.clip(-50*(self.data.qpos[self.qidx[:4]] - self.policy_spec["hip_zero_rad"])
+                                         -0.8*self.data.qvel[self.vidx[:4]], -3.5, 3.5)
+            self.data.ctrl[4:] = torques
+            mujoco.mj_step(self.model, self.data)
+            actual_peak_hips = max(actual_peak_hips, float(np.abs(self.data.qfrc_actuator[self.vidx[:4]]).max()))
+            if not np.isfinite(self.data.qpos).all() or not np.isfinite(self.data.qvel).all() or any(w.number for w in self.data.warning):
+                numerical_failure = True
+                break
+            for c in self.data.contact:
+                pair = {int(c.geom1), int(c.geom2)}
+                if self.ground in pair and c.dist <= 0 and next(g for g in pair if g != self.ground) not in self.wheels:
+                    body_contact = True
+        self.steps += 1
+        self.previous_torque[:] = torques
+        if numerical_failure:
+            self._finished = True
+            return np.zeros(18, np.float32), -10.0, True, False, {"reason": "numerical_failure", "success": False}
+        mujoco.mj_forward(self.model, self.data)
+        pitch, roll, velocity = self._kinematics()
+        drift = float(np.linalg.norm(self.data.xpos[self.base, :2] - self.start_xy))
+        gaps = [np.linalg.norm(self.data.site_xpos[int(self.model.eq_obj1id[i])] - self.data.site_xpos[int(self.model.eq_obj2id[i])]) for i in range(self.model.neq)]
+        reason = None
+        if body_contact:
+            reason = "nonwheel_ground_contact"
+        elif max(abs(pitch), abs(roll)) > np.deg2rad(20):
+            reason = "tilt_limit"
+        elif drift > 1.0:
+            reason = "travel_limit"
+        elif np.max(np.abs(self.data.qvel[self.vidx[4:]])) > 100:
+            reason = "wheel_speed_limit"
+        elif max(gaps) > 0.005:
+            reason = "closure_error"
+        terminated = reason is not None
+        truncated = self.steps >= self.max_steps and not terminated
+        upright = np.exp(-(pitch*pitch + roll*roll)/(0.15**2))
+        reward = (1 + 2*upright - 1.0*np.dot(velocity[3:5], velocity[3:5])
+                  -0.03*np.dot(velocity[:2], velocity[:2]) -2.0*velocity[2]**2 -0.01*np.dot(action, action)
+                  -0.02*np.dot(action-previous_action, action-previous_action) -0.05*drift*drift)
+        if terminated:
+            reward -= 10
+        self._finished = terminated or truncated
+        info = {"reason": reason or ("time_limit" if truncated else "running"),
+                "pitch_deg": float(np.rad2deg(pitch)), "roll_deg": float(np.rad2deg(roll)),
+                "drift_m": drift, "speed_m_s": float(np.linalg.norm(velocity[3:5])),
+                "yaw_deg": float(np.rad2deg(np.arctan2(self.data.xmat[self.base].reshape(3,3)[1,0], self.data.xmat[self.base].reshape(3,3)[0,0]))),
+                "yaw_rate_rad_s": float(velocity[2]),
+                "wheel_torque_nm": torques.tolist(), "peak_hip_torque_nm": actual_peak_hips,
+                "closure_gap_mm": float(max(gaps)*1000),
+                "success": bool(truncated), "elapsed_seconds": self.steps*self.dt}
+        if self.render_mode == "human":
+            self.render()
+        return self._obs(), float(reward), terminated, truncated, info
+
+    def render(self):
+        if self.render_mode == "human":
+            if self.viewer is None:
+                import mujoco.viewer as api
+                self.viewer = api.launch_passive(self.model, self.data)
+                self.viewer.cam.distance = 0.8
+                self.viewer.cam.azimuth = 135
+                self.viewer.cam.elevation = -18
+                self.viewer.opt.geomgroup[2] = 0
+            self.viewer.cam.lookat[:] = self.data.xpos[self.base]
+            self.viewer.sync()
+            remaining = self._wall + self.steps*self.dt - time.perf_counter()
+            if remaining > 0:
+                time.sleep(min(remaining, self.dt))
+        elif self.render_mode == "rgb_array":
+            if self.renderer is None:
+                self.renderer = mujoco.Renderer(self.model, height=480, width=640)
+            camera = mujoco.MjvCamera()
+            camera.lookat[:] = self.data.xpos[self.base]
+            camera.distance = 0.8
+            camera.azimuth = 135
+            camera.elevation = -18
+            option = mujoco.MjvOption()
+            option.geomgroup[2] = 0
+            self.renderer.update_scene(self.data, camera=camera, scene_option=option)
+            return self.renderer.render()
+
+    def close(self):
+        if self.viewer is not None:
+            self.viewer.close()
+            self.viewer = None
+        if self.renderer is not None:
+            self.renderer.close()
+            self.renderer = None

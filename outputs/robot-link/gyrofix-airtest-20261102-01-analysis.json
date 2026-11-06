@@ -1,0 +1,980 @@
+{
+  "archive_sha256": "441e38848120248d7cf85292c93a02e57073ef18ba86c2b1f340446ab8fc84fa",
+  "conditions": "User-reported body supported, both wheels airborne; no ground balance claim",
+  "wheel_order": [
+    "right",
+    "left"
+  ],
+  "RUN_count": 3380,
+  "span_s": 33.790336,
+  "command_rate_hz": 99.99900563285313,
+  "command_interval_ms_min_median_p99_max": [
+    6.926,
+    10.001000000000037,
+    10.997999999999841,
+    12.99100000000003
+  ],
+  "infer_ms_min_median_p99_max": [
+    0.3670179999062384,
+    0.37440799997057184,
+    0.41511853019983397,
+    0.759241000196198
+  ],
+  "source_sample_interval_ms_min_max": [
+    7.000000000000001,
+    13.00000000000001
+  ],
+  "peak_abs_wheel_speed_rad_s": [
+    47.57954406738281,
+    47.3232421875
+  ],
+  "peak_abs_wheel_speed_rpm": [
+    454.3511777029583,
+    451.9036750365326
+  ],
+  "peak_abs_command_nm": [
+    1.0556433200836182,
+    1.119368553161621
+  ],
+  "torque_saturation_count": 0,
+  "pitch_min_max_deg": [
+    -7.666197494233142,
+    7.760542897238528
+  ],
+  "peak_abs_gyro_rad_s": [
+    0.18767613172531128,
+    0.5917831659317017,
+    0.10010183602571487
+  ],
+  "peak_abs_acceleration_over_100ms_rad_s2": [
+    160.87066650390398,
+    102.46644020080421
+  ],
+  "peak_abs_adjacent_command_step_nm": [
+    0.11054972372949123,
+    0.11926773190498352
+  ],
+  "start": {
+    "time_s": 0.0,
+    "pitch_deg": 1.048571815319121,
+    "gyro_body_rad_s": [
+      0.00939779169857502,
+      0.02080138772726059,
+      -0.006358563434332609
+    ],
+    "wheel_velocity_right_left_rad_s": [
+      0.0,
+      0.0
+    ],
+    "wheel_velocity_right_left_rpm": [
+      0.0,
+      0.0
+    ],
+    "command_right_left_nm": [
+      -0.11948468536138535,
+      0.09010347723960876
+    ],
+    "common_forward_torque_nm": 0.10479408130049706,
+    "common_forward_speed_rad_s": 0.0
+  },
+  "last_RUN": {
+    "time_s": 33.790336,
+    "pitch_deg": 2.1429741999690277,
+    "gyro_body_rad_s": [
+      -0.053452812135219574,
+      0.019736124202609062,
+      -0.01914173737168312
+    ],
+    "wheel_velocity_right_left_rad_s": [
+      -46.99604797363281,
+      40.01589584350586
+    ],
+    "wheel_velocity_right_left_rpm": [
+      -448.77920044725084,
+      382.12365754466316
+    ],
+    "command_right_left_nm": [
+      -0.1738869845867157,
+      0.614693284034729
+    ],
+    "common_forward_torque_nm": 0.39429013431072235,
+    "common_forward_speed_rad_s": 43.505971908569336
+  },
+  "peak_speed": {
+    "time_s": 29.72012,
+    "pitch_deg": 4.888624655506117,
+    "gyro_body_rad_s": [
+      0.014724113047122955,
+      -0.1464451253414154,
+      0.018142519518733025
+    ],
+    "wheel_velocity_right_left_rad_s": [
+      -47.57954406738281,
+      27.478891372680664
+    ],
+    "wheel_velocity_right_left_rpm": [
+      -454.3511777029583,
+      262.4040835588419
+    ],
+    "command_right_left_nm": [
+      -0.39129048585891724,
+      0.771466076374054
+    ],
+    "common_forward_torque_nm": 0.5813782811164856,
+    "common_forward_speed_rad_s": 37.52921772003174
+  },
+  "peak_command_step": {
+    "time_s": 22.789785,
+    "pitch_deg": 1.17904827870364,
+    "gyro_body_rad_s": [
+      -0.003385381307452917,
+      -0.12513984739780426,
+      -0.039381761103868484
+    ],
+    "wheel_velocity_right_left_rad_s": [
+      36.809391021728516,
+      -14.691036224365234
+    ],
+    "wheel_velocity_right_left_rpm": [
+      351.5037919986315,
+      -140.2890620549893
+    ],
+    "command_right_left_nm": [
+      0.0894387811422348,
+      -0.5014252662658691
+    ],
+    "common_forward_torque_nm": -0.29543202370405197,
+    "common_forward_speed_rad_s": -25.750213623046875
+  },
+  "stop_observation_ms": 99.966,
+  "stop_result": {
+    "host_monotonic_us": 3804198721,
+    "kind": "stop_end",
+    "attempted": true,
+    "packet_written": true,
+    "outputs_disabled_observed": true,
+    "reason": "operator_off"
+  },
+  "end_reason": "stop_requested",
+  "fault": false,
+  "parser": {
+    "frames": 24544,
+    "bad_header": 0,
+    "bad_crc": 0,
+    "partial_timeout": 0,
+    "discarded_bytes": 0
+  },
+  "final_status": {
+    "mode_epoch": 4,
+    "zero_epoch": 1,
+    "event_id": 251,
+    "pending_events": 512,
+    "mode": 0,
+    "rc_online": 1,
+    "rl_requested": 0,
+    "output_enabled": 0,
+    "zero_state": 4,
+    "disable_sent_mask": 15,
+    "zero_sent_mask": 15,
+    "reference_mask": 15,
+    "tracking_mask": 15,
+    "fault_mask": 0,
+    "zero_wait_mask": 0,
+    "last_reason": 6,
+    "tx_errors": 0,
+    "events": [
+      "ANGLE_STATUS"
+    ]
+  },
+  "final_readiness": {
+    "joint_reference_valid": true,
+    "full_observation_valid": true,
+    "hip_output_enabled": false,
+    "wheel_output_enabled": false,
+    "pd_target_reached_available_on_wire": false
+  },
+  "one_second_samples": [
+    {
+      "time_s": 0.0,
+      "pitch_deg": 1.048571815319121,
+      "gyro_body_rad_s": [
+        0.00939779169857502,
+        0.02080138772726059,
+        -0.006358563434332609
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        0.0,
+        0.0
+      ],
+      "wheel_velocity_right_left_rpm": [
+        0.0,
+        0.0
+      ],
+      "command_right_left_nm": [
+        -0.11948468536138535,
+        0.09010347723960876
+      ],
+      "common_forward_torque_nm": 0.10479408130049706,
+      "common_forward_speed_rad_s": 0.0
+    },
+    {
+      "time_s": 1.000647,
+      "pitch_deg": 1.4565485126757973,
+      "gyro_body_rad_s": [
+        -0.00018958793953061104,
+        0.005887686274945736,
+        -0.001032241270877421
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        0.0,
+        0.0
+      ],
+      "wheel_velocity_right_left_rpm": [
+        0.0,
+        0.0
+      ],
+      "command_right_left_nm": [
+        -0.16597887873649597,
+        0.1470203697681427
+      ],
+      "common_forward_torque_nm": 0.15649962425231934,
+      "common_forward_speed_rad_s": 0.0
+    },
+    {
+      "time_s": 2.010706,
+      "pitch_deg": 1.5064035575316013,
+      "gyro_body_rad_s": [
+        -0.006581174675375223,
+        0.0005613639950752258,
+        -0.002097505610436201
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        0.0,
+        0.0
+      ],
+      "wheel_velocity_right_left_rpm": [
+        0.0,
+        0.0
+      ],
+      "command_right_left_nm": [
+        -0.16843044757843018,
+        0.14904482662677765
+      ],
+      "common_forward_torque_nm": 0.1587376371026039,
+      "common_forward_speed_rad_s": 0.0
+    },
+    {
+      "time_s": 3.000708,
+      "pitch_deg": 1.6024927932094564,
+      "gyro_body_rad_s": [
+        0.006201998796314001,
+        0.006952950730919838,
+        0.013881460763514042
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        0.0,
+        0.0
+      ],
+      "wheel_velocity_right_left_rpm": [
+        0.0,
+        0.0
+      ],
+      "command_right_left_nm": [
+        -0.1759268343448639,
+        0.16859768331050873
+      ],
+      "common_forward_torque_nm": 0.1722622588276863,
+      "common_forward_speed_rad_s": 0.0
+    },
+    {
+      "time_s": 4.000778,
+      "pitch_deg": 2.561193299594667,
+      "gyro_body_rad_s": [
+        0.000875676516443491,
+        0.18378685414791107,
+        0.01601198874413967
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        -0.016359727829694748,
+        0.0
+      ],
+      "wheel_velocity_right_left_rpm": [
+        -0.15622389310403784,
+        0.0
+      ],
+      "command_right_left_nm": [
+        -0.36369436979293823,
+        0.35470613837242126
+      ],
+      "common_forward_torque_nm": 0.35920025408267975,
+      "common_forward_speed_rad_s": 0.008179863914847374
+    },
+    {
+      "time_s": 5.000818,
+      "pitch_deg": 6.142103533307796,
+      "gyro_body_rad_s": [
+        0.0125935859978199,
+        -0.02180919051170349,
+        -0.011684886179864407
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        -47.203269958496094,
+        25.226701736450195
+      ],
+      "wheel_velocity_right_left_rpm": [
+        -450.7580246397491,
+        240.89725675565688
+      ],
+      "command_right_left_nm": [
+        -0.5599532723426819,
+        0.8870010375976562
+      ],
+      "common_forward_torque_nm": 0.7234771549701691,
+      "common_forward_speed_rad_s": 36.214985847473145
+    },
+    {
+      "time_s": 6.00087,
+      "pitch_deg": 5.31820684203313,
+      "gyro_body_rad_s": [
+        -0.021494876593351364,
+        -0.08039873093366623,
+        0.01281619630753994
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        -46.619773864746094,
+        35.462440490722656
+      ],
+      "wheel_velocity_right_left_rpm": [
+        -445.1860473840417,
+        338.64136189204135
+      ],
+      "command_right_left_nm": [
+        -0.37654557824134827,
+        0.7779607176780701
+      ],
+      "common_forward_torque_nm": 0.5772531479597092,
+      "common_forward_speed_rad_s": 41.041107177734375
+    },
+    {
+      "time_s": 7.000917,
+      "pitch_deg": 2.826327582796222,
+      "gyro_body_rad_s": [
+        0.014724113047122955,
+        -0.038853421807289124,
+        -0.010619621723890305
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        -40.512142181396484,
+        34.050048828125
+      ],
+      "wheel_velocity_right_left_rpm": [
+        -386.8624610046558,
+        325.1540150109895
+      ],
+      "command_right_left_nm": [
+        -0.32211175560951233,
+        0.6626080870628357
+      ],
+      "common_forward_torque_nm": 0.492359921336174,
+      "common_forward_speed_rad_s": 37.28109550476074
+    },
+    {
+      "time_s": 8.000973,
+      "pitch_deg": 1.6915127830963481,
+      "gyro_body_rad_s": [
+        -0.08221495151519775,
+        0.015475066378712654,
+        0.003228816669434309
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        -28.793123245239258,
+        47.00149917602539
+      ],
+      "wheel_velocity_right_left_rpm": [
+        -274.95407349203896,
+        448.8312555956452
+      ],
+      "command_right_left_nm": [
+        -0.22511279582977295,
+        0.480281800031662
+      ],
+      "common_forward_torque_nm": 0.35269729793071747,
+      "common_forward_speed_rad_s": 37.897311210632324
+    },
+    {
+      "time_s": 9.001024,
+      "pitch_deg": 1.5566493105522712,
+      "gyro_body_rad_s": [
+        0.025376759469509125,
+        -0.027135509997606277,
+        -0.002097505610436201
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        -19.81163215637207,
+        47.197818756103516
+      ],
+      "wheel_velocity_right_left_rpm": [
+        -189.18715130429763,
+        450.7059694913547
+      ],
+      "command_right_left_nm": [
+        -0.24606485664844513,
+        0.3600548803806305
+      ],
+      "common_forward_torque_nm": 0.3030598685145378,
+      "common_forward_speed_rad_s": 33.50472545623779
+    },
+    {
+      "time_s": 10.001084,
+      "pitch_deg": 1.3813557071550673,
+      "gyro_body_rad_s": [
+        0.007267263252288103,
+        0.00801821518689394,
+        -0.003162770066410303
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        -5.785890579223633,
+        43.38600158691406
+      ],
+      "wheel_velocity_right_left_rpm": [
+        -55.25118515233624,
+        414.30579681301134
+      ],
+      "command_right_left_nm": [
+        -0.23579660058021545,
+        0.13115043938159943
+      ],
+      "common_forward_torque_nm": 0.18347351998090744,
+      "common_forward_speed_rad_s": 24.585946083068848
+    },
+    {
+      "time_s": 11.00114,
+      "pitch_deg": 1.3743101535827877,
+      "gyro_body_rad_s": [
+        -0.00018958793953061104,
+        -0.020743925124406815,
+        0.005359345581382513
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        0.0,
+        19.200868606567383
+      ],
+      "wheel_velocity_right_left_rpm": [
+        0.0,
+        183.3547890235915
+      ],
+      "command_right_left_nm": [
+        -0.254386842250824,
+        0.11014102399349213
+      ],
+      "common_forward_torque_nm": 0.18226393312215805,
+      "common_forward_speed_rad_s": 9.600434303283691
+    },
+    {
+      "time_s": 12.001199,
+      "pitch_deg": 1.4178317988089917,
+      "gyro_body_rad_s": [
+        -0.00018958793953061104,
+        -0.009026016108691692,
+        0.010685667395591736
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        0.0,
+        4.449846267700195
+      ],
+      "wheel_velocity_right_left_rpm": [
+        0.0,
+        42.49290177021045
+      ],
+      "command_right_left_nm": [
+        -0.18884539604187012,
+        0.1438537836074829
+      ],
+      "common_forward_torque_nm": 0.1663495898246765,
+      "common_forward_speed_rad_s": 2.2249231338500977
+    },
+    {
+      "time_s": 13.001255,
+      "pitch_deg": 1.464127354611867,
+      "gyro_body_rad_s": [
+        0.001940940972417593,
+        0.0005613639950752258,
+        3.3023214200511575e-05
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        0.0,
+        1.7995702028274536
+      ],
+      "wheel_velocity_right_left_rpm": [
+        0.0,
+        17.184629593252435
+      ],
+      "command_right_left_nm": [
+        -0.17956385016441345,
+        0.1466922163963318
+      ],
+      "common_forward_torque_nm": 0.16312803328037262,
+      "common_forward_speed_rad_s": 0.8997851014137268
+    },
+    {
+      "time_s": 14.000523,
+      "pitch_deg": 1.4540186746402481,
+      "gyro_body_rad_s": [
+        0.015789378434419632,
+        -0.01861339434981346,
+        -0.006358563434332609
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        0.0,
+        1.3687639236450195
+      ],
+      "wheel_velocity_right_left_rpm": [
+        0.0,
+        13.070732662437749
+      ],
+      "command_right_left_nm": [
+        -0.17120246589183807,
+        0.13534413278102875
+      ],
+      "common_forward_torque_nm": 0.1532732993364334,
+      "common_forward_speed_rad_s": 0.6843819618225098
+    },
+    {
+      "time_s": 15.001357,
+      "pitch_deg": 1.4453412394648641,
+      "gyro_body_rad_s": [
+        -0.007646439131349325,
+        0.009083479642868042,
+        -0.007423827890306711
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        0.0,
+        0.3762737512588501
+      ],
+      "wheel_velocity_right_left_rpm": [
+        0.0,
+        3.593149648114576
+      ],
+      "command_right_left_nm": [
+        -0.17183440923690796,
+        0.14563646912574768
+      ],
+      "common_forward_torque_nm": 0.15873543918132782,
+      "common_forward_speed_rad_s": 0.18813687562942505
+    },
+    {
+      "time_s": 16.009721,
+      "pitch_deg": -0.982203934371165,
+      "gyro_body_rad_s": [
+        -0.004450645763427019,
+        -0.21675258874893188,
+        -0.002097505610436201
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        0.725281298160553,
+        -0.016359727829694748
+      ],
+      "wheel_velocity_right_left_rpm": [
+        6.925926224061527,
+        -0.15622389310403784
+      ],
+      "command_right_left_nm": [
+        0.20907063782215118,
+        -0.22478611767292023
+      ],
+      "common_forward_torque_nm": -0.2169283777475357,
+      "common_forward_speed_rad_s": -0.37082051299512386
+    },
+    {
+      "time_s": 17.001478,
+      "pitch_deg": -3.5613645801860794,
+      "gyro_body_rad_s": [
+        -0.002320116851478815,
+        0.09536990523338318,
+        -0.006358563434332609
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        5.905861854553223,
+        -10.62837028503418
+      ],
+      "wheel_velocity_right_left_rpm": [
+        56.39682644220082,
+        -101.49346007245238
+      ],
+      "command_right_left_nm": [
+        0.4417548179626465,
+        -0.4362400770187378
+      ],
+      "common_forward_torque_nm": -0.43899744749069214,
+      "common_forward_speed_rad_s": -8.267116069793701
+    },
+    {
+      "time_s": 18.009659,
+      "pitch_deg": -0.5230661319233315,
+      "gyro_body_rad_s": [
+        0.018985170871019363,
+        0.08152146637439728,
+        -0.014880679547786713
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        28.52591323852539,
+        -17.40675163269043
+      ],
+      "wheel_velocity_right_left_rpm": [
+        272.40240588731115,
+        -166.2222339309361
+      ],
+      "command_right_left_nm": [
+        0.19480857253074646,
+        -0.5099947452545166
+      ],
+      "common_forward_torque_nm": -0.35240165889263153,
+      "common_forward_speed_rad_s": -22.96633243560791
+    },
+    {
+      "time_s": 19.009723,
+      "pitch_deg": 1.3493553103982057,
+      "gyro_body_rad_s": [
+        0.003006205428391695,
+        0.003757157362997532,
+        0.006424610037356615
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        0.2835686206817627,
+        -0.08179864287376404
+      ],
+      "wheel_velocity_right_left_rpm": [
+        2.707880861235192,
+        -0.7811195010940911
+      ],
+      "command_right_left_nm": [
+        -0.14834488928318024,
+        0.13267000019550323
+      ],
+      "common_forward_torque_nm": 0.14050744473934174,
+      "common_forward_speed_rad_s": -0.18268363177776337
+    },
+    {
+      "time_s": 20.009761,
+      "pitch_deg": -2.1653351720945917,
+      "gyro_body_rad_s": [
+        0.03709466755390167,
+        -0.23166628181934357,
+        -0.017011208459734917
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        0.0,
+        -0.027266215533018112
+      ],
+      "wheel_velocity_right_left_rpm": [
+        0.0,
+        -0.26037317888933104
+      ],
+      "command_right_left_nm": [
+        0.3124004900455475,
+        -0.32340529561042786
+      ],
+      "common_forward_torque_nm": -0.31790289282798767,
+      "common_forward_speed_rad_s": -0.013633107766509056
+    },
+    {
+      "time_s": 21.009815,
+      "pitch_deg": 1.1880712787623442,
+      "gyro_body_rad_s": [
+        0.018985170871019363,
+        -0.12087878584861755,
+        0.005359345581382513
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        0.0,
+        -0.04907918721437454
+      ],
+      "wheel_velocity_right_left_rpm": [
+        0.0,
+        -0.46867171488601544
+      ],
+      "command_right_left_nm": [
+        -0.07420871406793594,
+        0.061286505311727524
+      ],
+      "common_forward_torque_nm": 0.06774760968983173,
+      "common_forward_speed_rad_s": -0.02453959360718727
+    },
+    {
+      "time_s": 22.009867,
+      "pitch_deg": -7.3707892513091515,
+      "gyro_body_rad_s": [
+        0.029637817293405533,
+        -0.07613767683506012,
+        0.01601198874413967
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        44.831111907958984,
+        -30.074634552001953
+      ],
+      "wheel_velocity_right_left_rpm": [
+        428.10558386745623,
+        -287.1916050380052
+      ],
+      "command_right_left_nm": [
+        0.4797038435935974,
+        -0.920311689376831
+      ],
+      "common_forward_torque_nm": -0.7000077664852142,
+      "common_forward_speed_rad_s": -37.45287322998047
+    },
+    {
+      "time_s": 23.009922,
+      "pitch_deg": 1.222960525373004,
+      "gyro_body_rad_s": [
+        -0.07688862830400467,
+        -0.004764958284795284,
+        -0.001032241270877421
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        36.47128677368164,
+        -11.948055267333984
+      ],
+      "wheel_velocity_right_left_rpm": [
+        348.2751342572098,
+        -114.09552336788164
+      ],
+      "command_right_left_nm": [
+        0.0796775370836258,
+        -0.46711984276771545
+      ],
+      "common_forward_torque_nm": -0.2733986899256706,
+      "common_forward_speed_rad_s": -24.209671020507812
+    },
+    {
+      "time_s": 24.009821,
+      "pitch_deg": 1.4780210266007308,
+      "gyro_body_rad_s": [
+        -0.00018958793953061104,
+        0.04317194223403931,
+        0.017077254131436348
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        36.34041213989258,
+        -9.248700141906738
+      ],
+      "wheel_velocity_right_left_rpm": [
+        347.0253735636376,
+        -88.31858068555027
+      ],
+      "command_right_left_nm": [
+        0.057696904987096786,
+        -0.44060537219047546
+      ],
+      "common_forward_torque_nm": -0.24915113858878613,
+      "common_forward_speed_rad_s": -22.794556140899658
+    },
+    {
+      "time_s": 25.009868,
+      "pitch_deg": 1.661695805718069,
+      "gyro_body_rad_s": [
+        -0.04493069648742676,
+        -0.035657625645399094,
+        -0.017011208459734917
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        36.75485610961914,
+        -9.155994415283203
+      ],
+      "wheel_velocity_right_left_rpm": [
+        350.9830219486342,
+        -87.43330620684658
+      ],
+      "command_right_left_nm": [
+        0.066985584795475,
+        -0.4711686968803406
+      ],
+      "common_forward_torque_nm": -0.2690771408379078,
+      "common_forward_speed_rad_s": -22.955425262451172
+    },
+    {
+      "time_s": 26.000009,
+      "pitch_deg": 1.4311778817254908,
+      "gyro_body_rad_s": [
+        -0.03640858083963394,
+        -0.01009127963334322,
+        -0.001032241270877421
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        37.098411560058594,
+        -9.78311824798584
+      ],
+      "wheel_velocity_right_left_rpm": [
+        354.26373483845026,
+        -93.42189768116815
+      ],
+      "command_right_left_nm": [
+        0.0717078223824501,
+        -0.4654630720615387
+      ],
+      "common_forward_torque_nm": -0.2685854472219944,
+      "common_forward_speed_rad_s": -23.440764904022217
+    },
+    {
+      "time_s": 27.000067,
+      "pitch_deg": 1.4181971072078814,
+      "gyro_body_rad_s": [
+        -0.01936434768140316,
+        -0.0132870739325881,
+        0.007489874493330717
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        37.99819564819336,
+        -9.6467866897583
+      ],
+      "wheel_velocity_right_left_rpm": [
+        362.85603995897515,
+        -92.12002719768815
+      ],
+      "command_right_left_nm": [
+        0.0711379274725914,
+        -0.4662742614746094
+      ],
+      "common_forward_torque_nm": -0.2687060944736004,
+      "common_forward_speed_rad_s": -23.82249116897583
+    },
+    {
+      "time_s": 28.00003,
+      "pitch_deg": 3.507655814534507,
+      "gyro_body_rad_s": [
+        -0.04706122353672981,
+        0.12626256048679352,
+        0.009620402939617634
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        33.057559967041016,
+        -6.2003374099731445
+      ],
+      "wheel_velocity_right_left_rpm": [
+        315.67644451867983,
+        -59.20886085808954
+      ],
+      "command_right_left_nm": [
+        -0.10993805527687073,
+        -0.2715688645839691
+      ],
+      "common_forward_torque_nm": -0.0808154046535492,
+      "common_forward_speed_rad_s": -19.62894868850708
+    },
+    {
+      "time_s": 29.00008,
+      "pitch_deg": 1.841823688943761,
+      "gyro_body_rad_s": [
+        0.001940940972417593,
+        0.0527593232691288,
+        0.010685667395591736
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        13.065970420837402,
+        -0.3108348548412323
+      ],
+      "wheel_velocity_right_left_rpm": [
+        124.77082672612588,
+        -2.9682542179940326
+      ],
+      "command_right_left_nm": [
+        -0.02564508654177189,
+        -0.18231575191020966
+      ],
+      "common_forward_torque_nm": -0.07833533268421888,
+      "common_forward_speed_rad_s": -6.688402637839317
+    },
+    {
+      "time_s": 30.000137,
+      "pitch_deg": 3.7621236901300295,
+      "gyro_body_rad_s": [
+        0.006201998796314001,
+        -0.09211663901805878,
+        -0.042577553540468216
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        -47.22508239746094,
+        29.43660545349121
+      ],
+      "wheel_velocity_right_left_rpm": [
+        -450.96631808867784,
+        281.0988759461382
+      ],
+      "command_right_left_nm": [
+        -0.34019991755485535,
+        0.7033352851867676
+      ],
+      "common_forward_torque_nm": 0.5217676013708115,
+      "common_forward_speed_rad_s": 38.330843925476074
+    },
+    {
+      "time_s": 31.000193,
+      "pitch_deg": 1.9080492031362046,
+      "gyro_body_rad_s": [
+        0.04242099076509476,
+        -0.02180919051170349,
+        -0.010619621723890305
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        -47.317787170410156,
+        29.38207244873047
+      ],
+      "wheel_velocity_right_left_rpm": [
+        -451.8515834604626,
+        280.5781241099786
+      ],
+      "command_right_left_nm": [
+        -0.23664681613445282,
+        0.6339880228042603
+      ],
+      "common_forward_torque_nm": 0.43531741946935654,
+      "common_forward_speed_rad_s": 38.34992980957031
+    },
+    {
+      "time_s": 32.000241,
+      "pitch_deg": 2.200123246528171,
+      "gyro_body_rad_s": [
+        0.03815993294119835,
+        -0.005830222740769386,
+        -0.014880679547786713
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        -47.110565185546875,
+        32.544952392578125
+      ],
+      "wheel_velocity_right_left_rpm": [
+        -449.87275926796434,
+        310.78140275815286
+      ],
+      "command_right_left_nm": [
+        -0.2372833788394928,
+        0.6409342885017395
+      ],
+      "common_forward_torque_nm": 0.43910883367061615,
+      "common_forward_speed_rad_s": 39.8277587890625
+    },
+    {
+      "time_s": 33.000295,
+      "pitch_deg": 2.0025860648817626,
+      "gyro_body_rad_s": [
+        -0.04706122353672981,
+        0.03571509197354317,
+        0.0010982876410707831
+      ],
+      "wheel_velocity_right_left_rad_s": [
+        -47.061485290527344,
+        37.289276123046875
+      ],
+      "wheel_velocity_right_left_rpm": [
+        -449.40408079403693,
+        356.0863571580898
+      ],
+      "command_right_left_nm": [
+        -0.18999804556369781,
+        0.6297441124916077
+      ],
+      "common_forward_torque_nm": 0.40987107902765274,
+      "common_forward_speed_rad_s": 42.17538070678711
+    }
+  ]
+}

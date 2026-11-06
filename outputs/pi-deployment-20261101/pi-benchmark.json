@@ -1,0 +1,75 @@
+{
+  "host": "wheelleg-pi",
+  "machine": "aarch64",
+  "python": "3.13.5",
+  "numpy": "2.5.4",
+  "onnxruntime": "1.31.0",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "model_sha256": "f2945acc6f361617f4f69777398ccaf699195e78548e942af3f065a0ecf4f166",
+  "files_verified": 14,
+  "reference_states": 200,
+  "max_action_error_vs_windows": 0.0,
+  "session_load_ms": 91.15020399985951,
+  "microbenchmark_iterations": 10000,
+  "raw_session_ms": {
+    "minimum": 0.020556,
+    "median": 0.022556,
+    "p95": 0.024889,
+    "p99": 0.02848236000000001,
+    "maximum": 0.076056,
+    "mean": 0.022869390399999998
+  },
+  "calibration_observation_inference_scaling_ms": {
+    "minimum": 0.161389,
+    "median": 0.168519,
+    "p95": 0.1782049,
+    "p99": 0.18857492,
+    "maximum": 0.247519,
+    "mean": 0.1695704311
+  },
+  "periodic": {
+    "requested_hz": 100,
+    "iterations": 3000,
+    "elapsed_seconds": 29.990329203999863,
+    "measured_start_hz": 99.9998111073923,
+    "start_interval_ms": {
+      "minimum": 9.990425999831132,
+      "median": 10.000054999864005,
+      "p95": 10.002761700116025,
+      "p99": 10.004110999943805,
+      "maximum": 10.055037000029188,
+      "mean": 10.00001888929645
+    },
+    "wake_lateness_ms": {
+      "minimum": 0.002314999846930732,
+      "median": 0.05896050402043329,
+      "p95": 0.059940056576124334,
+      "p99": 0.06217407746362369,
+      "maximum": 0.06750801571797638,
+      "mean": 0.05856979889267677
+    },
+    "compute_ms": {
+      "minimum": 0.17137099985120585,
+      "median": 0.2703699999528908,
+      "p95": 0.27544590016077564,
+      "p99": 0.2855198598308561,
+      "maximum": 0.3994999999576976,
+      "mean": 0.2625269190000381
+    },
+    "skipped_periods": 0,
+    "finish_deadline_misses": 0
+  },
+  "health_before": {
+    "temperature": "temp=55.4'C",
+    "throttling": "throttled=0x0"
+  },
+  "health_after": {
+    "temperature": "temp=55.4'C",
+    "throttling": "throttled=0x0"
+  },
+  "motor_commands_sent": false,
+  "hardware_encoder_calibrated": false,
+  "scope": "Recorded simulation states; synthetic encoder offsets/signs; no UART, TCP, real sensors, MC02 or motor I/O. Not a hard real-time guarantee."
+}

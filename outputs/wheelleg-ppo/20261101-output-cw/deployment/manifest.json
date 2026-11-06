@@ -1,0 +1,6 @@
+{
+  "source_run": "E:\\RL\\outputs\\wheelleg-ppo\\20261101-output-cw",
+  "observation_schema": "wheelleg_balance_output_cw_v2",
+  "action_schema": "wheel_output_clockwise_normalized_torque_v2",
+  "hardware_tested": false
+}

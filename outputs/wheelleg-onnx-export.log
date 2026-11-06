@@ -1,0 +1,20 @@
+E:\RL\wheelleg_rl\export_policy.py:47: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(actor, torch.zeros((1,18), dtype=torch.float32), str(target/"policy.onnx"),
+{
+  "deployment_bundle": "E:\\RL\\outputs\\wheelleg-ppo\\20261019-224501\\deployment",
+  "numeric_samples": 1000,
+  "max_absolute_action_error": 3.5390257835388184e-08,
+  "episodes": 30,
+  "evaluation_seed_start": 10000,
+  "initial_pitch_range_deg": [
+    -3,
+    3
+  ],
+  "horizon_seconds": 10,
+  "deterministic_actions": true,
+  "mean_return": 2998.0191009881214,
+  "mean_survival_seconds": 10.0,
+  "horizon_success_rate": 1.0,
+  "qualified_balance_rate": 1.0,
+  "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m; any nonwheel floor contact terminates"
+}

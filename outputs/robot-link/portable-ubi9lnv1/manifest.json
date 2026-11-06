@@ -1,0 +1,23 @@
+{
+  "protocol_version": 1,
+  "mode": "TEST_ONLY",
+  "source_run": "E:\\RL\\outputs\\wheelleg-ppo\\20261019-225648",
+  "motor_commands_sent": false,
+  "files": {
+    "robot_link/client.py": "3549350db11e9f7a4a493059bbf8ecf82dea36a4746da3b1d40863148ab155fd",
+    "robot_link/frame_vectors.json": "36e61eaff041908286a9926aff34d398af94dfd4ee9cce2a2fd6944350382b61",
+    "robot_link/make_bundle.py": "830beef35bae4d64eee9fde74cf05797ab940935694fe4b7d07af6c7e406e345",
+    "robot_link/protocol.py": "9c018bf28ca8a5f04c40a394312163bfea0257fb894cccdf62f74cea42d09f33",
+    "robot_link/README.md": "7b48dbbbdf5be131c1461a68eff053071de8a93c24dfa058b243087df3ae5c06",
+    "robot_link/self_test.py": "3d1e40e40ee71ed349602db89f1e85163464116b5db4f2340afa30be142a9152",
+    "robot_link/server.py": "0f7dfbc91e07d0f695c26111e066876eafda47c9db3a6e810298e242f2f86b80",
+    "robot_link/test_protocol.py": "80e2b873e5b591954808300522f2ecb809eed40f5659b648c292d729f59dfec9",
+    "robot_link/transport.py": "17875e08015d17a4689b7c6216fc8f3d96f64913c292e3e513c131ddf62782b4",
+    "robot_link/__init__.py": "8edfd800b610d4fe8daeea7eccc57c48e37f917e10367ca71d8dc502697c25a1",
+    "policy.onnx": "40eb29f7cec4861e88332edc14ad97b321c1a6c80c84ce3882395b8f11b7b8bc",
+    "policy_spec.json": "36a98a11e748fc83581ad82652cbaf5bc2fb285fcca8851d0a2a89d1eb7cecb8",
+    "robot_interface/__init__.py": "64bb94c9e73d8bf3f9df702dc0f7830afa607f00063a228ee13a06a6dd6d845d",
+    "robot_interface/observation.py": "6fad27c7213adfe4fa6f7d41cb1a0eb2448403475b01515aeca2258e917ea2f3",
+    "robot_interface/policy_runtime.py": "07ad4bd49a99b75b844533a10d2d4cb7c2130638fe90e5cba1581a23ca5f403b"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "seed": 11,
+  "n_envs": 8,
+  "requested_steps": 0,
+  "model_sha256": "d47307206090a708d0bcd0b644ed7d9f336fcdbc3db40f930fb4483a7a732924",
+  "policy_hz": 100,
+  "physics_hz": 1000,
+  "observation_dimensions": 18,
+  "action_dimensions": 2,
+  "hip_pd": {
+    "kp": 50,
+    "kd": 0.8
+  },
+  "wheel_torque_cap_nm": 2.8,
+  "hip_torque_cap_nm": 3.5,
+  "episode_seconds": 10,
+  "initial_pitch_range_deg": [
+    -3,
+    3
+  ],
+  "reward_version": "balance_v3_velocity_penalty",
+  "yaw_rate_penalty": 2.0,
+  "horizontal_velocity_penalty": 20.0,
+  "learning_rate": 5e-05,
+  "device": "cpu",
+  "resume_checkpoint": "E:\\RL\\outputs\\wheelleg-ppo\\20261019-225648\\best_model.zip",
+  "source_env_sha256": "c103648b5da03cf825d9b15904ee42161df056db6b077b83a08b9619391b8be2",
+  "source_run": "E:\\RL\\outputs\\wheelleg-ppo\\20261101-motor-directions-v2",
+  "coordinate_migration": true,
+  "gyro_contract_migration": true,
+  "stage": "compatibility_adapter_no_retraining",
+  "gyro_transform_sha256": "51d58106c2d79f5450709d9648e05828f70838cecfd105aff465e558fd7b75be",
+  "source_provenance": {
+    "source_run": "E:\\RL\\outputs\\wheelleg-ppo\\20261101-motor-directions-v2",
+    "model_sha256": "d47307206090a708d0bcd0b644ed7d9f336fcdbc3db40f930fb4483a7a732924",
+    "onnx_sha256": "739a0be4068585594e25f2d6b58446a7ac6ee4dd965919fcff2dc7ea8cdc7e92",
+    "spec_sha256": "a3e3e4de085a2933dcc54ece5df3c9ddb6864bf6c05cd64e5371c93653ac2759",
+    "checkpoint_sha256": "c2d2267c55ccba246396dc33e4417a5a47952864a29b27b0be7494c2c2434e05"
+  }
+}

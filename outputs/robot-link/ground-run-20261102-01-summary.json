@@ -1,0 +1,76 @@
+{
+  "client_date": "2026-11-02",
+  "command_count": 642,
+  "command_span_seconds": 6.409941,
+  "run_send_rate_hz": 100.00082487417545,
+  "exit_reason": "ground_tilt_limit",
+  "fault": true,
+  "stop_result": {
+    "attempted": true,
+    "packet_written": true,
+    "outputs_disabled_observed": true,
+    "reason": "ground_tilt_limit"
+  },
+  "counts": {
+    "status": 5933,
+    "joint": 0,
+    "acks": 607,
+    "rejected": 0,
+    "invalid": 0,
+    "cache_clears": 12,
+    "full": 59199,
+    "command_test": 0,
+    "command_stop": 3,
+    "command_run": 642,
+    "run_write_attempts": 642,
+    "inferences": 642,
+    "superseded": 58546
+  },
+  "parser": {
+    "frames": 65133,
+    "bad_header": 0,
+    "bad_crc": 0,
+    "partial_timeout": 0,
+    "discarded_bytes": 0
+  },
+  "final_status": {
+    "mode_epoch": 8,
+    "zero_epoch": 1,
+    "event_id": 683,
+    "pending_events": 2052,
+    "mode": 0,
+    "rc_online": 1,
+    "rl_requested": 0,
+    "output_enabled": 0,
+    "zero_state": 4,
+    "disable_sent_mask": 15,
+    "zero_sent_mask": 15,
+    "reference_mask": 15,
+    "tracking_mask": 15,
+    "fault_mask": 0,
+    "zero_wait_mask": 0,
+    "last_reason": 7,
+    "tx_errors": 0,
+    "events": [
+      "RL_EXIT",
+      "MODE_CHANGED"
+    ]
+  },
+  "final_readiness": {
+    "joint_reference_valid": true,
+    "full_observation_valid": true,
+    "hip_output_enabled": false,
+    "wheel_output_enabled": false,
+    "pd_target_reached_available_on_wire": false
+  },
+  "final_rpy_deg": [
+    -2.5476712325853343,
+    23.956753617583615,
+    -71.790711347035
+  ],
+  "inference_ms": {
+    "median": 0.21639799888362177,
+    "p95": 0.22788900241721421,
+    "max": 0.5461479995574336
+  }
+}

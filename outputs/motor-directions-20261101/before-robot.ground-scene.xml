@@ -1,0 +1,321 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="wheelleg_free_base_ground_scene">
+  <compiler angle="radian" eulerseq="xyz" autolimits="true" balanceinertia="true" boundinertia="1e-8" />
+  <asset>
+    <mesh name="part_001_solid_001" file="meshes/part_001_solid_001.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_006_solid_006" file="meshes/part_006_solid_006.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_061_solid_063" file="meshes/part_061_solid_063.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_072_solid_074" file="meshes/part_072_solid_074.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_074_solid_076" file="meshes/part_074_solid_076.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_078_solid_080" file="meshes/part_078_solid_080.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_080_solid_082" file="meshes/part_080_solid_082.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_081_solid_083" file="meshes/part_081_solid_083.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_082_solid_084" file="meshes/part_082_solid_084.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_083_solid_085" file="meshes/part_083_solid_085.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_086_solid_088" file="meshes/part_086_solid_088.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_087_solid_089" file="meshes/part_087_solid_089.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_090_solid_092" file="meshes/part_090_solid_092.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_105_solid_107" file="meshes/part_105_solid_107.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_106_surface_shell_108" file="meshes/part_106_surface_shell_108.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_107_surface_shell_109" file="meshes/part_107_surface_shell_109.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_108_solid_110" file="meshes/part_108_solid_110.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_051_solid_053" file="meshes/part_051_solid_053.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_088_solid_090" file="meshes/part_088_solid_090.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_109_solid_111" file="meshes/part_109_solid_111.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_050_solid_052" file="meshes/part_050_solid_052.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_052_solid_054" file="meshes/part_052_solid_054.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_079_solid_081" file="meshes/part_079_solid_081.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_084_solid_086" file="meshes/part_084_solid_086.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_085_solid_087" file="meshes/part_085_solid_087.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_089_solid_091" file="meshes/part_089_solid_091.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_093_solid_095" file="meshes/part_093_solid_095.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_094_solid_096" file="meshes/part_094_solid_096.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_095_solid_097" file="meshes/part_095_solid_097.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_096_solid_098" file="meshes/part_096_solid_098.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_097_solid_099" file="meshes/part_097_solid_099.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_098_solid_100" file="meshes/part_098_solid_100.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_059_solid_061" file="meshes/part_059_solid_061.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_058_solid_060" file="meshes/part_058_solid_060.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_054_solid_056" file="meshes/part_054_solid_056.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_003_solid_003" file="meshes/part_003_solid_003.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_053_solid_055" file="meshes/part_053_solid_055.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_055_solid_057" file="meshes/part_055_solid_057.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_102_solid_104" file="meshes/part_102_solid_104.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_005_solid_005" file="meshes/part_005_solid_005.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_002_solid_002" file="meshes/part_002_solid_002.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_056_solid_058" file="meshes/part_056_solid_058.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_057_solid_059" file="meshes/part_057_solid_059.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_101_solid_103" file="meshes/part_101_solid_103.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_100_solid_102" file="meshes/part_100_solid_102.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_103_solid_105" file="meshes/part_103_solid_105.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_104_solid_106" file="meshes/part_104_solid_106.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_004_solid_004" file="meshes/part_004_solid_004.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_007_solid_007" file="meshes/part_007_solid_007.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_008_solid_008" file="meshes/part_008_solid_008.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_009_solid_009" file="meshes/part_009_solid_009.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_010_solid_010" file="meshes/part_010_solid_010.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_011_solid_011" file="meshes/part_011_solid_011.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_032_solid_034" file="meshes/part_032_solid_034.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_033_solid_035" file="meshes/part_033_solid_035.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_034_solid_036" file="meshes/part_034_solid_036.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_035_solid_037" file="meshes/part_035_solid_037.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_036_solid_038" file="meshes/part_036_solid_038.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_037_solid_039" file="meshes/part_037_solid_039.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_038_solid_040" file="meshes/part_038_solid_040.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_039_solid_041" file="meshes/part_039_solid_041.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_040_solid_042" file="meshes/part_040_solid_042.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_041_solid_043" file="meshes/part_041_solid_043.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_042_solid_044" file="meshes/part_042_solid_044.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_043_solid_045" file="meshes/part_043_solid_045.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_044_solid_046" file="meshes/part_044_solid_046.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_045_solid_047" file="meshes/part_045_solid_047.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_046_solid_048" file="meshes/part_046_solid_048.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_047_solid_049" file="meshes/part_047_solid_049.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_048_solid_050" file="meshes/part_048_solid_050.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_060_solid_062" file="meshes/part_060_solid_062.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_049_solid_051" file="meshes/part_049_solid_051.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_091_solid_093" file="meshes/part_091_solid_093.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_092_solid_094" file="meshes/part_092_solid_094.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_099_solid_101" file="meshes/part_099_solid_101.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_067_solid_069" file="meshes/part_067_solid_069.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_068_solid_070" file="meshes/part_068_solid_070.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_073_solid_075" file="meshes/part_073_solid_075.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_113_solid_115" file="meshes/part_113_solid_115.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_112_solid_114" file="meshes/part_112_solid_114.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_115_solid_117" file="meshes/part_115_solid_117.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_116_solid_118" file="meshes/part_116_solid_118.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_062_solid_064" file="meshes/part_062_solid_064.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_066_solid_068" file="meshes/part_066_solid_068.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_065_solid_067" file="meshes/part_065_solid_067.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_077_solid_079" file="meshes/part_077_solid_079.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_064_solid_066" file="meshes/part_064_solid_066.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_070_solid_072" file="meshes/part_070_solid_072.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_069_solid_071" file="meshes/part_069_solid_071.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_076_solid_078" file="meshes/part_076_solid_078.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_063_solid_065" file="meshes/part_063_solid_065.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_075_solid_077" file="meshes/part_075_solid_077.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_117_solid_119" file="meshes/part_117_solid_119.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_118_solid_120" file="meshes/part_118_solid_120.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_119_solid_121" file="meshes/part_119_solid_121.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_120_solid_122" file="meshes/part_120_solid_122.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_141_solid_145" file="meshes/part_141_solid_145.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_142_solid_146" file="meshes/part_142_solid_146.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_143_solid_147" file="meshes/part_143_solid_147.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_144_solid_148" file="meshes/part_144_solid_148.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_145_solid_149" file="meshes/part_145_solid_149.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_146_solid_150" file="meshes/part_146_solid_150.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_147_solid_151" file="meshes/part_147_solid_151.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_148_solid_152" file="meshes/part_148_solid_152.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_150_solid_154" file="meshes/part_150_solid_154.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_151_solid_155" file="meshes/part_151_solid_155.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_152_solid_156" file="meshes/part_152_solid_156.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_153_solid_157" file="meshes/part_153_solid_157.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_154_solid_158" file="meshes/part_154_solid_158.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_155_solid_159" file="meshes/part_155_solid_159.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_156_solid_160" file="meshes/part_156_solid_160.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_157_solid_161" file="meshes/part_157_solid_161.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_149_solid_153" file="meshes/part_149_solid_153.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_071_solid_073" file="meshes/part_071_solid_073.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_110_solid_112" file="meshes/part_110_solid_112.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_111_solid_113" file="meshes/part_111_solid_113.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_114_solid_116" file="meshes/part_114_solid_116.stl" scale="0.001 0.001 0.001" />
+  <texture name="floor_texture" type="2d" builtin="checker" width="256" height="256" rgb1="0.22 0.25 0.28" rgb2="0.3 0.33 0.36" /><material name="floor_material" texture="floor_texture" texrepeat="10 10" /></asset>
+  <worldbody>
+    <body name="base_link" pos="0 0 0.165465435119">
+      <inertial pos="-0.0144930247984 -0.00085193441818 -0.029195594107" mass="2.96252994257" quat="-0.00359031395188 0.992214668305 0.0211297322384 -0.122681278369" diaginertia="0.00992989055543 0.0141513083412 0.0179838986143" />
+      <geom name="base_link_mesh_1" type="mesh" mesh="part_001_solid_001" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_2" type="mesh" mesh="part_006_solid_006" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_3" type="mesh" mesh="part_061_solid_063" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_4" type="mesh" mesh="part_072_solid_074" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_5" type="mesh" mesh="part_074_solid_076" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_6" type="mesh" mesh="part_078_solid_080" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_7" type="mesh" mesh="part_080_solid_082" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_8" type="mesh" mesh="part_081_solid_083" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_9" type="mesh" mesh="part_082_solid_084" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_10" type="mesh" mesh="part_083_solid_085" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_11" type="mesh" mesh="part_086_solid_088" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_12" type="mesh" mesh="part_087_solid_089" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_13" type="mesh" mesh="part_090_solid_092" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_14" type="mesh" mesh="part_105_solid_107" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_15" type="mesh" mesh="part_106_surface_shell_108" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_16" type="mesh" mesh="part_107_surface_shell_109" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_17" type="mesh" mesh="part_108_solid_110" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_18" type="mesh" mesh="part_051_solid_053" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_19" type="mesh" mesh="part_088_solid_090" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_20" type="mesh" mesh="part_109_solid_111" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_21" type="mesh" mesh="part_050_solid_052" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_22" type="mesh" mesh="part_052_solid_054" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_23" type="mesh" mesh="part_079_solid_081" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_24" type="mesh" mesh="part_084_solid_086" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_25" type="mesh" mesh="part_085_solid_087" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_26" type="mesh" mesh="part_089_solid_091" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_27" type="mesh" mesh="part_093_solid_095" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_28" type="mesh" mesh="part_094_solid_096" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_29" type="mesh" mesh="part_095_solid_097" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_30" type="mesh" mesh="part_096_solid_098" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_31" type="mesh" mesh="part_097_solid_099" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <geom name="base_link_mesh_32" type="mesh" mesh="part_098_solid_100" pos="-0.0012346954 -0.017999428 -1.1201077" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+      <body name="1腿大腿" pos="-0.036500004 -0.10624997 -0.040250002" euler="1.5707963 0 0">
+        <joint name="1腿大腿_joint" type="hinge" pos="0 0 0" axis="0 0 -1" range="-1.5707963 1.5707963" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-3.5 3.5" actuatorfrclimited="true" />
+        <inertial pos="-0.0161486741747 -0.00270943999548 0.0016956383353" mass="0.0680390337739" quat="0.995907738048 -0.00463007856549 0.0326517693531 0.0841439339914" diaginertia="9.89387845942e-06 4.34907419704e-05 5.05545957853e-05" />
+        <geom name="1腿大腿_mesh_1" type="mesh" mesh="part_059_solid_061" pos="0.035265308 -1.0798577 -0.088250542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="1腿大腿_mesh_2" type="mesh" mesh="part_058_solid_060" pos="0.035265308 -1.0798577 -0.088250542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="1腿大腿_mesh_3" type="mesh" mesh="part_054_solid_056" pos="0.035265308 -1.0798577 -0.088250542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="1腿大腿_mesh_4" type="mesh" mesh="part_003_solid_003" pos="0.035265308 -1.0798577 -0.088250542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="1腿大腿_mesh_5" type="mesh" mesh="part_053_solid_055" pos="0.035265308 -1.0798577 -0.088250542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="1腿大腿_mesh_6" type="mesh" mesh="part_055_solid_057" pos="0.035265308 -1.0798577 -0.088250542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <body name="1腿小腿" pos="-0.049284155 -0.0084304232 0.0152">
+          <joint name="1腿小腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" limited="false" damping="0.05" armature="0.0001" actuatorfrcrange="-10 10" actuatorfrclimited="true" />
+          <inertial pos="0.0365672182746 -0.0384773404937 -0.000710309889834" mass="0.0170390337051" quat="0.00656873324923 0.394397148753 0.918912287663 -0.00281928742409" diaginertia="1.45149363527e-06 2.31257549669e-05 2.43818056961e-05" />
+          <site name="closure_001_a_site" type="sphere" pos="0.072333023 -0.076111325 -0.0029" quat="0.70710678 -0.70710678 -0 0" size="0.003" rgba="0.2 0.8 1 0" group="3" />
+          <geom name="1腿小腿_mesh_1" type="mesh" mesh="part_102_solid_104" pos="0.084549464 -1.0714273 -0.10345054" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+          <geom name="1腿小腿_mesh_2" type="mesh" mesh="part_005_solid_005" pos="0.084549464 -1.0714273 -0.10345054" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+          <body name="1轮毂电机" pos="0.084549464 -1.0714273 -0.10345054" euler="-1.5707963 0 0">
+            <inertial pos="-0.0122488047085 -0.0635376366238 0.995248364109" mass="0.409183228725" quat="0.70720787537 -0.0018562817331 0.000438026730636 -0.707003099969" diaginertia="8.73204370593e-05 0.000230281043614 0.000230699946603" />
+            <geom name="1轮毂电机_mesh_1" type="mesh" mesh="part_007_solid_007" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_2" type="mesh" mesh="part_008_solid_008" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_3" type="mesh" mesh="part_009_solid_009" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_4" type="mesh" mesh="part_010_solid_010" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_5" type="mesh" mesh="part_011_solid_011" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_6" type="mesh" mesh="part_032_solid_034" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_7" type="mesh" mesh="part_033_solid_035" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_8" type="mesh" mesh="part_034_solid_036" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_9" type="mesh" mesh="part_035_solid_037" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_10" type="mesh" mesh="part_036_solid_038" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_11" type="mesh" mesh="part_037_solid_039" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_12" type="mesh" mesh="part_038_solid_040" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_13" type="mesh" mesh="part_039_solid_041" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_14" type="mesh" mesh="part_040_solid_042" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_15" type="mesh" mesh="part_041_solid_043" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_16" type="mesh" mesh="part_042_solid_044" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_17" type="mesh" mesh="part_043_solid_045" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_18" type="mesh" mesh="part_044_solid_046" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_19" type="mesh" mesh="part_045_solid_047" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_20" type="mesh" mesh="part_046_solid_048" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_21" type="mesh" mesh="part_047_solid_049" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_22" type="mesh" mesh="part_048_solid_050" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="1轮毂电机_mesh_23" type="mesh" mesh="part_060_solid_062" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <body name="1腿轮" pos="-0.012216441 -0.12015054 0.99531595" euler="1.5707963 0 0">
+              <joint name="1腿轮_joint" type="hinge" pos="0 0 0" axis="0 0 -1" actuatorfrcrange="-2.8 2.8" actuatorfrclimited="true" />
+              <inertial pos="0.000596382278843 0.000611953685676 -0.00176640206931" mass="0.105326595423" quat="0.921382261257 -0.00176545205909 0.00422981047715 0.388630570751" diaginertia="3.96540068085e-05 4.12111094266e-05 7.50789715416e-05" />
+              <geom name="1腿轮_mesh_1" type="mesh" mesh="part_049_solid_051" pos="0.012216441 -0.99531595 -0.12015054" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+              <geom name="1腿轮_mesh_2" type="mesh" mesh="part_091_solid_093" pos="0.012216441 -0.99531595 -0.12015054" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+              <geom name="1腿轮_mesh_3" type="mesh" mesh="part_092_solid_094" pos="0.012216441 -0.99531595 -0.12015054" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+              <geom name="1腿轮_mesh_4" type="mesh" mesh="part_099_solid_101" pos="0.012216441 -0.99531595 -0.12015054" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="wheel_1_contact" type="cylinder" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" pos="0 0 0" size="0.03860195637 0.010" /></body>
+          <geom name="motor_1_contact" type="cylinder" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" pos="-0.0109801836 -0.07065050506 0.9953171368" euler="1.5707963267948966 0 0" size="0.02221351147 0.0492000122" /></body>
+        <geom name="1腿小腿_contact" type="capsule" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" fromto="0 0 0 0.072333023 -0.076111325 -0.0029" size="0.004" /></body>
+      <geom name="1腿大腿_contact" type="capsule" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" fromto="0 0 0 -0.049284155 -0.0084304232 0.0152" size="0.004" /></body>
+      <body name="2腿大腿" pos="0.036499996 -0.11229997 -0.040250002" euler="1.5707963 0 0">
+        <joint name="2腿大腿_joint" type="hinge" pos="0 0 0" axis="0 0 -1" range="-1.5707963 1.5707963" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-3.5 3.5" actuatorfrclimited="true" />
+        <inertial pos="0.0130419874012 -0.00993275179148 -0.0116874656145" mass="0.0680780675668" quat="0.947375997304 0.00864322941039 0.0315535524904 -0.318446836446" diaginertia="9.89534757242e-06 4.35336794897e-05 5.05968016145e-05" />
+        <geom name="2腿大腿_mesh_1" type="mesh" mesh="part_002_solid_002" pos="-0.037734692 -1.0798577 -0.094300542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="2腿大腿_mesh_2" type="mesh" mesh="part_056_solid_058" pos="-0.037734692 -1.0798577 -0.094300542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="2腿大腿_mesh_3" type="mesh" mesh="part_057_solid_059" pos="-0.037734692 -1.0798577 -0.094300542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="2腿大腿_mesh_4" type="mesh" mesh="part_101_solid_103" pos="-0.037734692 -1.0798577 -0.094300542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="2腿大腿_mesh_5" type="mesh" mesh="part_100_solid_102" pos="-0.037734692 -1.0798577 -0.094300542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="2腿大腿_mesh_6" type="mesh" mesh="part_103_solid_105" pos="-0.037734692 -1.0798577 -0.094300542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="2腿大腿_mesh_7" type="mesh" mesh="part_104_solid_106" pos="-0.037734692 -1.0798577 -0.094300542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <body name="2腿小腿" pos="0.039873572 -0.030167835 -0.00205">
+          <joint name="2腿小腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" limited="false" damping="0.05" armature="0.0001" actuatorfrcrange="-10 10" actuatorfrclimited="true" />
+          <inertial pos="-0.0641568350094 -0.0388353309517 -0.00376192100433" mass="0.041" quat="0.962220119286 0.0120715325496 -0.0431619611261 0.268558681212" diaginertia="8.7652860488e-06 6.17046131198e-05 6.47981163065e-05" />
+          <site name="closure_001_b_site" type="sphere" pos="-0.089824704 -0.054373914 0.0083" quat="0.70710678 -0.70710678 -0 0" size="0.003" rgba="0.2 0.8 1 0" group="3" />
+          <geom name="2腿小腿_mesh_1" type="mesh" mesh="part_004_solid_004" pos="-0.077608264 -1.0496899 -0.092250542" euler="-1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="2腿小腿_contact" type="capsule" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" fromto="0 0 0 -0.089824704 -0.054373914 0.0083" size="0.004" /></body>
+      <geom name="2腿大腿_contact" type="capsule" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" fromto="0 0 0 0.039873572 -0.030167835 -0.00205" size="0.004" /></body>
+      <body name="3大腿" pos="0.036499996 0.10230003 -0.040250002" euler="-1.5707963 0 0">
+        <joint name="3大腿_joint" type="hinge" pos="0 0 0" axis="0 0 -1" range="-1.5707963 1.5707963" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-3.5 3.5" actuatorfrclimited="true" />
+        <inertial pos="0.013041987591 0.00993275442254 -0.00168750606936" mass="0.0680780675668" quat="0.947376007035 -0.0086431481525 0.0315534418955 0.31844682066" diaginertia="9.89533695534e-06 4.35336662832e-05 5.05968005849e-05" />
+        <geom name="3大腿_mesh_1" type="mesh" mesh="part_067_solid_069" pos="-0.037734692 1.0798577 -0.12029946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="3大腿_mesh_2" type="mesh" mesh="part_068_solid_070" pos="-0.037734692 1.0798577 -0.12029946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="3大腿_mesh_3" type="mesh" mesh="part_073_solid_075" pos="-0.037734692 1.0798577 -0.12029946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="3大腿_mesh_4" type="mesh" mesh="part_113_solid_115" pos="-0.037734692 1.0798577 -0.12029946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="3大腿_mesh_5" type="mesh" mesh="part_112_solid_114" pos="-0.037734692 1.0798577 -0.12029946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="3大腿_mesh_6" type="mesh" mesh="part_115_solid_117" pos="-0.037734692 1.0798577 -0.12029946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="3大腿_mesh_7" type="mesh" mesh="part_116_solid_118" pos="-0.037734692 1.0798577 -0.12029946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <body name="3小腿" pos="0.039873572 0.030167835 0.00565">
+          <joint name="3小腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" limited="false" damping="0.05" armature="0.0001" actuatorfrcrange="-10 10" actuatorfrclimited="true" />
+          <inertial pos="-0.064155945439 0.0388367845188 -0.00146197580855" mass="0.041" quat="0.962225953167 -0.0120247891367 -0.0431750071071 -0.268537778088" diaginertia="8.76528841017e-06 6.17046530383e-05 6.47981557599e-05" />
+          <site name="closure_002_a_site" type="sphere" pos="-0.089824704 0.054373914 0.0128" quat="0.70710678 0.70710678 -0 -0" size="0.003" rgba="0.2 0.8 1 0" group="3" />
+          <geom name="3小腿_mesh_1" type="mesh" mesh="part_062_solid_064" pos="-0.077608264 1.0496899 -0.12594946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="3小腿_contact" type="capsule" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" fromto="0 0 0 -0.089824704 0.054373914 0.0128" size="0.004" /></body>
+      <geom name="3大腿_contact" type="capsule" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" fromto="0 0 0 0.039873572 0.030167835 0.00565" size="0.004" /></body>
+      <body name="4大腿" pos="-0.036500004 0.11445003 -0.040250002" euler="-1.5707963 0 0">
+        <joint name="4大腿_joint" type="hinge" pos="0 0 0" axis="0 0 -1" range="-1.5707963 1.5707963" limited="true" damping="0.05" armature="0.0001" actuatorfrcrange="-3.5 3.5" actuatorfrclimited="true" />
+        <inertial pos="-0.016148673234 0.00270944079915 -0.0065043374848" mass="0.0680390337739" quat="0.995907733373 0.00463010066082 0.0326519079025 -0.0841439343412" diaginertia="9.89389139252e-06 4.34907550451e-05 5.05545963543e-05" />
+        <geom name="4大腿_mesh_1" type="mesh" mesh="part_066_solid_068" pos="0.035265308 1.0798577 -0.13244946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="4大腿_mesh_2" type="mesh" mesh="part_065_solid_067" pos="0.035265308 1.0798577 -0.13244946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="4大腿_mesh_3" type="mesh" mesh="part_077_solid_079" pos="0.035265308 1.0798577 -0.13244946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="4大腿_mesh_4" type="mesh" mesh="part_064_solid_066" pos="0.035265308 1.0798577 -0.13244946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="4大腿_mesh_5" type="mesh" mesh="part_070_solid_072" pos="0.035265308 1.0798577 -0.13244946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <geom name="4大腿_mesh_6" type="mesh" mesh="part_069_solid_071" pos="0.035265308 1.0798577 -0.13244946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+        <body name="4小腿" pos="-0.049284155 0.0084304232 0.01">
+          <joint name="4小腿_joint" type="hinge" pos="0 0 0" axis="0 0 1" limited="false" damping="0.05" armature="0.0001" actuatorfrcrange="-10 10" actuatorfrclimited="true" />
+          <inertial pos="0.0366512556705 0.0385657535609 -0.00369982667661" mass="0.017" quat="-0.00275137931762 0.918913465347 0.394397488601 0.00641046808711" diaginertia="1.4505568424e-06 2.30143876021e-05 2.42706278967e-05" />
+          <site name="closure_002_b_site" type="sphere" pos="0.072333023 0.076111325 -0.0037" quat="0.70710678 0.70710678 -0 -0" size="0.003" rgba="0.2 0.8 1 0" group="3" />
+          <geom name="4小腿_mesh_1" type="mesh" mesh="part_076_solid_078" pos="0.084549464 1.0714273 -0.14244946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+          <body name="2轮毂电机" pos="0.084549464 1.0714273 -0.14244946" euler="1.5707963 0 0">
+            <inertial pos="-0.0122680143274 0.0995365452471 0.995370334844" mass="0.409183228725" quat="0.698111713856 0.11042036856 -0.111789358659 -0.698534549235" diaginertia="8.73204744368e-05 0.000230280704451 0.000230699614942" />
+            <geom name="2轮毂电机_mesh_1" type="mesh" mesh="part_063_solid_065" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_2" type="mesh" mesh="part_075_solid_077" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_3" type="mesh" mesh="part_117_solid_119" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_4" type="mesh" mesh="part_118_solid_120" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_5" type="mesh" mesh="part_119_solid_121" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_6" type="mesh" mesh="part_120_solid_122" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_7" type="mesh" mesh="part_141_solid_145" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_8" type="mesh" mesh="part_142_solid_146" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_9" type="mesh" mesh="part_143_solid_147" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_10" type="mesh" mesh="part_144_solid_148" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_11" type="mesh" mesh="part_145_solid_149" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_12" type="mesh" mesh="part_146_solid_150" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_13" type="mesh" mesh="part_147_solid_151" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_14" type="mesh" mesh="part_148_solid_152" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_15" type="mesh" mesh="part_150_solid_154" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_16" type="mesh" mesh="part_151_solid_155" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_17" type="mesh" mesh="part_152_solid_156" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_18" type="mesh" mesh="part_153_solid_157" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_19" type="mesh" mesh="part_154_solid_158" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_20" type="mesh" mesh="part_155_solid_159" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_21" type="mesh" mesh="part_156_solid_160" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_22" type="mesh" mesh="part_157_solid_161" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="2轮毂电机_mesh_23" type="mesh" mesh="part_149_solid_153" pos="0 0 0" euler="0 0 0" group="1" contype="0" conaffinity="0" />
+            <body name="2腿轮" pos="-0.012286149 0.16214946 0.99524425" euler="-1.5707963 0 0">
+              <joint name="2腿轮_joint" type="hinge" pos="0 0 0" axis="0 0 -1" actuatorfrcrange="-2.8 2.8" actuatorfrclimited="true" />
+              <inertial pos="0.000667302454372 -0.000682473349908 -0.00776639611601" mass="0.105326595423" quat="0.920876126392 0.00178424224334 0.00422187622191 -0.389828362337" diaginertia="3.96540079602e-05 4.12111110345e-05 7.50789724443e-05" />
+              <geom name="2腿轮_mesh_1" type="mesh" mesh="part_071_solid_073" pos="0.012286149 0.99524425 -0.16214946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+              <geom name="2腿轮_mesh_2" type="mesh" mesh="part_110_solid_112" pos="0.012286149 0.99524425 -0.16214946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+              <geom name="2腿轮_mesh_3" type="mesh" mesh="part_111_solid_113" pos="0.012286149 0.99524425 -0.16214946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+              <geom name="2腿轮_mesh_4" type="mesh" mesh="part_114_solid_116" pos="0.012286149 0.99524425 -0.16214946" euler="1.5707963 0 0" group="1" contype="0" conaffinity="0" />
+            <geom name="wheel_2_contact" type="cylinder" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" pos="0 0 0" size="0.03860195637 0.010" /></body>
+          <geom name="motor_2_contact" type="cylinder" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" pos="-0.01077080297 0.1066494217 0.9953159504" euler="1.5707963267948966 0 0" size="0.02245563745 0.04920001221" /></body>
+        <geom name="4小腿_contact" type="capsule" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" fromto="0 0 0 0.072333023 0.076111325 -0.0037" size="0.004" /></body>
+      <geom name="4大腿_contact" type="capsule" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" fromto="0 0 0 -0.049284155 0.0084304232 0.01" size="0.004" /></body>
+    <freejoint name="root_free" /><geom name="chassis_part_001_contact" type="box" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" pos="2.999998795e-11 3.032e-08 -0.07174999893" size="0.14 0.085 0.001499999765" /><geom name="chassis_part_087_contact" type="box" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" pos="-0.08350000569 3.0315e-08 0.005750002565" size="0.0212500019 0.05052001953 0.06750000161" /><geom name="chassis_part_088_contact" type="box" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" pos="0.1149999962 3.032e-08 -0.0102499975" size="0.02000000381 0.07 0.06000000167" /><geom name="chassis_part_105_contact" type="box" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" pos="-7.590000004e-09 3.032e-08 -0.00874999964" size="0.095 0.077 0.0015" /><geom name="chassis_part_109_contact" type="box" contype="2" conaffinity="1" group="2" density="0" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" rgba="0.25 0.7 0.9 0.25" pos="0.05999999431 3.032e-08 0.01275000227" size="0.01999999809 0.03 0.0200000019" /></body>
+  <light name="scene_light" pos="0 -1 2" dir="0 0 -1" diffuse="0.7 0.7 0.7" /><geom name="ground" type="plane" size="2 2 0.05" pos="0 0 0" material="floor_material" contype="1" conaffinity="2" friction="0.6 0.005 0.00005" condim="3" solref="0.008 1" /></worldbody>
+  <contact>
+    <exclude body1="1腿大腿" body2="1腿小腿" />
+    <exclude body1="1腿大腿" body2="2腿大腿" />
+    <exclude body1="1腿大腿" body2="2腿小腿" />
+    <exclude body1="1腿大腿" body2="base_link" />
+    <exclude body1="1腿小腿" body2="2腿大腿" />
+    <exclude body1="1腿小腿" body2="2腿小腿" />
+    <exclude body1="1腿小腿" body2="base_link" />
+    <exclude body1="2腿大腿" body2="2腿小腿" />
+    <exclude body1="2腿大腿" body2="base_link" />
+    <exclude body1="2腿小腿" body2="base_link" />
+    <exclude body1="3大腿" body2="3小腿" />
+    <exclude body1="3大腿" body2="4大腿" />
+    <exclude body1="3大腿" body2="4小腿" />
+    <exclude body1="3大腿" body2="base_link" />
+    <exclude body1="3小腿" body2="4大腿" />
+    <exclude body1="3小腿" body2="4小腿" />
+    <exclude body1="3小腿" body2="base_link" />
+    <exclude body1="4大腿" body2="4小腿" />
+    <exclude body1="4大腿" body2="base_link" />
+    <exclude body1="4小腿" body2="base_link" />
+  </contact>
+  <equality>
+    <connect name="closure_001" solref="0.004 1" solimp="0.99 0.999 0.0001 0.5 2" site1="closure_001_a_site" site2="closure_001_b_site" />
+    <connect name="closure_002" solref="0.004 1" solimp="0.99 0.999 0.0001 0.5 2" site1="closure_002_a_site" site2="closure_002_b_site" />
+  </equality>
+  <custom><numeric name="motor_output_clockwise_v2" data="1" /></custom><option timestep="0.001" integrator="implicitfast" iterations="100" tolerance="1e-9" gravity="0 0 -9.81" /><visual><global offwidth="960" offheight="720" /><headlight ambient="0.5 0.5 0.5" diffuse="0.6 0.6 0.6" /></visual><actuator><motor name="hip_1_torque" joint="1腿大腿_joint" gear="1" ctrllimited="true" ctrlrange="-3.5 3.5" forcelimited="true" forcerange="-3.5 3.5" /><motor name="hip_2_torque" joint="2腿大腿_joint" gear="1" ctrllimited="true" ctrlrange="-3.5 3.5" forcelimited="true" forcerange="-3.5 3.5" /><motor name="hip_3_torque" joint="3大腿_joint" gear="1" ctrllimited="true" ctrlrange="-3.5 3.5" forcelimited="true" forcerange="-3.5 3.5" /><motor name="hip_4_torque" joint="4大腿_joint" gear="1" ctrllimited="true" ctrlrange="-3.5 3.5" forcelimited="true" forcerange="-3.5 3.5" /><motor name="wheel_1_torque" joint="1腿轮_joint" gear="1" ctrllimited="true" ctrlrange="-2.8 2.8" forcelimited="true" forcerange="-2.8 2.8" /><motor name="wheel_2_torque" joint="2腿轮_joint" gear="1" ctrllimited="true" ctrlrange="-2.8 2.8" forcelimited="true" forcerange="-2.8 2.8" /></actuator><keyframe><key name="home" qpos="0 0 0.1654654351 1 0 0 0 0 0 0 0 0 0 0 0 0 0" /></keyframe></mujoco>

@@ -1,0 +1,442 @@
+{
+  "task_date": "2026-11-03",
+  "archive": "E:\\RL\\outputs\\robot-link\\ground-free-20261103-01.zip",
+  "run_commands": 833,
+  "joined_sources": 833,
+  "run_command_span_s": 8.31999,
+  "first_run_to_stop_s": 8.325917,
+  "run_rate_hz": 100.00012019245214,
+  "command_interval_ms": {
+    "min": 7.010999999999878,
+    "median": 9.996000000000006,
+    "p95": 11.326450000000454,
+    "max": 12.335999999999903
+  },
+  "inference_ms": {
+    "min": 0.36735199864779133,
+    "median": 0.3757959984795889,
+    "p95": 0.3947519995563198,
+    "max": 0.7876849995227531
+  },
+  "exit_reason": "SerialException: device reports readiness to read but returned no data (device disconnected or multiple access on port?)",
+  "fault": true,
+  "stop_attempt_duration_ms": 0.061,
+  "stop_result": {
+    "attempted": true,
+    "packet_written": false,
+    "outputs_disabled_observed": false,
+    "reason": "SerialException: device reports readiness to read but returned no data (device disconnected or multiple access on port?)",
+    "error": "SerialException: write failed: [Errno 5] Input/output error"
+  },
+  "parser": {
+    "frames": 15909,
+    "bad_header": 0,
+    "bad_crc": 0,
+    "partial_timeout": 0,
+    "discarded_bytes": 0
+  },
+  "service": "Restart=no\nMainPID=0\nActiveState=failed\nSubState=failed\n",
+  "pitch_deg": {
+    "first": 3.5628851510500534,
+    "last": 0.2142804966024085,
+    "min": -5.536373329407092,
+    "max": 3.793287281991859,
+    "rms": 2.1504318754211162
+  },
+  "roll_deg": {
+    "first": 2.075429818936537,
+    "last": 1.3820834424667912,
+    "min": -0.26494941452671505,
+    "max": 3.1169551201880266,
+    "rms": 2.3938636417877697
+  },
+  "gyro_y_rad_s": {
+    "first": 0.0527593232691288,
+    "last": 0.18485212326049805,
+    "min": -0.78773432970047,
+    "max": 1.102044701576233,
+    "rms": 0.1797010848331977
+  },
+  "wheel_rad_s_right_left": [
+    {
+      "first": 0.0,
+      "last": 1.4941885471343994,
+      "min": -6.314855098724365,
+      "max": 11.969868659973145,
+      "rms": 3.9860017085688555
+    },
+    {
+      "first": 0.0,
+      "last": 0.08725188672542572,
+      "min": -7.9890007972717285,
+      "max": 3.909975290298462,
+      "rms": 2.400001291520336
+    }
+  ],
+  "wheel_abs_peak_rpm_right_left": [
+    114.30382592372925,
+    76.2893380350533
+  ],
+  "wheel_velocity_correlation_right_left": -0.9738097379283563,
+  "wheel_nonzero_over_0_2_rad_s_count_right_left": [
+    641,
+    386
+  ],
+  "raw_abs_peak_nm_right_left": [
+    1.1140378713607788,
+    0.8096284866333008
+  ],
+  "wire_abs_peak_nm_right_left": [
+    0.800000011920929,
+    0.800000011920929
+  ],
+  "cap_changed_commands": 10,
+  "history_abs_peak_nm_right_left": [
+    0.7999804615974426,
+    0.7999804615974426
+  ],
+  "source_wheel_enable_count": 831,
+  "source_hip_enable_count": 833,
+  "pitch_turning_points_90ms_smoothed_min_excursion_0_5deg": [
+    {
+      "t_s": 0.039609,
+      "pitch_deg": 3.6710244056754955,
+      "type": "peak"
+    },
+    {
+      "t_s": 3.61973,
+      "pitch_deg": -3.1900360098730474,
+      "type": "trough"
+    },
+    {
+      "t_s": 4.030734,
+      "pitch_deg": -1.790198297000585,
+      "type": "peak"
+    },
+    {
+      "t_s": 4.459764,
+      "pitch_deg": -3.502594146324901,
+      "type": "trough"
+    },
+    {
+      "t_s": 5.479824,
+      "pitch_deg": 2.7482724892684662,
+      "type": "peak"
+    },
+    {
+      "t_s": 7.119905,
+      "pitch_deg": -3.050528257710675,
+      "type": "trough"
+    },
+    {
+      "t_s": 8.209961,
+      "pitch_deg": 0.6991856649772993,
+      "type": "peak"
+    }
+  ],
+  "one_second_segments": [
+    {
+      "second": 0,
+      "pitch_range_deg": [
+        1.8321201245672885,
+        3.793287281991859
+      ],
+      "wheel_abs_peak_rad_s_right_left": [
+        3.0701756477355957,
+        1.2651523351669312
+      ],
+      "wire_abs_peak_nm_right_left": [
+        0.44395002722740173,
+        0.4486139416694641
+      ]
+    },
+    {
+      "second": 1,
+      "pitch_range_deg": [
+        1.5143726807457136,
+        2.018499551874246
+      ],
+      "wheel_abs_peak_rad_s_right_left": [
+        1.5978001356124878,
+        0.016359727829694748
+      ],
+      "wire_abs_peak_nm_right_left": [
+        0.1990228295326233,
+        0.32775795459747314
+      ]
+    },
+    {
+      "second": 2,
+      "pitch_range_deg": [
+        0.32625780616655775,
+        1.5457895232153624
+      ],
+      "wheel_abs_peak_rad_s_right_left": [
+        0.7689072489738464,
+        0.07089215517044067
+      ],
+      "wire_abs_peak_nm_right_left": [
+        0.1853473037481308,
+        0.19881387054920197
+      ]
+    },
+    {
+      "second": 3,
+      "pitch_range_deg": [
+        -3.3617612663157423,
+        0.2942800877721745
+      ],
+      "wheel_abs_peak_rad_s_right_left": [
+        2.737527847290039,
+        1.2596991062164307
+      ],
+      "wire_abs_peak_nm_right_left": [
+        0.43868112564086914,
+        0.506804883480072
+      ]
+    },
+    {
+      "second": 4,
+      "pitch_range_deg": [
+        -3.6086467781589042,
+        -1.761303762757244
+      ],
+      "wheel_abs_peak_rad_s_right_left": [
+        5.780437469482422,
+        3.0974419116973877
+      ],
+      "wire_abs_peak_nm_right_left": [
+        0.28596916794776917,
+        0.6797298192977905
+      ]
+    },
+    {
+      "second": 5,
+      "pitch_range_deg": [
+        -2.330962777155758,
+        2.893022032163869
+      ],
+      "wheel_abs_peak_rad_s_right_left": [
+        6.064006328582764,
+        3.5009820461273193
+      ],
+      "wire_abs_peak_nm_right_left": [
+        0.6303840279579163,
+        0.616117537021637
+      ]
+    },
+    {
+      "second": 6,
+      "pitch_range_deg": [
+        -1.5852657754622148,
+        2.2171679836019376
+      ],
+      "wheel_abs_peak_rad_s_right_left": [
+        6.314855098724365,
+        3.909975290298462
+      ],
+      "wire_abs_peak_nm_right_left": [
+        0.3510880470275879,
+        0.5512939691543579
+      ]
+    },
+    {
+      "second": 7,
+      "pitch_range_deg": [
+        -5.028585476883433,
+        -1.7269452431894354
+      ],
+      "wheel_abs_peak_rad_s_right_left": [
+        11.969868659973145,
+        7.9890007972717285
+      ],
+      "wire_abs_peak_nm_right_left": [
+        0.800000011920929,
+        0.800000011920929
+      ]
+    },
+    {
+      "second": 8,
+      "pitch_range_deg": [
+        -5.536373329407092,
+        1.1073418578673786
+      ],
+      "wheel_abs_peak_rad_s_right_left": [
+        10.835593223571777,
+        5.971301078796387
+      ],
+      "wire_abs_peak_nm_right_left": [
+        0.800000011920929,
+        0.7305983901023865
+      ]
+    }
+  ],
+  "final_feedback_before_disconnect": {
+    "mode_epoch": 23,
+    "zero_epoch": 1,
+    "feedback_sequence": 10997925,
+    "flags": 63,
+    "hip_position_valid_mask": 15,
+    "hip_velocity_valid_mask": 15,
+    "hip_model_valid_mask": 15,
+    "wheel_valid_mask": 3,
+    "wheel_model_valid_mask": 3,
+    "previous_torque_valid_mask": 3,
+    "dm_fault_mask": 0,
+    "joint_fault_mask": 0,
+    "reference_mask": 15,
+    "zero_wait_mask": 0,
+    "imu_age_ms": 0,
+    "hip_age_ms": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "wheel_age_ms": [
+      0,
+      0
+    ],
+    "wheel_command_age_ms": [
+      4,
+      4
+    ],
+    "snapshot_age_ms": 0,
+    "quaternion_wxyz": [
+      0.7441452741622925,
+      0.007726370822638273,
+      0.009447667747735977,
+      0.6679062843322754
+    ],
+    "rpy_rad": [
+      0.024121906608343124,
+      0.0037399001885205507,
+      1.4629628658294678
+    ],
+    "gyro_body_rad_s": [
+      -0.0939328595995903,
+      0.18485212326049805,
+      -0.21088933944702148
+    ],
+    "accel_body_m_s2": [
+      -0.6913257241249084,
+      0.7631517648696899,
+      10.114903450012207
+    ],
+    "gravity_body": [
+      0.0037398915737867355,
+      -0.02411939762532711,
+      -0.9997020959854126
+    ],
+    "hip_position_rad": [
+      0.01458275318145752,
+      -0.011614501476287842,
+      0.011197268962860107,
+      -0.023601651191711426
+    ],
+    "hip_velocity_rad_s": [
+      -0.01990795135498047,
+      0.019848346710205078,
+      -0.019848346710205078,
+      0.0
+    ],
+    "wheel_velocity_rad_s": [
+      1.4941885471343994,
+      0.08725188672542572
+    ],
+    "previous_wheel_torque_nm": [
+      -0.07837646454572678,
+      -0.06156006082892418
+    ]
+  },
+  "interpretation_limits": [
+    "User confirmed physical contact with the test-area edge. Exact contact times are unknown; impact-affected motion cannot be attributed solely to controller oscillation.",
+    "This free-balance run ended with a USB disconnect. It does not prove sustained balance.",
+    "This policy commands torque; there is no commanded wheel speed in this protocol.",
+    "STOP write failed on the disconnected serial port; the end snapshot is old active feedback and cannot confirm subsequent motor shutdown."
+  ],
+  "kernel_disconnect_monotonic_s": 13429.482292,
+  "kernel_reattached_monotonic_s": 13429.976008,
+  "usb_reenumeration_gap_s": 0.4937159999990399,
+  "postcheck": {
+    "task_date": "2026-11-03",
+    "check_only": true,
+    "counts": {
+      "status": 17,
+      "joint": 0,
+      "acks": 2,
+      "rejected": 0,
+      "invalid": 0,
+      "cache_clears": 3,
+      "full": 162,
+      "command_test": 0,
+      "command_stop": 0,
+      "command_run": 0,
+      "run_write_attempts": 0,
+      "inferences": 0,
+      "superseded": 161
+    },
+    "parser": {
+      "frames": 181,
+      "bad_header": 0,
+      "bad_crc": 0,
+      "partial_timeout": 0,
+      "discarded_bytes": 0
+    },
+    "exit_reason": "check_complete",
+    "fault": false,
+    "status": {
+      "mode_epoch": 24,
+      "zero_epoch": 1,
+      "event_id": 3109,
+      "pending_events": 0,
+      "mode": 0,
+      "rc_online": 1,
+      "rl_requested": 0,
+      "output_enabled": 0,
+      "zero_state": 4,
+      "disable_sent_mask": 15,
+      "zero_sent_mask": 15,
+      "reference_mask": 15,
+      "tracking_mask": 15,
+      "fault_mask": 0,
+      "zero_wait_mask": 0,
+      "last_reason": 6,
+      "tx_errors": 0,
+      "events": []
+    },
+    "readiness": {
+      "joint_reference_valid": true,
+      "full_observation_valid": true,
+      "hip_output_enabled": false,
+      "wheel_output_enabled": false,
+      "pd_target_reached_available_on_wire": false
+    },
+    "wheel_velocity_rad_s": [
+      0.0,
+      0.0
+    ],
+    "power_status": "throttled=0x0"
+  },
+  "stop_confirmation_at_disconnect": false,
+  "mcu_source_contract": {
+    "wheel_command_expiry": "referenced MCU sample timestamp plus TTL (max 30 ms); on expiry cancel wheel command and request zero current",
+    "hip_pd_on_host_disconnect": "Host disconnect alone does not disable hip PD while remote RL and valid joint feedback remain.",
+    "historical_execution_confirmed": false
+  },
+  "user_observation": {
+    "boundary_contact": "碰到场地边缘了",
+    "current_motor_state": "已双下，两轮已停止驱动",
+    "exact_contact_times_known": false,
+    "left_hardware_replacement": "只换了电机，没换减速箱，同型号电机",
+    "subjective_left_resistance": "感觉左轮阻尼大点"
+  },
+  "usb_disconnect_physical_cause": "USB disconnect/re-enumeration confirmed by kernel. Whether edge contact pulled a cable or affected the electrical connection is not established.",
+  "startup_torque_contract": {
+    "separate_breakaway_compensation": false,
+    "same_per_wheel_cap_nm": 0.8,
+    "same_nominal_torque_to_current_code_factor": 3330.081300813008,
+    "left_right_policy_requests_independent": true,
+    "measured_output_shaft_torque_available_in_log": false
+  }
+}

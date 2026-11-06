@@ -29,14 +29,15 @@ class Channel:
     @classmethod
     def uart(cls, port, baud):
         import serial
-        return cls(serial_port=serial.Serial(port, baud, timeout=.002, write_timeout=.1))
+        options={'exclusive':True} if sys.platform!='win32' else {}
+        return cls(serial_port=serial.Serial(port, baud, timeout=.002, write_timeout=.1,**options))
 
     def receive(self, timeout=.002):
         if self.sock:
-            self.sock.settimeout(max(timeout, .0001))
+            self.sock.settimeout(max(timeout, 0.))
             try:
                 data = self.sock.recv(4096)
-            except socket.timeout:
+            except (socket.timeout, BlockingIOError):
                 return b""
             if not data:
                 raise EOFError("Peer closed connection")

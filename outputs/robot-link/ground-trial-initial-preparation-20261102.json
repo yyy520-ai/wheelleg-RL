@@ -1,0 +1,52 @@
+{
+  "task_date": "2026-11-02",
+  "release": "ground-trial-20261102-speedguard",
+  "bundle_sha256": "de14bf530f9d7548e1b94f9ca58cabb8d90cf0207649a180c8c4d1a08f1713af",
+  "files_verified": 27,
+  "changed_release_files": [
+    "robot_link/ground_runtime.py",
+    "robot_link/ground_control.py",
+    "robot_link/ground_trial.py",
+    "robot_link/check_ground_trial.py",
+    "ground_config.json",
+    "RELEASE.md"
+  ],
+  "validation": {
+    "validated": true,
+    "uart_opened": false,
+    "release": "ground-trial-20261102-speedguard",
+    "utc": "2026-10-29T09:29:07.722290+00:00",
+    "pid": 1802,
+    "policy_dir": "/home/robot/wheelleg/upper-ground-trial-20261102-speedguard/policy",
+    "policy_hashes": {
+      "policy.onnx": "3f0f71916c8b3963a79cadee2fd95f347dd00baf86e5dbda2d1b274494d94a8b",
+      "policy_spec.json": "0cdb6e368be51e3478d9fca740ffff77dc5c1fd08ecab186cd4af0aa69e89fca"
+    },
+    "observation_schema": "wheelleg_balance_motor_directions_v3",
+    "gyro_transform_sha256": "51d58106c2d79f5450709d9648e05828f70838cecfd105aff465e558fd7b75be",
+    "profile": 5,
+    "baud": 460800,
+    "ttl_ms": 30,
+    "policy_torque_scale_nm": 2.8,
+    "torque_limit_nm": 2.8,
+    "control_mode": "ground_trial",
+    "airborne_limits": null,
+    "ground_trial_limits": {
+      "policy_hz": 100,
+      "wheel_torque_cap_nm": 2.8,
+      "wheel_speed_stop_rad_s": 6.0,
+      "startup_tilt_deg": 3.0,
+      "running_tilt_deg": 8.0,
+      "run_duration_s": 5.0,
+      "wheel_radius_m": 0.03860195637
+    },
+    "mode": "check"
+  },
+  "service": "Restart=no\nMainPID=0\nActiveState=failed\nSubState=failed\n",
+  "current_target": "/home/robot/wheelleg/upper-airborne-20261102-slew15",
+  "default_target_changed": false,
+  "program_started": false,
+  "ground_balance_validated": false,
+  "speed_regulation_implemented": false,
+  "trial_condition": "physical fall support required before starting the ground diagnostic"
+}

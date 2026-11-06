@@ -170,6 +170,7 @@ class CommandGate:
         self.deadline_us = None
         self.torques = (0., 0.)
         self.locked = False
+        self.expirations = 0
 
     def remember(self, state):
         self.sent[state.sequence] = state.timestamp_us
@@ -181,6 +182,7 @@ class CommandGate:
             self.torques = (0., 0.)
             self.deadline_us = None
             self.locked = True
+            self.expirations += 1
             return True
         return False
 
@@ -199,6 +201,7 @@ class CommandGate:
             if left or right:
                 return False, "nonzero_stop"
             self.torques, self.locked, self.last_sequence = (0., 0.), True, frame.sequence
+            self.deadline_us = None
             return False, "peer_stop_" + str(reason)
         if self.locked:
             return False, "fault_locked"

@@ -1,0 +1,19 @@
+{
+  "stage": "compatibility_adapter_no_retraining",
+  "observation_schema": "wheelleg_balance_motor_directions_v3",
+  "gyro_transform_sha256": "51d58106c2d79f5450709d9648e05828f70838cecfd105aff465e558fd7b75be",
+  "source": {
+    "source_run": "E:\\RL\\outputs\\wheelleg-ppo\\20261101-motor-directions-v2",
+    "model_sha256": "d47307206090a708d0bcd0b644ed7d9f336fcdbc3db40f930fb4483a7a732924",
+    "onnx_sha256": "739a0be4068585594e25f2d6b58446a7ac6ee4dd965919fcff2dc7ea8cdc7e92",
+    "spec_sha256": "a3e3e4de085a2933dcc54ece5df3c9ddb6864bf6c05cd64e5371c93653ac2759",
+    "checkpoint_sha256": "c2d2267c55ccba246396dc33e4417a5a47952864a29b27b0be7494c2c2434e05"
+  },
+  "files": {
+    "policy.onnx": "3f0f71916c8b3963a79cadee2fd95f347dd00baf86e5dbda2d1b274494d94a8b",
+    "policy_spec.json": "0cdb6e368be51e3478d9fca740ffff77dc5c1fd08ecab186cd4af0aa69e89fca"
+  },
+  "validation_sha256": "2c5bfa12dfffbaad6385e1b42a248d82cb77be16df6fa200cfab24e5e9bfa070",
+  "motor_commands_sent": false,
+  "hardware_validation": "pending"
+}

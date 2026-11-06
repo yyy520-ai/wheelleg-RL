@@ -1,5 +1,7 @@
 # 轮足站立平衡：Gymnasium 与 PPO
 
+2026-11-01电机方向更新：当前推荐20261101-motor-directions-v2，四关节顺时针正、两轮逆时针正（均从输出轴看）。由此前已训练策略等价转换，无重新训练。详见[MOTOR_DIRECTIONS.md](../MOTOR_DIRECTIONS.md)。
+
 本环境使用你们的三维五连杆轮足模型训练两轮平衡。四个关节由PD保持站立姿态，PPO输出两个轮子的输出轴力矩。这里没有人工平衡控制器替策略完成任务，也不连接实物。
 
 ## 新手先理解这个循环
@@ -19,7 +21,22 @@ Gymnasium环境负责复位、执行动作和评分；PPO负责依据仿真数�
 
 当前只训练两轮，腿由PD保持姿态，因此不能理解为已经完成六电机腿轮协调训练。
 
-## 本次已训练结果
+
+## 2026-11-06 轮摩擦模型
+
+`wheel_friction.py` 按 2026-11-05 架空实测给两轮加摩擦：粘住时为起转力矩（从实测值中抽取），转动时为分方向的动摩擦和粘滞。环境参数 `wheel_friction`：`none`（默认，与旧结果一致）、`measured`、`random`（每回合 ±25%）；`wheel_torque_cap_nm=0.8` 与实物地面模式一致。`train.py` 默认 `random` + 0.8 N·m 训练、`measured` 验收。检查命令：`python -m wheelleg_rl.check_wheel_friction`。另有 `wheel_armature`（轮系等效惯量，实测约 0.0045 kg·m²，train 默认 0.0044）和 `control_delay`（采样到力矩生效的延迟，实测中位 16 ms，见 `control_delay_20261106.json`，train 默认 measured）。复现结果见 PROGRESS.md 2026-11-06 和 `outputs/wheel-friction-sim/`。
+
+带摩擦评估旧策略：
+
+```powershell
+.\.venv\Scripts\python.exe -m wheelleg_rl.evaluate outputs\wheelleg-ppo\20261102-body-gyro-v3 --wheel-friction measured --wheel-torque-cap 0.8 --output friction-evaluation.json
+```
+
+## 2026-11-01 新一轮训练
+
+已完成新标定接口与取消被动关节限位后的PPO追加训练。目录 `E:\RL\outputs\wheelleg-ppo\20261101-calibrated-pd-wheels`，新种子30回合合格率100%。详见该目录的训练结果.md。下文2026-10-19结果为历史记录；实际推荐以 recommended-run.txt 为准。标定参考q_ref用于编码器换算，PD站立目标仍是模型角度0。
+
+## 2026-10-19 历史训练结果
 
 推荐目录：`E:\RL\outputs\wheelleg-ppo\20261019-225648`。第三轮追加训练524,288步，选用196,608步的最佳检查点。新种子验收30/30均完成10秒，并通过当前漂移<0.3m、航向变化<15°等条件；实测最大漂移0.274m、航向变化9.775°，仍有缓慢漂移。已导出ONNX并通过数值及闭环检查，未测试实物。
 

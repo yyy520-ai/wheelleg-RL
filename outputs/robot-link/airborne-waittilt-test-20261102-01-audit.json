@@ -1,0 +1,44 @@
+{
+  "task_date": "2026-11-02",
+  "source_archive": "outputs\\robot-link\\airborne-waittilt-test-20261102-01.zip",
+  "measured": {
+    "run_commands": 365,
+    "active_commands": 69,
+    "active_first_last_span_s": 0.680232,
+    "wire_abs_peak_nm": [
+      0.3260331451892853,
+      0.3260331451892853
+    ],
+    "raw_abs_peak_nm": [
+      0.8332727551460266,
+      0.7311456203460693
+    ],
+    "exit_reason": "airborne_tilt_limit",
+    "stop_result": {
+      "attempted": true,
+      "packet_written": true,
+      "outputs_disabled_observed": true,
+      "reason": "airborne_tilt_limit"
+    },
+    "parser": {
+      "frames": 15632,
+      "bad_header": 0,
+      "bad_crc": 0,
+      "partial_timeout": 0,
+      "discarded_bytes": 0
+    }
+  },
+  "counterfactual_limiter_only": {
+    "description": "Same recorded raw torque requests replayed through 1.5 Nm/s limiter using command log timestamps as approximate send times. Not a policy re-run or predicted physical trajectory; changed feedback/history would alter future raw requests.",
+    "slew_nm_s": 1.5,
+    "abs_peak_nm_right_left": [
+      0.800000011920929,
+      0.7311456203460693
+    ],
+    "first_reach_0_6_nm_after_activation_s_right_left": [
+      0.45923600000060105,
+      0.5409760000002279
+    ]
+  },
+  "next_release": "airborne-20261102-slew15"
+}

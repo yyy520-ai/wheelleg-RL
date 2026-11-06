@@ -1,0 +1,15 @@
+{
+  "timesteps": 3997700,
+  "selection_priority": [
+    "qualified_balance_rate",
+    "horizon_success_rate",
+    "-mean_torque_saturation_fraction (2 dp)",
+    "mean_return"
+  ],
+  "score": [
+    1.0,
+    1.0,
+    -0.0,
+    2991.284328429694
+  ]
+}

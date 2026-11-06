@@ -1,0 +1,18 @@
+{
+  "schema": "wheelleg_ground_v1",
+  "release": "ground-heading-v4-20261106",
+  "control_mode": "ground_trial",
+  "serial": "/dev/ttyUSB0",
+  "baud": 460800,
+  "profile": 5,
+  "policy": {
+    "directory": "policy",
+    "onnx_sha256": "4fb93fc05ec006ba3fe63c68ec46d4545a2bcf0ee935d8835c7236395e6f373d",
+    "spec_sha256": "37e8b00d7b8d3aae28afa6d50f5801750aaa26fe31411b7b74562ea0916f4fef"
+  },
+  "logging": {
+    "directory": "logs",
+    "max_bytes": 104857600,
+    "backups": 4
+  }
+}

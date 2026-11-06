@@ -1,0 +1,314 @@
+{
+  "checks_passed": true,
+  "observation_shape": [
+    18
+  ],
+  "action_shape": [
+    2
+  ],
+  "policy_dt_seconds": 0.01,
+  "zero_torque_mean_survival_seconds": 0.34800000000000003,
+  "zero_torque_episodes": [
+    {
+      "seed": 0,
+      "steps": 36,
+      "reason": "tilt_limit",
+      "pitch_deg": 20.522712534944954,
+      "roll_deg": 0.014505275181256728,
+      "drift_m": 0.019415278044800612,
+      "speed_m_s": 0.10379478485040519,
+      "yaw_deg": -0.04454529652747358,
+      "heading_deg": -0.04388488015717342,
+      "yaw_rate_rad_s": -0.00984432576015299,
+      "wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "applied_wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "peak_hip_torque_nm": 0.549904149755976,
+      "closure_gap_mm": 0.0101667207872691,
+      "wheel_velocity_rad_s": [
+        10.086444794673339,
+        -10.028106097393424
+      ],
+      "wheel_stuck": null,
+      "wheel_breakaways": [],
+      "success": false,
+      "elapsed_seconds": 0.36
+    },
+    {
+      "seed": 1,
+      "steps": 67,
+      "reason": "tilt_limit",
+      "pitch_deg": 21.935864534937924,
+      "roll_deg": 0.01348830896963615,
+      "drift_m": 0.022933526115636597,
+      "speed_m_s": 0.11198575954563376,
+      "yaw_deg": -0.06885633081403439,
+      "heading_deg": -0.0689678618202792,
+      "yaw_rate_rad_s": -0.009830038338255544,
+      "wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "applied_wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "peak_hip_torque_nm": 0.5650052334250861,
+      "closure_gap_mm": 0.009872299733398671,
+      "wheel_velocity_rad_s": [
+        10.734881605659089,
+        -10.664800511793022
+      ],
+      "wheel_stuck": null,
+      "wheel_breakaways": [],
+      "success": false,
+      "elapsed_seconds": 0.67
+    },
+    {
+      "seed": 2,
+      "steps": 32,
+      "reason": "tilt_limit",
+      "pitch_deg": -20.726745320533933,
+      "roll_deg": 0.0222535407938017,
+      "drift_m": 0.019511217252826576,
+      "speed_m_s": 0.09393290027755556,
+      "yaw_deg": -0.0007741940537840162,
+      "heading_deg": -0.0017804931720408147,
+      "yaw_rate_rad_s": -0.0014640125320244245,
+      "wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "applied_wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "peak_hip_torque_nm": 0.5233532498248857,
+      "closure_gap_mm": 0.016110884834930006,
+      "wheel_velocity_rad_s": [
+        -10.225090565849145,
+        10.208581676786986
+      ],
+      "wheel_stuck": null,
+      "wheel_breakaways": [],
+      "success": false,
+      "elapsed_seconds": 0.32
+    },
+    {
+      "seed": 3,
+      "steps": 26,
+      "reason": "tilt_limit",
+      "pitch_deg": -20.311209723760918,
+      "roll_deg": 0.0235219964594974,
+      "drift_m": 0.018073390407978843,
+      "speed_m_s": 0.09265458531471721,
+      "yaw_deg": 0.0011187488275269382,
+      "heading_deg": -0.0011666815360048446,
+      "yaw_rate_rad_s": -0.006622294324050083,
+      "wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "applied_wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "peak_hip_torque_nm": 0.5262918340318602,
+      "closure_gap_mm": 0.01318888649258028,
+      "wheel_velocity_rad_s": [
+        -9.983599573573724,
+        9.876044091231188
+      ],
+      "wheel_stuck": null,
+      "wheel_breakaways": [],
+      "success": false,
+      "elapsed_seconds": 0.26
+    },
+    {
+      "seed": 4,
+      "steps": 24,
+      "reason": "tilt_limit",
+      "pitch_deg": 21.938375997850418,
+      "roll_deg": 0.0127243199341095,
+      "drift_m": 0.017069738586539207,
+      "speed_m_s": 0.1035481344091784,
+      "yaw_deg": -0.04449510688871911,
+      "heading_deg": -0.0446002946520494,
+      "yaw_rate_rad_s": -0.009693945851546686,
+      "wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "applied_wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "peak_hip_torque_nm": 0.5596389170812763,
+      "closure_gap_mm": 0.010032958276011566,
+      "wheel_velocity_rad_s": [
+        10.831403251859328,
+        -10.768749087490871
+      ],
+      "wheel_stuck": null,
+      "wheel_breakaways": [],
+      "success": false,
+      "elapsed_seconds": 0.24
+    },
+    {
+      "seed": 5,
+      "steps": 27,
+      "reason": "tilt_limit",
+      "pitch_deg": 20.12503460315717,
+      "roll_deg": 0.014450990091963201,
+      "drift_m": 0.016994004937133416,
+      "speed_m_s": 0.10014305913683262,
+      "yaw_deg": -0.04453471230065219,
+      "heading_deg": -0.04650249649978366,
+      "yaw_rate_rad_s": -0.014055911933231533,
+      "wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "applied_wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "peak_hip_torque_nm": 0.5409247256919943,
+      "closure_gap_mm": 0.006556431023854327,
+      "wheel_velocity_rad_s": [
+        10.028564876437153,
+        -10.07245567822939
+      ],
+      "wheel_stuck": null,
+      "wheel_breakaways": [],
+      "success": false,
+      "elapsed_seconds": 0.27
+    },
+    {
+      "seed": 6,
+      "steps": 44,
+      "reason": "tilt_limit",
+      "pitch_deg": 20.790264199331087,
+      "roll_deg": 0.013360250318011751,
+      "drift_m": 0.01988815202334429,
+      "speed_m_s": 0.10374957594299436,
+      "yaw_deg": -0.048555354574872,
+      "heading_deg": -0.048430078391332336,
+      "yaw_rate_rad_s": -0.009690474587427023,
+      "wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "applied_wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "peak_hip_torque_nm": 0.547520509302619,
+      "closure_gap_mm": 0.010046666068442905,
+      "wheel_velocity_rad_s": [
+        10.237075553592325,
+        -10.183391240449705
+      ],
+      "wheel_stuck": null,
+      "wheel_breakaways": [],
+      "success": false,
+      "elapsed_seconds": 0.44
+    },
+    {
+      "seed": 7,
+      "steps": 33,
+      "reason": "tilt_limit",
+      "pitch_deg": 20.55779258054848,
+      "roll_deg": 0.014528496239895907,
+      "drift_m": 0.018082868611773918,
+      "speed_m_s": 0.09982266558173997,
+      "yaw_deg": -0.04760878327606612,
+      "heading_deg": -0.04864953998510685,
+      "yaw_rate_rad_s": -0.009895235064450305,
+      "wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "applied_wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "peak_hip_torque_nm": 0.5495027695617776,
+      "closure_gap_mm": 0.01015000487919514,
+      "wheel_velocity_rad_s": [
+        10.209723169642233,
+        -10.150877345379762
+      ],
+      "wheel_stuck": null,
+      "wheel_breakaways": [],
+      "success": false,
+      "elapsed_seconds": 0.33
+    },
+    {
+      "seed": 8,
+      "steps": 33,
+      "reason": "tilt_limit",
+      "pitch_deg": -20.357557093083354,
+      "roll_deg": 0.02142019622810015,
+      "drift_m": 0.018647218258045373,
+      "speed_m_s": 0.08999987445331714,
+      "yaw_deg": -0.005314225057334675,
+      "heading_deg": -0.0035481977986536704,
+      "yaw_rate_rad_s": -0.0030158783838838427,
+      "wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "applied_wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "peak_hip_torque_nm": 0.5169463744965326,
+      "closure_gap_mm": 0.013669805671525377,
+      "wheel_velocity_rad_s": [
+        -10.12738345982882,
+        10.113774080704424
+      ],
+      "wheel_stuck": null,
+      "wheel_breakaways": [],
+      "success": false,
+      "elapsed_seconds": 0.33
+    },
+    {
+      "seed": 9,
+      "steps": 26,
+      "reason": "tilt_limit",
+      "pitch_deg": 21.841120292046213,
+      "roll_deg": 0.012758585980092217,
+      "drift_m": 0.01790794490801005,
+      "speed_m_s": 0.10549502464064012,
+      "yaw_deg": -0.043111628404241396,
+      "heading_deg": -0.041457677736670015,
+      "yaw_rate_rad_s": -0.009547818798692095,
+      "wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "applied_wheel_torque_nm": [
+        0.0,
+        0.0
+      ],
+      "peak_hip_torque_nm": 0.5603327424300472,
+      "closure_gap_mm": 0.010071101077049371,
+      "wheel_velocity_rad_s": [
+        10.762952885758853,
+        -10.701377990897386
+      ],
+      "wheel_stuck": null,
+      "wheel_breakaways": [],
+      "success": false,
+      "elapsed_seconds": 0.26
+    }
+  ],
+  "check_elapsed_seconds": 0.9885282309987815
+}

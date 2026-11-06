@@ -1,0 +1,51 @@
+{
+  "test_passed": true,
+  "mode": "TEST_ONLY",
+  "motor_commands_sent": false,
+  "session_id": 1400940897,
+  "requested_seconds": 3,
+  "elapsed_seconds": 3.0517361000001983,
+  "requested_state_hz": 100,
+  "measured_state_hz": 96.66666666666667,
+  "states_sent": 290,
+  "commands_received": 290,
+  "commands_accepted": 290,
+  "accepted_fraction": 1.0,
+  "skipped_schedule_ticks": 10,
+  "rejection_reasons": {},
+  "lease_expirations": 0,
+  "probe_value_errors": 0,
+  "injected_fault_batches": 0,
+  "response_age_ms": {
+    "p50": 0.224,
+    "p95": 0.36110000000000003,
+    "p99": 0.44811,
+    "maximum": 0.576
+  },
+  "end_reason": "duration_complete",
+  "parser": {
+    "frames": 291,
+    "header_errors": 0,
+    "crc_errors": 0,
+    "discarded_bytes": 0,
+    "partial_timeouts": 0
+  },
+  "note": "Age is measured on PC from state sample to accepted reply; clocks need not be synchronized. TCP results do not certify UART or robot control.",
+  "server": {
+    "states": 290,
+    "commands": 290,
+    "rejected": 0,
+    "skipped_for_newer_state": 0,
+    "stops": 0,
+    "end_reason": "Peer closed connection",
+    "parser": {
+      "frames": 291,
+      "header_errors": 0,
+      "crc_errors": 0,
+      "discarded_bytes": 0,
+      "partial_timeouts": 0
+    }
+  },
+  "scenario_passed": true,
+  "expected_late_reply_rejection": false
+}

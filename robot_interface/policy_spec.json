@@ -1,24 +1,134 @@
 {
-  "observation_schema": "wheelleg_balance_v1",
+  "observation_schema": "wheelleg_balance_motor_directions_v3",
   "action_schema": "wheel_joint_normalized_torque_v1",
-  "stage": "proposed_contract_for_future_training_not_a_trained_policy",
+  "stage": "compatibility_adapter_no_retraining",
   "body_frame": "x forward, y left, z up; IMU mounting correction required",
   "quaternion": "w,x,y,z; body-to-world orientation; world gravity is negative z",
-  "joint_order": ["1腿大腿_joint", "2腿大腿_joint", "3大腿_joint", "4大腿_joint"],
-  "wheel_order": ["1腿轮_joint", "2腿轮_joint"],
-  "joint_sign_convention": "positive follows the corresponding MJCF joint axis; motor encoders and commands must be calibrated to these signs and zeros",
-  "hip_zero_rad": [0, 0, 0, 0],
-  "observation_fields": [
-    "gravity_body_x", "gravity_body_y", "gravity_body_z",
-    "gyro_body_x", "gyro_body_y", "gyro_body_z",
-    "hip_1_offset", "hip_2_offset", "hip_3_offset", "hip_4_offset",
-    "hip_1_velocity", "hip_2_velocity", "hip_3_velocity", "hip_4_velocity",
-    "wheel_1_velocity", "wheel_2_velocity",
-    "previous_wheel_1_action", "previous_wheel_2_action"
+  "joint_order": [
+    "1腿大腿_joint",
+    "2腿大腿_joint",
+    "3大腿_joint",
+    "4大腿_joint"
   ],
-  "observation_scale": [1, 1, 1, 0.25, 0.25, 0.25, 1, 1, 1, 1, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 1, 1],
+  "wheel_order": [
+    "1腿轮_joint",
+    "2腿轮_joint"
+  ],
+  "joint_sign_convention": "Viewed from output shaft toward motor: DM3519 positive torque CW (local -Z); M3508 positive current/torque CCW (local +Z). Mirrored body frames retained; gear 1",
+  "hip_zero_rad": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "observation_fields": [
+    "gravity_body_x",
+    "gravity_body_y",
+    "gravity_body_z",
+    "gyro_policy_x",
+    "gyro_policy_y",
+    "gyro_policy_z",
+    "hip_1_offset",
+    "hip_2_offset",
+    "hip_3_offset",
+    "hip_4_offset",
+    "hip_1_velocity",
+    "hip_2_velocity",
+    "hip_3_velocity",
+    "hip_4_velocity",
+    "wheel_1_velocity",
+    "wheel_2_velocity",
+    "previous_wheel_1_action",
+    "previous_wheel_2_action"
+  ],
+  "observation_scale": [
+    1,
+    1,
+    1,
+    0.25,
+    0.25,
+    0.25,
+    1,
+    1,
+    1,
+    1,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    1,
+    1
+  ],
   "observation_clip": 10,
   "wheel_torque_scale_nm": 2.8,
   "proposed_policy_rate_hz": 100,
-  "normalization": "fixed elementwise scales only; no learned VecNormalize statistics in this example"
+  "normalization": "fixed elementwise scales only; no learned VecNormalize statistics in this example",
+  "encoder_calibration": {
+    "schema": "vertical_fixture_dm_cw_m3508_ccw_v2",
+    "q_ref_rad": [
+      -1.4013785754345789,
+      0.9230927096420986,
+      -0.9230927096420988,
+      1.4013785754345784
+    ],
+    "reference_model_sha256": "53e542535e8372c6ced8bf697f3641913587571bcdc2e1129ef75ebde1435ea4",
+    "reference_pose": "thighs vertical in linkage plane, base level",
+    "formula": "q_model = q_ref + output_position_rad (v2 feedback already divided by reduction)",
+    "nominal_reduction_from_screenshot": 19.20321,
+    "motor_signs": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "reference_motor_rad": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "hardware_calibrated": false,
+    "state_packet_angles": "v2 wire: relative output-CW rad; policy state: q_ref plus wire angle",
+    "standing_pd_target_rad": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "requires_recalibration_after_motor_restart": true,
+    "velocity_units_require_independent_confirmation": true,
+    "raw_motor_formula": "q_model = q_ref + (unwrapped_motor_rad - reference_motor_rad) / reduction",
+    "direction_confirmed_by_user": true
+  },
+  "gyro_preprocessing": {
+    "input_frame": "base_link",
+    "policy_frame": "legacy_base_inertial",
+    "body_to_policy": [
+      [
+        0.9690056767065813,
+        0.04281138913929506,
+        -0.24330060310320717
+      ],
+      [
+        0.04104953191784532,
+        -0.9990812881225215,
+        -0.012309169458946726
+      ],
+      [
+        -0.24360405259302703,
+        0.0019402792085465382,
+        -0.9698728271669677
+      ]
+    ]
+  },
+  "gyro_preprocessing_order": "rotate true body gyro before observation scaling and clipping",
+  "gyro_provenance": {
+    "source_run": "E:\\RL\\outputs\\wheelleg-ppo\\20261101-motor-directions-v2",
+    "model_sha256": "d47307206090a708d0bcd0b644ed7d9f336fcdbc3db40f930fb4483a7a732924",
+    "onnx_sha256": "739a0be4068585594e25f2d6b58446a7ac6ee4dd965919fcff2dc7ea8cdc7e92",
+    "spec_sha256": "a3e3e4de085a2933dcc54ece5df3c9ddb6864bf6c05cd64e5371c93653ac2759",
+    "checkpoint_sha256": "c2d2267c55ccba246396dc33e4417a5a47952864a29b27b0be7494c2c2434e05"
+  }
 }

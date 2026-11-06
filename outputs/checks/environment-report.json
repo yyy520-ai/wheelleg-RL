@@ -1,0 +1,31 @@
+{
+  "python": "3.12.15",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "torch": "2.14.1+cpu",
+    "mujoco": "3.15.0",
+    "gymnasium": "1.4.0",
+    "stable-baselines3": "2.9.0",
+    "tensorboard": "2.21.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.31.0"
+  },
+  "torch_cuda_available": false,
+  "training_device": "cpu",
+  "onnx_runtime_cpu": "passed",
+  "CartPole-v1": {
+    "observation_shape": [
+      4
+    ],
+    "action_space": "Discrete(2)",
+    "physics": "passed"
+  },
+  "InvertedPendulum-v5": {
+    "observation_shape": [
+      4
+    ],
+    "action_space": "Box(-3.0, 3.0, (1,), float32)",
+    "physics": "passed"
+  },
+  "offscreen_rendering": "passed"
+}

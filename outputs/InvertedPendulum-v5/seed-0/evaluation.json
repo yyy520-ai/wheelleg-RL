@@ -1,0 +1,35 @@
+{
+  "environment": "InvertedPendulum-v5",
+  "seed": 0,
+  "requested_training_steps": 50000,
+  "actual_training_steps": 50176,
+  "device": "cpu",
+  "loaded_checkpoint_evaluated": true,
+  "evaluation_episodes": 10,
+  "mean_return": 1000.0,
+  "std_return": 0.0,
+  "episode_returns": [
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0
+  ],
+  "episode_lengths": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+  ]
+}

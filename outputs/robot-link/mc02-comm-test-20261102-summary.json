@@ -1,0 +1,122 @@
+{
+  "client_date": "2026-11-02",
+  "connection": "MC02 UART10 <-> CH340 <-> Pi /dev/ttyUSB0",
+  "baud": 460800,
+  "duration_requested_s": 10,
+  "result": "PASS communication only",
+  "summary": {
+    "kind": "end",
+    "session": 361185671,
+    "profile": 6,
+    "counts": {
+      "full_hip_enabled": 0,
+      "full_wheel_enabled": 0,
+      "status_output_enabled": 0,
+      "missing_reports": 0,
+      "sessions": 1,
+      "hello": 1,
+      "status": 99,
+      "full": 980,
+      "requests": 980,
+      "reports": 980,
+      "accepted": 980
+    },
+    "parser": {
+      "frames": 2060
+    },
+    "pending_reports": 0,
+    "request_rate_hz": 100.0254610264431,
+    "host_observed_rtt_us": {
+      "samples": 980,
+      "min": 4944,
+      "p50": 6007,
+      "p95": 9303,
+      "max": 9409,
+      "mean": 6675.825510204081
+    },
+    "mcu_source_age_us": {
+      "samples": 980,
+      "min": 7000,
+      "p50": 8000,
+      "p95": 8000,
+      "max": 9000,
+      "mean": 7701.0204081632655
+    },
+    "mcu_reply_queue_us": {
+      "samples": 980,
+      "min": 0,
+      "p50": 0,
+      "p95": 5000,
+      "max": 5000,
+      "mean": 1498.9795918367347
+    },
+    "mcu_full_source_interval_us": {
+      "samples": 979,
+      "min": 8000,
+      "p50": 10000,
+      "p95": 12000,
+      "max": 12000,
+      "mean": 9997.957099080695
+    },
+    "mcu_full_source_rate_hz": 100.02043318348998,
+    "source_interval_scope": "current session; last 10000 received FULL_STATE intervals",
+    "latest_full": {
+      "sequence": 2060,
+      "source_us": 34304000,
+      "flags": 1,
+      "imu_valid": true,
+      "valid": false,
+      "hip_enabled": false,
+      "wheel_enabled": false,
+      "hip_model_valid_mask": 0,
+      "wheel_model_valid_mask": 3
+    },
+    "latest_status_output_enabled": 0,
+    "reason_counts": {
+      "0": 980
+    },
+    "latest_report": {
+      "request_sequence": 1078,
+      "request_session": 361185671,
+      "request_host_us": 1270175515,
+      "reference_sequence": 2060,
+      "reference_sample_us": 34304000,
+      "mcu_receive_us": 34311000,
+      "source_age_us": 7000,
+      "remaining_us": 23000,
+      "request_mode": 1,
+      "result": 1,
+      "reason": 0,
+      "flags": 5,
+      "accepted_count": 980,
+      "rejected_count": 0,
+      "report_dropped": 0,
+      "test_expired_count": 0,
+      "bad_crc": 0,
+      "bad_header": 0,
+      "host_receive_us": 1270180517,
+      "host_observed_rtt_us": 5002,
+      "mcu_reply_queue_us": 0,
+      "mcu_report_submit_us": 34311000
+    },
+    "distribution_window_limit": 10000,
+    "mcu_clock_resolution_us": 1000,
+    "statistics_scope": "client run; MCU cumulative counters reset per session",
+    "cross_clock_subtraction_used": false,
+    "RUN_sent": false,
+    "error": null
+  },
+  "accepted_remaining_us": {
+    "min": 21000,
+    "max": 23000
+  },
+  "between_accepted_request_deadline_margin_us": {
+    "samples": 979,
+    "min": 9000,
+    "max": 15000,
+    "gaps": 0
+  },
+  "policy_inference_included": false,
+  "motor_output_exercised": false,
+  "scope": "One short run; not long-duration reliability or balance control validation"
+}

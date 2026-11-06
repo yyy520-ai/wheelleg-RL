@@ -1,0 +1,24 @@
+{
+  "seed": 0,
+  "n_envs": 8,
+  "requested_steps": 524288,
+  "model_sha256": "90dbd3da7c1450ed727a15dbe4094bbca00633190dce40405b4d4caacba4856e",
+  "policy_hz": 100,
+  "physics_hz": 1000,
+  "observation_dimensions": 18,
+  "action_dimensions": 2,
+  "hip_pd": {
+    "kp": 50,
+    "kd": 0.8
+  },
+  "wheel_torque_cap_nm": 2.8,
+  "hip_torque_cap_nm": 3.5,
+  "episode_seconds": 10,
+  "initial_pitch_range_deg": [
+    -3,
+    3
+  ],
+  "device": "cpu",
+  "resume_checkpoint": null,
+  "source_env_sha256": "6cc2a10e87ebe224bf377c20813703a2b2f13fddac4b49f62d5ef52503c3b9ce"
+}

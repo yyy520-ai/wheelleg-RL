@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "source_run": "E:\\RL\\outputs\\wheelleg-ppo\\20261101-calibrated-pd-wheels",
+  "new_run": "E:\\RL\\outputs\\wheelleg-ppo\\20261101-output-cw",
+  "coordinate_change": "q_new=-q_old, dq_new=-dq_old, tau_new=-tau_old for six driven joints; passive coordinates unchanged",
+  "q_ref_rad": [
+    -1.4013785754345789,
+    0.9230927096420986,
+    -0.9230927096420988,
+    1.4013785754345784
+  ],
+  "random_observation_checks": 32,
+  "max_action_error": 2.384185791015625e-07,
+  "paired_simulation_seconds": 3,
+  "max_body_position_error_m": 0.0,
+  "vertical_closure_gap_m": 4.443059973708341e-17,
+  "retrained": false,
+  "optimizer_moments_reset": true,
+  "hardware_tested": false
+}

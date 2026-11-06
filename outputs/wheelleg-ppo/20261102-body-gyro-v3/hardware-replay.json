@@ -1,0 +1,2522 @@
+{
+  "archive": "E:\\RL\\outputs\\robot-link\\telemetry-balance-20261102-01.zip",
+  "archive_sha256": "7decf46139d9ceda1bcd7226753f4ef2e418b924a975437e63f2c60e80c59dea",
+  "cycle": 3,
+  "matched_commands": 7061,
+  "cycle_command_span_seconds": 70.602708,
+  "max_original_replay_vs_logged_torque_error_nm": 0.0,
+  "median_max_per_wheel_torque_change_nm": 0.016504958271980286,
+  "p99_max_per_wheel_torque_change_nm": 0.5643996238708496,
+  "max_per_wheel_torque_change_nm": 2.949974775314331,
+  "last_1_3_seconds": [
+    {
+      "cycle_time_s": 69.303266,
+      "reference_sequence": 15602,
+      "pitch_deg": -2.3538797693684432,
+      "gyro_body_rad_s": [
+        0.02984447591006756,
+        -0.04859631508588791,
+        0.042030006647109985
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.16535837948322296,
+        -0.19224901497364044
+      ],
+      "corrected_torque_right_left_nm": [
+        0.2490934580564499,
+        -0.20189209282398224
+      ],
+      "max_torque_change_nm": 0.08373507857322693
+    },
+    {
+      "cycle_time_s": 69.313268,
+      "reference_sequence": 15603,
+      "pitch_deg": -2.4018439190412115,
+      "gyro_body_rad_s": [
+        0.03623606264591217,
+        -0.029421553015708923,
+        0.04096474125981331
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.17849823832511902,
+        -0.2068752497434616
+      ],
+      "corrected_torque_right_left_nm": [
+        0.24403756856918335,
+        -0.19851450622081757
+      ],
+      "max_torque_change_nm": 0.06553933024406433
+    },
+    {
+      "cycle_time_s": 69.323273,
+      "reference_sequence": 15604,
+      "pitch_deg": -2.438706663435182,
+      "gyro_body_rad_s": [
+        0.02238762378692627,
+        -0.025160495191812515,
+        0.034573156386613846
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.19227726757526398,
+        -0.21191120147705078
+      ],
+      "corrected_torque_right_left_nm": [
+        0.2468944787979126,
+        -0.20582315325737
+      ],
+      "max_torque_change_nm": 0.05461721122264862
+    },
+    {
+      "cycle_time_s": 69.333273,
+      "reference_sequence": 15605,
+      "pitch_deg": -2.4840670169302945,
+      "gyro_body_rad_s": [
+        -0.0021134582348167896,
+        -0.0070510003715753555,
+        0.015398398041725159
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.22051438689231873,
+        -0.21780581772327423
+      ],
+      "corrected_torque_right_left_nm": [
+        0.23945802450180054,
+        -0.2120964676141739
+      ],
+      "max_torque_change_nm": 0.01894363760948181
+    },
+    {
+      "cycle_time_s": 69.343269,
+      "reference_sequence": 15606,
+      "pitch_deg": -2.5177144497724813,
+      "gyro_body_rad_s": [
+        -0.037267182022333145,
+        0.011058495379984379,
+        -0.005906891543418169
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.24943459033966064,
+        -0.21953639388084412
+      ],
+      "corrected_torque_right_left_nm": [
+        0.22970320284366608,
+        -0.21683166921138763
+      ],
+      "max_torque_change_nm": 0.019731387495994568
+    },
+    {
+      "cycle_time_s": 69.352301,
+      "reference_sequence": 15607,
+      "pitch_deg": -2.541612001017887,
+      "gyro_body_rad_s": [
+        -0.04259350523352623,
+        0.03023325651884079,
+        -0.006972155999392271
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.2634834051132202,
+        -0.23291566967964172
+      ],
+      "corrected_torque_right_left_nm": [
+        0.22420834004878998,
+        -0.213210791349411
+      ],
+      "max_torque_change_nm": 0.03927506506443024
+    },
+    {
+      "cycle_time_s": 69.363269,
+      "reference_sequence": 15609,
+      "pitch_deg": -2.550358485136911,
+      "gyro_body_rad_s": [
+        -0.04259350523352623,
+        0.05793013051152229,
+        -0.004841627087444067
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.27844056487083435,
+        -0.2515130937099457
+      ],
+      "corrected_torque_right_left_nm": [
+        0.21488049626350403,
+        -0.20363721251487732
+      ],
+      "max_torque_change_nm": 0.06356006860733032
+    },
+    {
+      "cycle_time_s": 69.373272,
+      "reference_sequence": 15610,
+      "pitch_deg": -2.547206139391539,
+      "gyro_body_rad_s": [
+        -0.0276798065751791,
+        0.08882279694080353,
+        0.004745753016322851
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.2875604033470154,
+        -0.27410563826560974
+      ],
+      "corrected_torque_right_left_nm": [
+        0.20460331439971924,
+        -0.18770821392536163
+      ],
+      "max_torque_change_nm": 0.08639742434024811
+    },
+    {
+      "cycle_time_s": 69.383266,
+      "reference_sequence": 15611,
+      "pitch_deg": -2.5296540473284868,
+      "gyro_body_rad_s": [
+        -0.0393977127969265,
+        0.10160596668720245,
+        -0.004841627087444067
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.30045923590660095,
+        -0.2775748670101166
+      ],
+      "corrected_torque_right_left_nm": [
+        0.19630581140518188,
+        -0.18782977759838104
+      ],
+      "max_torque_change_nm": 0.10415342450141907
+    },
+    {
+      "cycle_time_s": 69.393276,
+      "reference_sequence": 15612,
+      "pitch_deg": -2.50257426826009,
+      "gyro_body_rad_s": [
+        -0.0670945942401886,
+        0.10267123579978943,
+        -0.013363742269575596
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.30986079573631287,
+        -0.272788941860199
+      ],
+      "corrected_torque_right_left_nm": [
+        0.1944388747215271,
+        -0.19129544496536255
+      ],
+      "max_torque_change_nm": 0.11542192101478577
+    },
+    {
+      "cycle_time_s": 69.403274,
+      "reference_sequence": 15613,
+      "pitch_deg": -2.4592992568959473,
+      "gyro_body_rad_s": [
+        -0.033006127923727036,
+        0.1463470757007599,
+        -0.013363742269575596
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.32014793157577515,
+        -0.29644957184791565
+      ],
+      "corrected_torque_right_left_nm": [
+        0.16785770654678345,
+        -0.17055147886276245
+      ],
+      "max_torque_change_nm": 0.1522902250289917
+    },
+    {
+      "cycle_time_s": 69.413296,
+      "reference_sequence": 15614,
+      "pitch_deg": -2.394433163791748,
+      "gyro_body_rad_s": [
+        0.0053433929570019245,
+        0.19428397715091705,
+        -0.018690064549446106
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.3303394019603729,
+        -0.31752172112464905
+      ],
+      "corrected_torque_right_left_nm": [
+        0.13335728645324707,
+        -0.14712435007095337
+      ],
+      "max_torque_change_nm": 0.19698211550712585
+    },
+    {
+      "cycle_time_s": 69.423278,
+      "reference_sequence": 15615,
+      "pitch_deg": -2.3212402163156565,
+      "gyro_body_rad_s": [
+        0.0053433929570019245,
+        0.19108818471431732,
+        -0.015494270250201225
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.32247763872146606,
+        -0.3140621483325958
+      ],
+      "corrected_torque_right_left_nm": [
+        0.13108490407466888,
+        -0.14411886036396027
+      ],
+      "max_torque_change_nm": 0.19139273464679718
+    },
+    {
+      "cycle_time_s": 69.433278,
+      "reference_sequence": 15616,
+      "pitch_deg": -2.203350937797825,
+      "gyro_body_rad_s": [
+        0.030909741297364235,
+        0.21239347755908966,
+        0.00048469527973793447
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.3107122480869293,
+        -0.32548052072525024
+      ],
+      "corrected_torque_right_left_nm": [
+        0.1153382807970047,
+        -0.12003153562545776
+      ],
+      "max_torque_change_nm": 0.20544898509979248
+    },
+    {
+      "cycle_time_s": 69.443272,
+      "reference_sequence": 15617,
+      "pitch_deg": -2.0807437061108067,
+      "gyro_body_rad_s": [
+        0.047953974455595016,
+        0.2379598170518875,
+        -0.018690064549446106
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.31458979845046997,
+        -0.3214195966720581
+      ],
+      "corrected_torque_right_left_nm": [
+        0.08152007311582565,
+        -0.10577133297920227
+      ],
+      "max_torque_change_nm": 0.23306971788406372
+    },
+    {
+      "cycle_time_s": 69.452311,
+      "reference_sequence": 15618,
+      "pitch_deg": -1.938783560297381,
+      "gyro_body_rad_s": [
+        0.01919182948768139,
+        0.21132820844650269,
+        -0.03253850340843201
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.30368465185165405,
+        -0.2925070524215698
+      ],
+      "corrected_torque_right_left_nm": [
+        0.08071760088205338,
+        -0.11586670577526093
+      ],
+      "max_torque_change_nm": 0.22296705842018127
+    },
+    {
+      "cycle_time_s": 69.463274,
+      "reference_sequence": 15620,
+      "pitch_deg": -1.791758615770979,
+      "gyro_body_rad_s": [
+        0.008539186790585518,
+        0.21132820844650269,
+        -0.030407974496483803
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.29257696866989136,
+        -0.2820841073989868
+      ],
+      "corrected_torque_right_left_nm": [
+        0.0699099749326706,
+        -0.10445325821638107
+      ],
+      "max_torque_change_nm": 0.22266699373722076
+    },
+    {
+      "cycle_time_s": 69.473275,
+      "reference_sequence": 15621,
+      "pitch_deg": -1.6436589836673579,
+      "gyro_body_rad_s": [
+        0.023452887311577797,
+        0.18682712316513062,
+        -0.006972155999392271
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.25420090556144714,
+        -0.26741310954093933
+      ],
+      "corrected_torque_right_left_nm": [
+        0.07524032145738602,
+        -0.0925450474023819
+      ],
+      "max_torque_change_nm": 0.17896059155464172
+    },
+    {
+      "cycle_time_s": 69.48328,
+      "reference_sequence": 15622,
+      "pitch_deg": -1.493720216408005,
+      "gyro_body_rad_s": [
+        0.0064086574129760265,
+        0.1591302454471588,
+        -0.009102684445679188
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.22921721637248993,
+        -0.2345399707555771
+      ],
+      "corrected_torque_right_left_nm": [
+        0.07237865030765533,
+        -0.0891362726688385
+      ],
+      "max_torque_change_nm": 0.1568385660648346
+    },
+    {
+      "cycle_time_s": 69.493276,
+      "reference_sequence": 15623,
+      "pitch_deg": -1.3666024985478398,
+      "gyro_body_rad_s": [
+        -0.004243987146764994,
+        0.12610705196857452,
+        0.015398398041725159
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.19292493164539337,
+        -0.21324478089809418
+      ],
+      "corrected_torque_right_left_nm": [
+        0.08580508828163147,
+        -0.08013546466827393
+      ],
+      "max_torque_change_nm": 0.13310931622982025
+    },
+    {
+      "cycle_time_s": 69.503272,
+      "reference_sequence": 15624,
+      "pitch_deg": -1.24787150593651,
+      "gyro_body_rad_s": [
+        0.027713945135474205,
+        0.10160596668720245,
+        0.024985777214169502
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.15619519352912903,
+        -0.19133928418159485
+      ],
+      "corrected_torque_right_left_nm": [
+        0.08380454778671265,
+        -0.0711337998509407
+      ],
+      "max_torque_change_nm": 0.12020548433065414
+    },
+    {
+      "cycle_time_s": 69.513282,
+      "reference_sequence": 15625,
+      "pitch_deg": -1.1465129927574016,
+      "gyro_body_rad_s": [
+        0.034105535596609116,
+        0.06325644999742508,
+        0.034573156386613846
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.11990558356046677,
+        -0.1620703637599945
+      ],
+      "corrected_torque_right_left_nm": [
+        0.09235266596078873,
+        -0.07022798806428909
+      ],
+      "max_torque_change_nm": 0.09184237569570541
+    },
+    {
+      "cycle_time_s": 69.523277,
+      "reference_sequence": 15626,
+      "pitch_deg": -1.072197546379901,
+      "gyro_body_rad_s": [
+        0.08736875653266907,
+        -0.0006594138685613871,
+        0.052682653069496155
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.06083974242210388,
+        -0.13182705640792847
+      ],
+      "corrected_torque_right_left_nm": [
+        0.1150868833065033,
+        -0.08220294862985611
+      ],
+      "max_torque_change_nm": 0.054247140884399414
+    },
+    {
+      "cycle_time_s": 69.532687,
+      "reference_sequence": 15627,
+      "pitch_deg": -1.0116461051187398,
+      "gyro_body_rad_s": [
+        0.06180241331458092,
+        0.03129851818084717,
+        0.0505521222949028
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.07535244524478912,
+        -0.1397387534379959
+      ],
+      "corrected_torque_right_left_nm": [
+        0.09446253627538681,
+        -0.0632050484418869
+      ],
+      "max_torque_change_nm": 0.07653370499610901
+    },
+    {
+      "cycle_time_s": 69.54328,
+      "reference_sequence": 15628,
+      "pitch_deg": -0.9372203084974611,
+      "gyro_body_rad_s": [
+        -0.0138313677161932,
+        0.056864868849515915,
+        0.002615224104374647
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.11043865233659744,
+        -0.11002232134342194
+      ],
+      "corrected_torque_right_left_nm": [
+        0.05691193416714668,
+        -0.054324109107255936
+      ],
+      "max_torque_change_nm": 0.055698212236166
+    },
+    {
+      "cycle_time_s": 69.552312,
+      "reference_sequence": 15629,
+      "pitch_deg": -0.8769111255084237,
+      "gyro_body_rad_s": [
+        -0.02128821797668934,
+        0.021711140871047974,
+        -0.03466903418302536
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.10515180975198746,
+        -0.07416360825300217
+      ],
+      "corrected_torque_right_left_nm": [
+        0.053612206131219864,
+        -0.08343993872404099
+      ],
+      "max_torque_change_nm": 0.05153960362076759
+    },
+    {
+      "cycle_time_s": 69.563284,
+      "reference_sequence": 15631,
+      "pitch_deg": -0.8097267167895337,
+      "gyro_body_rad_s": [
+        -0.010635573416948318,
+        -0.014507852494716644,
+        -0.033603768795728683
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.08098725229501724,
+        -0.056315623223781586
+      ],
+      "corrected_torque_right_left_nm": [
+        0.06601284444332123,
+        -0.09869171679019928
+      ],
+      "max_torque_change_nm": 0.042376093566417694
+    },
+    {
+      "cycle_time_s": 69.573285,
+      "reference_sequence": 15632,
+      "pitch_deg": -0.7559306527826323,
+      "gyro_body_rad_s": [
+        0.008539186790585518,
+        -0.050726842135190964,
+        -0.006972155999392271
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.04191233590245247,
+        -0.043786559253931046
+      ],
+      "corrected_torque_right_left_nm": [
+        0.0854397639632225,
+        -0.09763135015964508
+      ],
+      "max_torque_change_nm": 0.053844790905714035
+    },
+    {
+      "cycle_time_s": 69.582684,
+      "reference_sequence": 15633,
+      "pitch_deg": -0.7272579455337419,
+      "gyro_body_rad_s": [
+        0.01173497922718525,
+        -0.08375004678964615,
+        0.005811017472296953
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.014356110244989395,
+        -0.02539076842367649
+      ],
+      "corrected_torque_right_left_nm": [
+        0.10010205954313278,
+        -0.1002838984131813
+      ],
+      "max_torque_change_nm": 0.08574594557285309
+    },
+    {
+      "cycle_time_s": 69.593284,
+      "reference_sequence": 15634,
+      "pitch_deg": -0.7404808716017692,
+      "gyro_body_rad_s": [
+        0.0074739218689501286,
+        -0.13062168657779694,
+        0.012202604673802853
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.010882577858865261,
+        -0.001370333950035274
+      ],
+      "corrected_torque_right_left_nm": [
+        0.1240917295217514,
+        -0.11645262688398361
+      ],
+      "max_torque_change_nm": 0.13497430086135864
+    },
+    {
+      "cycle_time_s": 69.602651,
+      "reference_sequence": 15635,
+      "pitch_deg": -0.7613628943286138,
+      "gyro_body_rad_s": [
+        -0.012766102328896523,
+        -0.13488273322582245,
+        0.006876281928271055
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.008333172649145126,
+        0.009891798719763756
+      ],
+      "corrected_torque_right_left_nm": [
+        0.12389592826366425,
+        -0.11529537290334702
+      ],
+      "max_torque_change_nm": 0.13222910463809967
+    },
+    {
+      "cycle_time_s": 69.613289,
+      "reference_sequence": 15636,
+      "pitch_deg": -0.7906255591670641,
+      "gyro_body_rad_s": [
+        -0.009570309892296791,
+        -0.16257961094379425,
+        -0.0005805691471323371
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.020122654736042023,
+        0.02777894400060177
+      ],
+      "corrected_torque_right_left_nm": [
+        0.13269761204719543,
+        -0.12989075481891632
+      ],
+      "max_torque_change_nm": 0.15766969323158264
+    },
+    {
+      "cycle_time_s": 69.623286,
+      "reference_sequence": 15637,
+      "pitch_deg": -0.8479311131077355,
+      "gyro_body_rad_s": [
+        -0.010635573416948318,
+        -0.19986386597156525,
+        -0.0005805691471323371
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.032480861991643906,
+        0.041989199817180634
+      ],
+      "corrected_torque_right_left_nm": [
+        0.15553131699562073,
+        -0.1515774428844452
+      ],
+      "max_torque_change_nm": 0.19356665015220642
+    },
+    {
+      "cycle_time_s": 69.632699,
+      "reference_sequence": 15638,
+      "pitch_deg": -0.9206527241702431,
+      "gyro_body_rad_s": [
+        -0.033006127923727036,
+        -0.20412492752075195,
+        0.006876281928271055
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.02637409046292305,
+        0.039676494896411896
+      ],
+      "corrected_torque_right_left_nm": [
+        0.16902542114257812,
+        -0.1536654382944107
+      ],
+      "max_torque_change_nm": 0.19539950788021088
+    },
+    {
+      "cycle_time_s": 69.643284,
+      "reference_sequence": 15639,
+      "pitch_deg": -1.0109255201613034,
+      "gyro_body_rad_s": [
+        -0.034071389585733414,
+        -0.23288707435131073,
+        0.03563842177391052
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.04629441723227501,
+        0.039400458335876465
+      ],
+      "corrected_torque_right_left_nm": [
+        0.19963492453098297,
+        -0.1580239087343216
+      ],
+      "max_torque_change_nm": 0.24592934548854828
+    },
+    {
+      "cycle_time_s": 69.65232,
+      "reference_sequence": 15640,
+      "pitch_deg": -1.1298493588949803,
+      "gyro_body_rad_s": [
+        -0.0031787226907908916,
+        -0.24673551321029663,
+        0.02178998477756977
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.04318113625049591,
+        0.03933366760611534
+      ],
+      "corrected_torque_right_left_nm": [
+        0.20824775099754333,
+        -0.18020929396152496
+      ],
+      "max_torque_change_nm": 0.25142890214920044
+    },
+    {
+      "cycle_time_s": 69.663287,
+      "reference_sequence": 15642,
+      "pitch_deg": -1.260716637166071,
+      "gyro_body_rad_s": [
+        0.0032128640450537205,
+        -0.2723018527030945,
+        -0.009102684445679188
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.03575588017702103,
+        0.058246027678251266
+      ],
+      "corrected_torque_right_left_nm": [
+        0.21534863114356995,
+        -0.21053072810173035
+      ],
+      "max_torque_change_nm": 0.2687767446041107
+    },
+    {
+      "cycle_time_s": 69.673292,
+      "reference_sequence": 15643,
+      "pitch_deg": -1.3982318239336995,
+      "gyro_body_rad_s": [
+        -0.01702716015279293,
+        -0.30106398463249207,
+        -0.011233213357627392
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.032120272517204285,
+        0.06506238132715225
+      ],
+      "corrected_torque_right_left_nm": [
+        0.24181139469146729,
+        -0.23454156517982483
+      ],
+      "max_torque_change_nm": 0.2996039390563965
+    },
+    {
+      "cycle_time_s": 69.683291,
+      "reference_sequence": 15644,
+      "pitch_deg": -1.554625760288949,
+      "gyro_body_rad_s": [
+        -0.0031787226907908916,
+        -0.30106398463249207,
+        0.015398398041725159
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.03381315618753433,
+        0.04450061544775963
+      ],
+      "corrected_torque_right_left_nm": [
+        0.2633903920650482,
+        -0.23211583495140076
+      ],
+      "max_torque_change_nm": 0.29720354080200195
+    },
+    {
+      "cycle_time_s": 69.693296,
+      "reference_sequence": 15645,
+      "pitch_deg": -1.7210225086836823,
+      "gyro_body_rad_s": [
+        0.0074739218689501286,
+        -0.32023873925209045,
+        -0.015494270250201225
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.017941176891326904,
+        0.05119141936302185
+      ],
+      "corrected_torque_right_left_nm": [
+        0.27331075072288513,
+        -0.26812228560447693
+      ],
+      "max_torque_change_nm": 0.3193137049674988
+    },
+    {
+      "cycle_time_s": 69.703288,
+      "reference_sequence": 15646,
+      "pitch_deg": -1.8996747508835343,
+      "gyro_body_rad_s": [
+        0.0064086574129760265,
+        -0.3458051085472107,
+        -0.013363742269575596
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.01237292867153883,
+        0.04609910026192665
+      ],
+      "corrected_torque_right_left_nm": [
+        0.3042735755443573,
+        -0.29576078057289124
+      ],
+      "max_torque_change_nm": 0.3418598771095276
+    },
+    {
+      "cycle_time_s": 69.713358,
+      "reference_sequence": 15647,
+      "pitch_deg": -2.0948478333034717,
+      "gyro_body_rad_s": [
+        -0.0031787226907908916,
+        -0.3308914005756378,
+        -0.011233213357627392
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.012512962333858013,
+        0.025169605389237404
+      ],
+      "corrected_torque_right_left_nm": [
+        0.3154943883419037,
+        -0.3013514578342438
+      ],
+      "max_torque_change_nm": 0.3265210688114166
+    },
+    {
+      "cycle_time_s": 69.72329,
+      "reference_sequence": 15648,
+      "pitch_deg": -2.296466266422374,
+      "gyro_body_rad_s": [
+        -0.0031787226907908916,
+        -0.3362177312374115,
+        -0.015494270250201225
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.03135760501027107,
+        0.012486446648836136
+      ],
+      "corrected_torque_right_left_nm": [
+        0.3355669677257538,
+        -0.32238250970840454
+      ],
+      "max_torque_change_nm": 0.3348689675331116
+    },
+    {
+      "cycle_time_s": 69.733294,
+      "reference_sequence": 15649,
+      "pitch_deg": -2.4664837621291547,
+      "gyro_body_rad_s": [
+        -0.0010481937788426876,
+        -0.33834823966026306,
+        -0.012298477813601494
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.046253059059381485,
+        -0.004507838748395443
+      ],
+      "corrected_torque_right_left_nm": [
+        0.35498568415641785,
+        -0.33838769793510437
+      ],
+      "max_torque_change_nm": 0.33387985825538635
+    },
+    {
+      "cycle_time_s": 69.743293,
+      "reference_sequence": 15650,
+      "pitch_deg": -2.685453437060828,
+      "gyro_body_rad_s": [
+        0.012800244614481926,
+        -0.3362177312374115,
+        -0.02827744372189045
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.07061043381690979,
+        -0.01865309663116932
+      ],
+      "corrected_torque_right_left_nm": [
+        0.36569854617118835,
+        -0.3622390925884247
+      ],
+      "max_torque_change_nm": 0.3435859978199005
+    },
+    {
+      "cycle_time_s": 69.752337,
+      "reference_sequence": 15651,
+      "pitch_deg": -2.9371431332114475,
+      "gyro_body_rad_s": [
+        0.012800244614481926,
+        -0.3223692774772644,
+        -0.01762480102479458
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.09758348762989044,
+        -0.0513390377163887
+      ],
+      "corrected_torque_right_left_nm": [
+        0.38789430260658264,
+        -0.37265467643737793
+      ],
+      "max_torque_change_nm": 0.3213156461715698
+    },
+    {
+      "cycle_time_s": 69.763301,
+      "reference_sequence": 15653,
+      "pitch_deg": -3.1579608012004328,
+      "gyro_body_rad_s": [
+        0.01919182948768139,
+        -0.3095861077308655,
+        -0.022951122373342514
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.12628914415836334,
+        -0.07653459906578064
+      ],
+      "corrected_torque_right_left_nm": [
+        0.40066373348236084,
+        -0.3892236053943634
+      ],
+      "max_torque_change_nm": 0.31268900632858276
+    },
+    {
+      "cycle_time_s": 69.773301,
+      "reference_sequence": 15654,
+      "pitch_deg": -3.380867866745207,
+      "gyro_body_rad_s": [
+        0.01493077166378498,
+        -0.26484501361846924,
+        -0.03786482661962509
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.17831121385097504,
+        -0.11472256481647491
+      ],
+      "corrected_torque_right_left_nm": [
+        0.39773210883140564,
+        -0.3970164656639099
+      ],
+      "max_torque_change_nm": 0.2822939157485962
+    },
+    {
+      "cycle_time_s": 69.783301,
+      "reference_sequence": 15655,
+      "pitch_deg": -3.5880682719633024,
+      "gyro_body_rad_s": [
+        0.02877921052277088,
+        -0.23821339011192322,
+        -0.04425641521811485
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.21240432560443878,
+        -0.14802692830562592
+      ],
+      "corrected_torque_right_left_nm": [
+        0.40299731492996216,
+        -0.40878573060035706
+      ],
+      "max_torque_change_nm": 0.26075881719589233
+    },
+    {
+      "cycle_time_s": 69.7933,
+      "reference_sequence": 15656,
+      "pitch_deg": -3.7854539087875008,
+      "gyro_body_rad_s": [
+        0.02238762378692627,
+        -0.19453755021095276,
+        -0.05171326547861099
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.2601942718029022,
+        -0.18932698667049408
+      ],
+      "corrected_torque_right_left_nm": [
+        0.4027310907840729,
+        -0.41482144594192505
+      ],
+      "max_torque_change_nm": 0.22549445927143097
+    },
+    {
+      "cycle_time_s": 69.803295,
+      "reference_sequence": 15657,
+      "pitch_deg": -3.936822426739208,
+      "gyro_body_rad_s": [
+        0.03623606264591217,
+        -0.16577540338039398,
+        -0.04958273470401764
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.28749194741249084,
+        -0.2228260636329651
+      ],
+      "corrected_torque_right_left_nm": [
+        0.4062935411930084,
+        -0.41789188981056213
+      ],
+      "max_torque_change_nm": 0.19506582617759705
+    },
+    {
+      "cycle_time_s": 69.813302,
+      "reference_sequence": 15658,
+      "pitch_deg": -4.133954919677293,
+      "gyro_body_rad_s": [
+        0.03623606264591217,
+        -0.11251218616962433,
+        -0.061300646513700485
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.3388177454471588,
+        -0.26421356201171875
+      ],
+      "corrected_torque_right_left_nm": [
+        0.3981752395629883,
+        -0.4180835783481598
+      ],
+      "max_torque_change_nm": 0.15387001633644104
+    },
+    {
+      "cycle_time_s": 69.823298,
+      "reference_sequence": 15659,
+      "pitch_deg": -4.269637481313242,
+      "gyro_body_rad_s": [
+        0.05860661342740059,
+        -0.07096686959266663,
+        -0.05703958496451378
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.3677627146244049,
+        -0.3047979772090912
+      ],
+      "corrected_torque_right_left_nm": [
+        0.3944888710975647,
+        -0.4138842523097992
+      ],
+      "max_torque_change_nm": 0.10908627510070801
+    },
+    {
+      "cycle_time_s": 69.8333,
+      "reference_sequence": 15660,
+      "pitch_deg": -4.370908696137021,
+      "gyro_body_rad_s": [
+        0.059671882539987564,
+        -0.021964702755212784,
+        -0.04958273470401764
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.4013356566429138,
+        -0.3477591276168823
+      ],
+      "corrected_torque_right_left_nm": [
+        0.3886631429195404,
+        -0.4042145311832428
+      ],
+      "max_torque_change_nm": 0.056455403566360474
+    },
+    {
+      "cycle_time_s": 69.843296,
+      "reference_sequence": 15661,
+      "pitch_deg": -4.454179801176878,
+      "gyro_body_rad_s": [
+        0.06180241331458092,
+        0.004666908644139767,
+        -0.05917011573910713
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.42826172709465027,
+        -0.36960744857788086
+      ],
+      "corrected_torque_right_left_nm": [
+        0.38340094685554504,
+        -0.40855535864830017
+      ],
+      "max_torque_change_nm": 0.044860780239105225
+    },
+    {
+      "cycle_time_s": 69.852346,
+      "reference_sequence": 15662,
+      "pitch_deg": -4.507539800293956,
+      "gyro_body_rad_s": [
+        0.0532802939414978,
+        0.05793013051152229,
+        -0.06343116611242294
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.46568790078163147,
+        -0.4031771421432495
+      ],
+      "corrected_torque_right_left_nm": [
+        0.3671930730342865,
+        -0.39614999294281006
+      ],
+      "max_torque_change_nm": 0.09849482774734497
+    },
+    {
+      "cycle_time_s": 69.863307,
+      "reference_sequence": 15664,
+      "pitch_deg": -4.529061299481843,
+      "gyro_body_rad_s": [
+        0.04262765124440193,
+        0.11012808978557587,
+        -0.0559743233025074
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.49448832869529724,
+        -0.4378603994846344
+      ],
+      "corrected_torque_right_left_nm": [
+        0.35274165868759155,
+        -0.37661683559417725
+      ],
+      "max_torque_change_nm": 0.1417466700077057
+    },
+    {
+      "cycle_time_s": 69.873306,
+      "reference_sequence": 15665,
+      "pitch_deg": -4.521556202244469,
+      "gyro_body_rad_s": [
+        0.035170797258615494,
+        0.1506081372499466,
+        -0.03466903418302536
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5078781247138977,
+        -0.468404620885849
+      ],
+      "corrected_torque_right_left_nm": [
+        0.3453558385372162,
+        -0.3525417447090149
+      ],
+      "max_torque_change_nm": 0.16252228617668152
+    },
+    {
+      "cycle_time_s": 69.882704,
+      "reference_sequence": 15666,
+      "pitch_deg": -4.500396276195769,
+      "gyro_body_rad_s": [
+        0.07032452523708344,
+        0.17510922253131866,
+        -0.05384379252791405
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5208379030227661,
+        -0.48047322034835815
+      ],
+      "corrected_torque_right_left_nm": [
+        0.3246314823627472,
+        -0.3545287251472473
+      ],
+      "max_torque_change_nm": 0.19620642066001892
+    },
+    {
+      "cycle_time_s": 69.893303,
+      "reference_sequence": 15667,
+      "pitch_deg": -4.457824560872726,
+      "gyro_body_rad_s": [
+        0.07884664088487625,
+        0.2155892699956894,
+        -0.08154066652059555
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5464997291564941,
+        -0.4899735748767853
+      ],
+      "corrected_torque_right_left_nm": [
+        0.29186367988586426,
+        -0.34811076521873474
+      ],
+      "max_torque_change_nm": 0.2546360492706299
+    },
+    {
+      "cycle_time_s": 69.903298,
+      "reference_sequence": 15668,
+      "pitch_deg": -4.393307874633255,
+      "gyro_body_rad_s": [
+        0.047953974455595016,
+        0.2571345865726471,
+        -0.06875748932361603
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5628957748413086,
+        -0.5091150999069214
+      ],
+      "corrected_torque_right_left_nm": [
+        0.2769107222557068,
+        -0.3206363916397095
+      ],
+      "max_torque_change_nm": 0.2859850525856018
+    },
+    {
+      "cycle_time_s": 69.913307,
+      "reference_sequence": 15669,
+      "pitch_deg": -4.296799009208267,
+      "gyro_body_rad_s": [
+        0.0532802939414978,
+        0.2944188416004181,
+        -0.050648000091314316
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5654561519622803,
+        -0.5310297012329102
+      ],
+      "corrected_torque_right_left_nm": [
+        0.26064395904541016,
+        -0.2925775647163391
+      ],
+      "max_torque_change_nm": 0.3048121929168701
+    },
+    {
+      "cycle_time_s": 69.923304,
+      "reference_sequence": 15670,
+      "pitch_deg": -4.159772180966295,
+      "gyro_body_rad_s": [
+        0.05008450150489807,
+        0.33702942728996277,
+        -0.050648000091314316
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.57716304063797,
+        -0.5463312268257141
+      ],
+      "corrected_torque_right_left_nm": [
+        0.23299640417099,
+        -0.26844385266304016
+      ],
+      "max_torque_change_nm": 0.34416663646698
+    },
+    {
+      "cycle_time_s": 69.932707,
+      "reference_sequence": 15671,
+      "pitch_deg": -4.006063896337035,
+      "gyro_body_rad_s": [
+        0.05754135176539421,
+        0.35194310545921326,
+        -0.06023538112640381
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5734834671020508,
+        -0.5396460294723511
+      ],
+      "corrected_torque_right_left_nm": [
+        0.20854799449443817,
+        -0.25484418869018555
+      ],
+      "max_torque_change_nm": 0.3649354577064514
+    },
+    {
+      "cycle_time_s": 69.943304,
+      "reference_sequence": 15672,
+      "pitch_deg": -3.816580788382541,
+      "gyro_body_rad_s": [
+        0.05647609010338783,
+        0.37005260586738586,
+        -0.050648000091314316
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5628046989440918,
+        -0.5392765402793884
+      ],
+      "corrected_torque_right_left_nm": [
+        0.18859265744686127,
+        -0.22965186834335327
+      ],
+      "max_torque_change_nm": 0.37421202659606934
+    },
+    {
+      "cycle_time_s": 69.952333,
+      "reference_sequence": 15673,
+      "pitch_deg": -3.60920343857626,
+      "gyro_body_rad_s": [
+        0.049019236117601395,
+        0.37431368231773376,
+        -0.043191149830818176
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5488336086273193,
+        -0.5344061851501465
+      ],
+      "corrected_torque_right_left_nm": [
+        0.17525352537631989,
+        -0.21498547494411469
+      ],
+      "max_torque_change_nm": 0.37358009815216064
+    },
+    {
+      "cycle_time_s": 69.963301,
+      "reference_sequence": 15675,
+      "pitch_deg": -3.388390252898918,
+      "gyro_body_rad_s": [
+        0.012800244614481926,
+        0.41159793734550476,
+        -0.05703958496451378
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5655247569084167,
+        -0.5359961986541748
+      ],
+      "corrected_torque_right_left_nm": [
+        0.141733780503273,
+        -0.19590573012828827
+      ],
+      "max_torque_change_nm": 0.42379099130630493
+    },
+    {
+      "cycle_time_s": 69.973304,
+      "reference_sequence": 15676,
+      "pitch_deg": -3.1230805192130586,
+      "gyro_body_rad_s": [
+        -0.0021134582348167896,
+        0.47764432430267334,
+        -0.07301855087280273
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5830898284912109,
+        -0.5390128493309021
+      ],
+      "corrected_torque_right_left_nm": [
+        0.08336134254932404,
+        -0.15096062421798706
+      ],
+      "max_torque_change_nm": 0.4997285008430481
+    },
+    {
+      "cycle_time_s": 69.98271,
+      "reference_sequence": 15677,
+      "pitch_deg": -2.799030304891443,
+      "gyro_body_rad_s": [
+        0.01173497922718525,
+        0.5639307498931885,
+        -0.0559743233025074
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5933383107185364,
+        -0.5761539340019226
+      ],
+      "corrected_torque_right_left_nm": [
+        0.029775526374578476,
+        -0.09272969514131546
+      ],
+      "max_torque_change_nm": 0.56356281042099
+    },
+    {
+      "cycle_time_s": 69.993303,
+      "reference_sequence": 15678,
+      "pitch_deg": -2.421886255386968,
+      "gyro_body_rad_s": [
+        -0.004243987146764994,
+        0.6097371578216553,
+        -0.009102684445679188
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5727180242538452,
+        -0.593479573726654
+      ],
+      "corrected_torque_right_left_nm": [
+        0.0024720393121242523,
+        -0.03041110932826996
+      ],
+      "max_torque_change_nm": 0.5702459812164307
+    },
+    {
+      "cycle_time_s": 70.002674,
+      "reference_sequence": 15679,
+      "pitch_deg": -2.0319567320864635,
+      "gyro_body_rad_s": [
+        0.008539186790585518,
+        0.6534129977226257,
+        0.05161738768219948
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5440571904182434,
+        -0.6282046437263489
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.015823516994714737,
+        0.024894915521144867
+      ],
+      "max_torque_change_nm": 0.653099536895752
+    },
+    {
+      "cycle_time_s": 70.013311,
+      "reference_sequence": 15680,
+      "pitch_deg": -1.612565401244521,
+      "gyro_body_rad_s": [
+        -0.0031787226907908916,
+        0.6906972527503967,
+        0.06546583026647568
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5176236629486084,
+        -0.6091302633285522
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.06776286661624908,
+        0.09040283411741257
+      ],
+      "max_torque_change_nm": 0.6995331048965454
+    },
+    {
+      "cycle_time_s": 70.022648,
+      "reference_sequence": 15681,
+      "pitch_deg": -1.2746382702418495,
+      "gyro_body_rad_s": [
+        -0.015961896628141403,
+        0.7045456767082214,
+        0.06546583026647568
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5032671093940735,
+        -0.5920289158821106
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.09716498106718063,
+        0.11964131891727448
+      ],
+      "max_torque_change_nm": 0.7116702198982239
+    },
+    {
+      "cycle_time_s": 70.032718,
+      "reference_sequence": 15682,
+      "pitch_deg": -0.6960565208272129,
+      "gyro_body_rad_s": [
+        -0.008505044505000114,
+        0.6938930153846741,
+        0.07292268425226212
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.4428867995738983,
+        -0.5424941182136536
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.14321570098400116,
+        0.16848137974739075
+      ],
+      "max_torque_change_nm": 0.7109755277633667
+    },
+    {
+      "cycle_time_s": 70.043309,
+      "reference_sequence": 15683,
+      "pitch_deg": -0.20094001657546287,
+      "gyro_body_rad_s": [
+        -0.006374516058713198,
+        0.698154091835022,
+        0.1155332550406456
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.3888075053691864,
+        -0.5312939882278442
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.16774308681488037,
+        0.2192632555961609
+      ],
+      "max_torque_change_nm": 0.7505572438240051
+    },
+    {
+      "cycle_time_s": 70.052348,
+      "reference_sequence": 15684,
+      "pitch_deg": 0.30631701552385265,
+      "gyro_body_rad_s": [
+        0.009604450315237045,
+        0.685370922088623,
+        0.1751880645751953
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.308344304561615,
+        -0.5046509504318237
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.18838490545749664,
+        0.28590673208236694
+      ],
+      "max_torque_change_nm": 0.7905576825141907
+    },
+    {
+      "cycle_time_s": 70.06332,
+      "reference_sequence": 15686,
+      "pitch_deg": 0.8004219180667136,
+      "gyro_body_rad_s": [
+        0.0010823351331055164,
+        0.6438255906105042,
+        0.19968914985656738
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.23178240656852722,
+        -0.44372427463531494
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.20924225449562073,
+        0.32919377088546753
+      ],
+      "max_torque_change_nm": 0.7729180455207825
+    },
+    {
+      "cycle_time_s": 70.073357,
+      "reference_sequence": 15687,
+      "pitch_deg": 1.238108604291623,
+      "gyro_body_rad_s": [
+        -0.004243987146764994,
+        0.527711808681488,
+        0.21992917358875275
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.12271247059106827,
+        -0.3421455919742584
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.19610784947872162,
+        0.33957722783088684
+      ],
+      "max_torque_change_nm": 0.6817228198051453
+    },
+    {
+      "cycle_time_s": 70.082714,
+      "reference_sequence": 15688,
+      "pitch_deg": 1.5452142932212005,
+      "gyro_body_rad_s": [
+        -0.004243987146764994,
+        0.4510127007961273,
+        0.2454955130815506
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.04128561168909073,
+        -0.2795295715332031
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.18563909828662872,
+        0.3514880836009979
+      ],
+      "max_torque_change_nm": 0.6310176849365234
+    },
+    {
+      "cycle_time_s": 70.093314,
+      "reference_sequence": 15689,
+      "pitch_deg": 1.9033286886460794,
+      "gyro_body_rad_s": [
+        -0.006374516058713198,
+        0.3167893886566162,
+        0.2774534523487091
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.09056924283504486,
+        -0.1581694483757019
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.16566437482833862,
+        0.3718257546424866
+      ],
+      "max_torque_change_nm": 0.5299952030181885
+    },
+    {
+      "cycle_time_s": 70.103308,
+      "reference_sequence": 15690,
+      "pitch_deg": 2.1291548062873877,
+      "gyro_body_rad_s": [
+        0.013865508139133453,
+        0.17510922253131866,
+        0.35841357707977295
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.22457358241081238,
+        -0.09644804894924164
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.09685931354761124,
+        0.36581674218177795
+      ],
+      "max_torque_change_nm": 0.4622647762298584
+    },
+    {
+      "cycle_time_s": 70.113313,
+      "reference_sequence": 15691,
+      "pitch_deg": 2.2717300960129383,
+      "gyro_body_rad_s": [
+        0.02238762378692627,
+        0.09414912015199661,
+        0.3040850758552551
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.2763045132160187,
+        0.00198342208750546
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.11494114995002747,
+        0.3429083824157715
+      ],
+      "max_torque_change_nm": 0.3409249484539032
+    },
+    {
+      "cycle_time_s": 70.123306,
+      "reference_sequence": 15692,
+      "pitch_deg": 2.3334662549299794,
+      "gyro_body_rad_s": [
+        -0.005309251602739096,
+        0.004666908644139767,
+        0.18264491856098175
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.2911548912525177,
+        0.1261032521724701
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.14703863859176636,
+        0.27942222356796265
+      ],
+      "max_torque_change_nm": 0.15331897139549255
+    },
+    {
+      "cycle_time_s": 70.133309,
+      "reference_sequence": 15693,
+      "pitch_deg": 2.3468416863155683,
+      "gyro_body_rad_s": [
+        -0.004243987146764994,
+        -0.1689711958169937,
+        0.08251006156206131
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.34806713461875916,
+        0.256184846162796
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.12095028162002563,
+        0.1612345278263092
+      ],
+      "max_torque_change_nm": 0.22711685299873352
+    },
+    {
+      "cycle_time_s": 70.143311,
+      "reference_sequence": 15694,
+      "pitch_deg": 2.2501343185178273,
+      "gyro_body_rad_s": [
+        0.015996037051081657,
+        -0.32556506991386414,
+        -0.03466903418302536
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.3843523859977722,
+        0.38406044244766235
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.10251562297344208,
+        0.0456056110560894
+      ],
+      "max_torque_change_nm": 0.33845484256744385
+    },
+    {
+      "cycle_time_s": 70.152357,
+      "reference_sequence": 15695,
+      "pitch_deg": 2.118910376306015,
+      "gyro_body_rad_s": [
+        -0.028745070099830627,
+        -0.3649798631668091,
+        -0.08686698973178864
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.37703564763069153,
+        0.4345763921737671
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.10620095580816269,
+        0.013025027699768543
+      ],
+      "max_torque_change_nm": 0.421551376581192
+    },
+    {
+      "cycle_time_s": 70.163313,
+      "reference_sequence": 15697,
+      "pitch_deg": 1.9958561941151844,
+      "gyro_body_rad_s": [
+        -0.025549275800585747,
+        -0.3415440320968628,
+        -0.026146916672587395
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.39086657762527466,
+        0.4049404263496399
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.09252383559942245,
+        0.05583745613694191
+      ],
+      "max_torque_change_nm": 0.3491029739379883
+    },
+    {
+      "cycle_time_s": 70.173318,
+      "reference_sequence": 15698,
+      "pitch_deg": 1.857355966003193,
+      "gyro_body_rad_s": [
+        -0.0031787226907908916,
+        -0.3500661551952362,
+        0.017528926953673363
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.4131312072277069,
+        0.38631582260131836
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.06869081407785416,
+        0.06661947816610336
+      ],
+      "max_torque_change_nm": 0.34444040060043335
+    },
+    {
+      "cycle_time_s": 70.182749,
+      "reference_sequence": 15699,
+      "pitch_deg": 1.7027927337889184,
+      "gyro_body_rad_s": [
+        0.047953974455595016,
+        -0.40013357996940613,
+        0.034573156386613846
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.4469318389892578,
+        0.39686188101768494
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.035528168082237244,
+        0.047964151948690414
+      ],
+      "max_torque_change_nm": 0.4114036560058594
+    },
+    {
+      "cycle_time_s": 70.193329,
+      "reference_sequence": 15700,
+      "pitch_deg": 1.2999711217083094,
+      "gyro_body_rad_s": [
+        0.0032128640450537205,
+        -0.5929464101791382,
+        -0.23919981718063354
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.3937523365020752,
+        0.5837702751159668
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.030213626101613045,
+        -0.17110300064086914
+      ],
+      "max_torque_change_nm": 0.7548732757568359
+    },
+    {
+      "cycle_time_s": 70.202701,
+      "reference_sequence": 15701,
+      "pitch_deg": 0.9567081188599769,
+      "gyro_body_rad_s": [
+        -0.16616418957710266,
+        -0.7229086756706238,
+        -0.2882019579410553
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.3692265748977661,
+        0.6660052537918091
+      ],
+      "corrected_torque_right_left_nm": [
+        0.054016418755054474,
+        -0.26262861490249634
+      ],
+      "max_torque_change_nm": 0.9286338686943054
+    },
+    {
+      "cycle_time_s": 70.213342,
+      "reference_sequence": 15702,
+      "pitch_deg": 0.5033722419469517,
+      "gyro_body_rad_s": [
+        -0.023418748751282692,
+        -0.9253089427947998,
+        -0.10497648268938065
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.5430415868759155,
+        0.665054202079773
+      ],
+      "corrected_torque_right_left_nm": [
+        0.2255926877260208,
+        -0.286226749420166
+      ],
+      "max_torque_change_nm": 0.951280951499939
+    },
+    {
+      "cycle_time_s": 70.222662,
+      "reference_sequence": 15703,
+      "pitch_deg": 0.10559791954946396,
+      "gyro_body_rad_s": [
+        0.10121719539165497,
+        -0.8976120352745056,
+        0.010072075761854649
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.574968159198761,
+        0.5668327808380127
+      ],
+      "corrected_torque_right_left_nm": [
+        0.27517396211624146,
+        -0.25658300518989563
+      ],
+      "max_torque_change_nm": 0.8501421213150024
+    },
+    {
+      "cycle_time_s": 70.232727,
+      "reference_sequence": 15704,
+      "pitch_deg": -0.5783228959172636,
+      "gyro_body_rad_s": [
+        0.02238762378692627,
+        -0.9966816902160645,
+        -0.107107013463974
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.513309121131897,
+        0.6375935673713684
+      ],
+      "corrected_torque_right_left_nm": [
+        0.32062506675720215,
+        -0.3731668293476105
+      ],
+      "max_torque_change_nm": 1.0107604265213013
+    },
+    {
+      "cycle_time_s": 70.24332,
+      "reference_sequence": 15705,
+      "pitch_deg": -1.1953300623027752,
+      "gyro_body_rad_s": [
+        -0.043658770620822906,
+        -1.0009427070617676,
+        -0.2370692789554596
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.3999270796775818,
+        0.6518873572349548
+      ],
+      "corrected_torque_right_left_nm": [
+        0.32663312554359436,
+        -0.47264495491981506
+      ],
+      "max_torque_change_nm": 1.1245323419570923
+    },
+    {
+      "cycle_time_s": 70.252365,
+      "reference_sequence": 15706,
+      "pitch_deg": -1.697822917394088,
+      "gyro_body_rad_s": [
+        -0.0393977127969265,
+        -1.1298396587371826,
+        -0.293528288602829
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.401892751455307,
+        0.7097733020782471
+      ],
+      "corrected_torque_right_left_nm": [
+        0.39114734530448914,
+        -0.5710811614990234
+      ],
+      "max_torque_change_nm": 1.2808544635772705
+    },
+    {
+      "cycle_time_s": 70.263334,
+      "reference_sequence": 15708,
+      "pitch_deg": -2.490200099918143,
+      "gyro_body_rad_s": [
+        0.03304027020931244,
+        -1.1426228284835815,
+        -0.2594398260116577
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.36807024478912354,
+        0.6351253986358643
+      ],
+      "corrected_torque_right_left_nm": [
+        0.469574898481369,
+        -0.6245831847190857
+      ],
+      "max_torque_change_nm": 1.2597086429595947
+    },
+    {
+      "cycle_time_s": 70.273328,
+      "reference_sequence": 15709,
+      "pitch_deg": -3.1927911374295013,
+      "gyro_body_rad_s": [
+        0.05754135176539421,
+        -1.1703197956085205,
+        -0.25730928778648376
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.32892608642578125,
+        0.5920103192329407
+      ],
+      "corrected_torque_right_left_nm": [
+        0.5353658199310303,
+        -0.6879578828811646
+      ],
+      "max_torque_change_nm": 1.27996826171875
+    },
+    {
+      "cycle_time_s": 70.282726,
+      "reference_sequence": 15710,
+      "pitch_deg": -3.7630022232120224,
+      "gyro_body_rad_s": [
+        0.05114976689219475,
+        -1.160732388496399,
+        -0.2828756272792816
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.25638633966445923,
+        0.5385071635246277
+      ],
+      "corrected_torque_right_left_nm": [
+        0.5772963166236877,
+        -0.7554208040237427
+      ],
+      "max_torque_change_nm": 1.2939279079437256
+    },
+    {
+      "cycle_time_s": 70.293325,
+      "reference_sequence": 15711,
+      "pitch_deg": -4.642622159056591,
+      "gyro_body_rad_s": [
+        -0.0010481937788426876,
+        -1.1095997095108032,
+        -0.3904673457145691
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        -0.10113944113254547,
+        0.49505946040153503
+      ],
+      "corrected_torque_right_left_nm": [
+        0.5939735770225525,
+        -0.8425077795982361
+      ],
+      "max_torque_change_nm": 1.3375672101974487
+    },
+    {
+      "cycle_time_s": 70.302692,
+      "reference_sequence": 15712,
+      "pitch_deg": -5.196745588022793,
+      "gyro_body_rad_s": [
+        -0.05218088626861572,
+        -1.0382269620895386,
+        -0.4650358557701111
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.037218958139419556,
+        0.4259103238582611
+      ],
+      "corrected_torque_right_left_nm": [
+        0.6032488346099854,
+        -0.9129083752632141
+      ],
+      "max_torque_change_nm": 1.3388186693191528
+    },
+    {
+      "cycle_time_s": 70.313324,
+      "reference_sequence": 15713,
+      "pitch_deg": -5.988478918495869,
+      "gyro_body_rad_s": [
+        -0.034071389585733414,
+        -0.9775068759918213,
+        -0.49486327171325684
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.15285345911979675,
+        0.3300761580467224
+      ],
+      "corrected_torque_right_left_nm": [
+        0.6386774182319641,
+        -0.9746754169464111
+      ],
+      "max_torque_change_nm": 1.3047516345977783
+    },
+    {
+      "cycle_time_s": 70.323323,
+      "reference_sequence": 15714,
+      "pitch_deg": -6.604185894339845,
+      "gyro_body_rad_s": [
+        -0.02128821797668934,
+        -0.9189173579216003,
+        -0.5193643569946289
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.2677081525325775,
+        0.22337883710861206
+      ],
+      "corrected_torque_right_left_nm": [
+        0.6796062588691711,
+        -1.044776439666748
+      ],
+      "max_torque_change_nm": 1.2681553363800049
+    },
+    {
+      "cycle_time_s": 70.332729,
+      "reference_sequence": 15715,
+      "pitch_deg": -7.141256048495818,
+      "gyro_body_rad_s": [
+        -0.04578929767012596,
+        -0.7250392436981201,
+        -0.5875412821769714
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.4637787640094757,
+        0.08206166326999664
+      ],
+      "corrected_torque_right_left_nm": [
+        0.6437047123908997,
+        -1.0642693042755127
+      ],
+      "max_torque_change_nm": 1.1463309526443481
+    },
+    {
+      "cycle_time_s": 70.343328,
+      "reference_sequence": 15716,
+      "pitch_deg": -7.566784944637252,
+      "gyro_body_rad_s": [
+        -0.04685456305742264,
+        -0.6142517328262329,
+        -0.6503918766975403
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.5952683091163635,
+        -0.0020279393065720797
+      ],
+      "corrected_torque_right_left_nm": [
+        0.6233204007148743,
+        -1.0947567224502563
+      ],
+      "max_torque_change_nm": 1.0927287340164185
+    },
+    {
+      "cycle_time_s": 70.352354,
+      "reference_sequence": 15717,
+      "pitch_deg": -7.871975725999993,
+      "gyro_body_rad_s": [
+        -0.0021134582348167896,
+        -0.5556621551513672,
+        -0.5960633754730225
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.6381065845489502,
+        -0.10216618329286575
+      ],
+      "corrected_torque_right_left_nm": [
+        0.6581989526748657,
+        -1.0914721488952637
+      ],
+      "max_torque_change_nm": 0.9893059730529785
+    },
+    {
+      "cycle_time_s": 70.363323,
+      "reference_sequence": 15719,
+      "pitch_deg": -8.235346058712903,
+      "gyro_body_rad_s": [
+        0.023452887311577797,
+        -0.45233154296875,
+        -0.49379801750183105
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.7045227289199829,
+        -0.2714955806732178
+      ],
+      "corrected_torque_right_left_nm": [
+        0.7144937515258789,
+        -1.077022671699524
+      ],
+      "max_torque_change_nm": 0.8055270910263062
+    },
+    {
+      "cycle_time_s": 70.372665,
+      "reference_sequence": 15720,
+      "pitch_deg": -8.449692762793536,
+      "gyro_body_rad_s": [
+        0.02664867974817753,
+        -0.39374199509620667,
+        -0.3915325999259949
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.7333235740661621,
+        -0.38559219241142273
+      ],
+      "corrected_torque_right_left_nm": [
+        0.7714552879333496,
+        -1.0522440671920776
+      ],
+      "max_torque_change_nm": 0.6666518449783325
+    },
+    {
+      "cycle_time_s": 70.382732,
+      "reference_sequence": 15721,
+      "pitch_deg": -8.56418466252952,
+      "gyro_body_rad_s": [
+        -0.06922511756420135,
+        0.01638481765985489,
+        -0.4224252700805664
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.9812090992927551,
+        -0.5907897353172302
+      ],
+      "corrected_torque_right_left_nm": [
+        0.6243014335632324,
+        -0.9196830987930298
+      ],
+      "max_torque_change_nm": 0.3569076657295227
+    },
+    {
+      "cycle_time_s": 70.393332,
+      "reference_sequence": 15722,
+      "pitch_deg": -8.518434347921483,
+      "gyro_body_rad_s": [
+        -0.07561670988798141,
+        0.20493662357330322,
+        -0.4501221477985382
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        1.083551049232483,
+        -0.6759666800498962
+      ],
+      "corrected_torque_right_left_nm": [
+        0.5403071045875549,
+        -0.8592661619186401
+      ],
+      "max_torque_change_nm": 0.543243944644928
+    },
+    {
+      "cycle_time_s": 70.403321,
+      "reference_sequence": 15723,
+      "pitch_deg": -8.424765987417574,
+      "gyro_body_rad_s": [
+        -0.04578929767012596,
+        0.3253115117549896,
+        -0.394728422164917
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        1.1321122646331787,
+        -0.8052811026573181
+      ],
+      "corrected_torque_right_left_nm": [
+        0.5370965600013733,
+        -0.8361461162567139
+      ],
+      "max_torque_change_nm": 0.5950157046318054
+    },
+    {
+      "cycle_time_s": 70.413339,
+      "reference_sequence": 15724,
+      "pitch_deg": -8.197094438039892,
+      "gyro_body_rad_s": [
+        -0.047919828444719315,
+        0.4179895222187042,
+        -0.3904673457145691
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        1.1720740795135498,
+        -0.8579888343811035
+      ],
+      "corrected_torque_right_left_nm": [
+        0.5024965405464172,
+        -0.8052768707275391
+      ],
+      "max_torque_change_nm": 0.6695775389671326
+    },
+    {
+      "cycle_time_s": 70.42333,
+      "reference_sequence": 15725,
+      "pitch_deg": -7.944466231208631,
+      "gyro_body_rad_s": [
+        -0.14485889673233032,
+        0.5681918263435364,
+        -0.47036218643188477
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        1.2803951501846313,
+        -0.8964033722877502
+      ],
+      "corrected_torque_right_left_nm": [
+        0.4136882424354553,
+        -0.7871152758598328
+      ],
+      "max_torque_change_nm": 0.866706907749176
+    },
+    {
+      "cycle_time_s": 70.433332,
+      "reference_sequence": 15726,
+      "pitch_deg": -7.421957613476302,
+      "gyro_body_rad_s": [
+        -0.0809430330991745,
+        0.9229248762130737,
+        -0.33187779784202576
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        1.326708197593689,
+        -1.0947448015213013
+      ],
+      "corrected_torque_right_left_nm": [
+        0.2839828133583069,
+        -0.5798328518867493
+      ],
+      "max_torque_change_nm": 1.0427253246307373
+    },
+    {
+      "cycle_time_s": 70.443328,
+      "reference_sequence": 15727,
+      "pitch_deg": -6.880129378789769,
+      "gyro_body_rad_s": [
+        0.0053433929570019245,
+        1.1711314916610718,
+        -0.31270304322242737
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        1.3618501424789429,
+        -1.1934312582015991
+      ],
+      "corrected_torque_right_left_nm": [
+        0.14790956676006317,
+        -0.4581516981124878
+      ],
+      "max_torque_change_nm": 1.2139406204223633
+    },
+    {
+      "cycle_time_s": 70.452358,
+      "reference_sequence": 15728,
+      "pitch_deg": -6.138437856157615,
+      "gyro_body_rad_s": [
+        -0.0021134582348167896,
+        1.4789929389953613,
+        -0.3446609675884247
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        1.4391260147094727,
+        -1.2712112665176392
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.029064536094665527,
+        -0.3289245367050171
+      ],
+      "max_torque_change_nm": 1.4681905508041382
+    },
+    {
+      "cycle_time_s": 70.463328,
+      "reference_sequence": 15730,
+      "pitch_deg": -5.259872330766167,
+      "gyro_body_rad_s": [
+        -0.009570309892296791,
+        1.5897804498672485,
+        -0.3563788831233978
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        1.4315298795700073,
+        -1.264332890510559
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.1276695430278778,
+        -0.24985527992248535
+      ],
+      "max_torque_change_nm": 1.5591994524002075
+    },
+    {
+      "cycle_time_s": 70.473332,
+      "reference_sequence": 15731,
+      "pitch_deg": -4.256397586493995,
+      "gyro_body_rad_s": [
+        0.04582344368100166,
+        1.860357642173767,
+        -0.3329430818557739
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        1.4402499198913574,
+        -1.33604896068573
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.2825894057750702,
+        -0.1101900115609169
+      ],
+      "max_torque_change_nm": 1.72283935546875
+    },
+    {
+      "cycle_time_s": 70.483328,
+      "reference_sequence": 15732,
+      "pitch_deg": -3.098458967915632,
+      "gyro_body_rad_s": [
+        0.03730132803320885,
+        2.101107358932495,
+        -0.31802937388420105
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        1.4392706155776978,
+        -1.3617503643035889
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.436821311712265,
+        0.03941086307168007
+      ],
+      "max_torque_change_nm": 1.8760919570922852
+    },
+    {
+      "cycle_time_s": 70.493333,
+      "reference_sequence": 15733,
+      "pitch_deg": -1.829911198701024,
+      "gyro_body_rad_s": [
+        0.034105535596609116,
+        2.2992465496063232,
+        -0.3063114583492279
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        1.4173790216445923,
+        -1.372567057609558
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.5737283825874329,
+        0.16147133708000183
+      ],
+      "max_torque_change_nm": 1.99110746383667
+    },
+    {
+      "cycle_time_s": 70.5027,
+      "reference_sequence": 15734,
+      "pitch_deg": -0.7215975863416525,
+      "gyro_body_rad_s": [
+        0.0010823351331055164,
+        2.473949909210205,
+        -0.29565882682800293
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        1.4011144638061523,
+        -1.3731557130813599
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.6881691813468933,
+        0.269533634185791
+      ],
+      "max_torque_change_nm": 2.0892837047576904
+    },
+    {
+      "cycle_time_s": 70.513336,
+      "reference_sequence": 15735,
+      "pitch_deg": 1.1599943987968315,
+      "gyro_body_rad_s": [
+        -0.010635573416948318,
+        2.693394184112549,
+        -0.3052462041378021
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        1.3488236665725708,
+        -1.3375000953674316
+      ],
+      "corrected_torque_right_left_nm": [
+        -0.8712769150733948,
+        0.4272674024105072
+      ],
+      "max_torque_change_nm": 2.2201006412506104
+    },
+    {
+      "cycle_time_s": 70.523331,
+      "reference_sequence": 15736,
+      "pitch_deg": 2.962525183384273,
+      "gyro_body_rad_s": [
+        -0.04898509383201599,
+        2.8499882221221924,
+        -0.2775493264198303
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        1.274217128753662,
+        -1.2931138277053833
+      ],
+      "corrected_torque_right_left_nm": [
+        -1.0122790336608887,
+        0.5772083401679993
+      ],
+      "max_torque_change_nm": 2.286496162414551
+    },
+    {
+      "cycle_time_s": 70.532742,
+      "reference_sequence": 15737,
+      "pitch_deg": 4.385141102820035,
+      "gyro_body_rad_s": [
+        0.07245504856109619,
+        2.955449342727661,
+        -0.2690272033214569
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        1.1863583326339722,
+        -1.2650012969970703
+      ],
+      "corrected_torque_right_left_nm": [
+        -1.131964921951294,
+        0.677635669708252
+      ],
+      "max_torque_change_nm": 2.3183231353759766
+    },
+    {
+      "cycle_time_s": 70.543333,
+      "reference_sequence": 15738,
+      "pitch_deg": 6.617481284446098,
+      "gyro_body_rad_s": [
+        0.06606346368789673,
+        2.837204933166504,
+        -0.2274819016456604
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.9923433065414429,
+        -1.129334568977356
+      ],
+      "corrected_torque_right_left_nm": [
+        -1.206966757774353,
+        0.7454607486724854
+      ],
+      "max_torque_change_nm": 2.199310064315796
+    },
+    {
+      "cycle_time_s": 70.552364,
+      "reference_sequence": 15739,
+      "pitch_deg": 8.299890492595877,
+      "gyro_body_rad_s": [
+        0.049019236117601395,
+        3.050257921218872,
+        -0.21256820857524872
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.9445989727973938,
+        -1.1049188375473022
+      ],
+      "corrected_torque_right_left_nm": [
+        -1.3423937559127808,
+        0.8870581984519958
+      ],
+      "max_torque_change_nm": 2.2869927883148193
+    },
+    {
+      "cycle_time_s": 70.563339,
+      "reference_sequence": 15741,
+      "pitch_deg": 10.081316526256508,
+      "gyro_body_rad_s": [
+        0.12678353488445282,
+        3.164241075515747,
+        -0.293528288602829
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.8677308559417725,
+        -1.0108078718185425
+      ],
+      "corrected_torque_right_left_nm": [
+        -1.5009989738464355,
+        0.9901964664459229
+      ],
+      "max_torque_change_nm": 2.368729829788208
+    },
+    {
+      "cycle_time_s": 70.573339,
+      "reference_sequence": 15742,
+      "pitch_deg": 12.005025645612259,
+      "gyro_body_rad_s": [
+        0.16300253570079803,
+        3.4593193531036377,
+        -0.2743535339832306
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.8253297805786133,
+        -1.008759617805481
+      ],
+      "corrected_torque_right_left_nm": [
+        -1.6500539779663086,
+        1.1559922695159912
+      ],
+      "max_torque_change_nm": 2.475383758544922
+    },
+    {
+      "cycle_time_s": 70.582742,
+      "reference_sequence": 15743,
+      "pitch_deg": 14.147996643930114,
+      "gyro_body_rad_s": [
+        -0.13846731185913086,
+        4.078238010406494,
+        -0.3617052137851715
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.9573186039924622,
+        -1.0187346935272217
+      ],
+      "corrected_torque_right_left_nm": [
+        -1.8502601385116577,
+        1.3635321855545044
+      ],
+      "max_torque_change_nm": 2.8075788021087646
+    },
+    {
+      "cycle_time_s": 70.593342,
+      "reference_sequence": 15744,
+      "pitch_deg": 16.69819888848976,
+      "gyro_body_rad_s": [
+        -0.08413882553577423,
+        4.490495204925537,
+        -0.3915325999259949
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.9225899577140808,
+        -1.0024006366729736
+      ],
+      "corrected_torque_right_left_nm": [
+        -2.0273847579956055,
+        1.5430396795272827
+      ],
+      "max_torque_change_nm": 2.949974775314331
+    },
+    {
+      "cycle_time_s": 70.602708,
+      "reference_sequence": 15745,
+      "pitch_deg": 18.86086217595841,
+      "gyro_body_rad_s": [
+        0.2152004837989807,
+        4.723788261413574,
+        -0.30844199657440186
+      ],
+      "old_incorrect_torque_right_left_nm": [
+        0.7924607992172241,
+        -1.0210667848587036
+      ],
+      "corrected_torque_right_left_nm": [
+        -2.133044958114624,
+        1.6699128150939941
+      ],
+      "max_torque_change_nm": 2.9255056381225586
+    }
+  ],
+  "largest_change": {
+    "cycle_time_s": 70.593342,
+    "reference_sequence": 15744,
+    "pitch_deg": 16.69819888848976,
+    "gyro_body_rad_s": [
+      -0.08413882553577423,
+      4.490495204925537,
+      -0.3915325999259949
+    ],
+    "old_incorrect_torque_right_left_nm": [
+      0.9225899577140808,
+      -1.0024006366729736
+    ],
+    "corrected_torque_right_left_nm": [
+      -2.0273847579956055,
+      1.5430396795272827
+    ],
+    "max_torque_change_nm": 2.949974775314331
+  },
+  "interpretation": "Counterfactual single-step actions on identical recorded states; previous torque remains recorded. This is not a corrected closed-loop trajectory or proof of hardware stability."
+}

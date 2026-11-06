@@ -34,7 +34,10 @@ def percentile(values, fraction):
 
 def run_test(channel, *, seconds=20., inject_every=0, expect_probe=False):
     with precise_waits():
-        return _run_test(channel, seconds=seconds, inject_every=inject_every, expect_probe=expect_probe)
+        try:
+            return _run_test(channel, seconds=seconds, inject_every=inject_every, expect_probe=expect_probe)
+        finally:
+            channel.close()
 
 
 def _run_test(channel, *, seconds, inject_every, expect_probe):
@@ -48,15 +51,15 @@ def _run_test(channel, *, seconds, inject_every, expect_probe):
         for frame in parser.feed(channel.receive()):
             if frame.kind == HELLO_ACK and frame.session == session:
                 check_hello(frame.payload, ROLE_UPPER)
+                gate.last_sequence = frame.sequence
                 ready = True
                 break
     if not ready:
-        channel.close()
         raise TimeoutError("No compatible HELLO_ACK within 5 s")
     print("HANDSHAKE_OK TEST_ONLY; no motor commands are sent", flush=True)
     started = time.perf_counter()
     next_send = started
-    sent = accepted = received = injected = missed_ticks = expirations = probe_errors = 0
+    sent = accepted = received = injected = missed_ticks = probe_errors = 0
     latencies, rejections = [], Counter()
     end_reason = "duration_complete"
     last_packet = None
@@ -69,7 +72,7 @@ def _run_test(channel, *, seconds, inject_every, expect_probe):
                 missed_ticks += lag_ticks
                 next_send += (lag_ticks + 1)*.01
                 sequence = (sequence + 1) & 0xFFFFFFFF
-                expirations += int(gate.expire(now_us()))
+                gate.expire(now_us())
                 frame = Frame(STATE, session, sequence, now_us(),
                               encode_state(sample_state(current-started, gate.torques)))
                 packet = frame.encode()
@@ -82,8 +85,9 @@ def _run_test(channel, *, seconds, inject_every, expect_probe):
                     injected += 1
                 channel.send(packet)
                 last_packet = packet
-            wait = min(.002, max(0., next_send-time.perf_counter())) if current-started < seconds else .002
-            frames = parser.feed(channel.receive(wait))
+            # Windows socket timeout waits can round up to a coarse OS tick.
+            # Poll without blocking, then use Python's high-resolution sleep.
+            frames = parser.feed(channel.receive(0))
             for frame in frames:
                 if frame.kind != COMMAND:
                     continue
@@ -99,16 +103,17 @@ def _run_test(channel, *, seconds, inject_every, expect_probe):
                     rejections[why] += 1
             # After transmission ends, lease expiration is normal shutdown, not a run fault.
             if time.perf_counter()-started < seconds:
-                expirations += int(gate.expire(now_us()))
+                gate.expire(now_us())
+            remaining = next_send-time.perf_counter()
+            time.sleep(min(.001, max(0., remaining)) if time.perf_counter()-started < seconds else .001)
     except (EOFError, OSError) as exc:
         end_reason = str(exc)
     except KeyboardInterrupt:
         end_reason = "interrupted"
     finally:
         gate.torques = (0., 0.)
-        channel.close()
     elapsed = time.perf_counter()-started
-    passed = (sent > 0 and accepted >= .95*sent and not rejections and not expirations
+    passed = (sent > 0 and accepted >= .95*sent and not rejections and not gate.expirations
               and not probe_errors and missed_ticks <= max(2, .05*sent)
               and end_reason == "duration_complete")
     return dict(test_passed=passed, mode="TEST_ONLY", motor_commands_sent=False,
@@ -117,7 +122,7 @@ def _run_test(channel, *, seconds, inject_every, expect_probe):
                 states_sent=sent, commands_received=received, commands_accepted=accepted,
                 accepted_fraction=accepted/sent if sent else 0.,
                 skipped_schedule_ticks=missed_ticks, rejection_reasons=dict(rejections),
-                lease_expirations=expirations, probe_value_errors=probe_errors,
+                lease_expirations=gate.expirations, probe_value_errors=probe_errors,
                 injected_fault_batches=injected, response_age_ms=dict(
                     p50=percentile(latencies, .5), p95=percentile(latencies, .95),
                     p99=percentile(latencies, .99), maximum=max(latencies, default=None)),

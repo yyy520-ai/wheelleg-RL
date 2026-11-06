@@ -1,0 +1,362 @@
+[
+  {
+    "geom1": "1轮毂电机_mesh_14",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_040_solid_042",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 27.700072297739723
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_23",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_149_solid_153",
+    "count": 4,
+    "max_penetration_mm": 27.700019574375116
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_14",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_148_solid_152",
+    "count": 3,
+    "max_penetration_mm": 25.616062381381386
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_15",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_150_solid_154",
+    "count": 4,
+    "max_penetration_mm": 23.000007451162443
+  },
+  {
+    "geom1": "1轮毂电机_mesh_15",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_041_solid_043",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 22.999998785932636
+  },
+  {
+    "geom1": "1轮毂电机_mesh_10",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_036_solid_038",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 22.000001894694847
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_11",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_145_solid_149",
+    "count": 4,
+    "max_penetration_mm": 21.99999918079375
+  },
+  {
+    "geom1": "1轮毂电机_mesh_17",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_043_solid_045",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 18.000001793714347
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_17",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_152_solid_156",
+    "count": 4,
+    "max_penetration_mm": 17.9999995755236
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_10",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_144_solid_148",
+    "count": 4,
+    "max_penetration_mm": 17.500007295557317
+  },
+  {
+    "geom1": "1轮毂电机_mesh_9",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_035_solid_037",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 17.499998410693163
+  },
+  {
+    "geom1": "1轮毂电机_mesh_11",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_037_solid_039",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 16.500002355637697
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_12",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_146_solid_150",
+    "count": 4,
+    "max_penetration_mm": 16.499999285627307
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_8",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_142_solid_146",
+    "count": 4,
+    "max_penetration_mm": 15.500007366161404
+  },
+  {
+    "geom1": "1轮毂电机_mesh_7",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_033_solid_035",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 15.499998448490013
+  },
+  {
+    "geom1": "1轮毂电机_mesh_8",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_034_solid_036",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 15.200071655732835
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_9",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_143_solid_147",
+    "count": 4,
+    "max_penetration_mm": 15.200019502588463
+  },
+  {
+    "geom1": "1轮毂电机_mesh_13",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_039_solid_041",
+    "part2": "part_004_solid_004",
+    "count": 1,
+    "max_penetration_mm": 14.002900488188041
+  },
+  {
+    "geom1": "1轮毂电机_mesh_19",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_045_solid_047",
+    "part2": "part_004_solid_004",
+    "count": 2,
+    "max_penetration_mm": 14.002340719848165
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_19",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_154_solid_158",
+    "count": 4,
+    "max_penetration_mm": 10.088821376017398
+  },
+  {
+    "geom1": "1轮毂电机_mesh_18",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_044_solid_046",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 10.053575864645119
+  },
+  {
+    "geom1": "1轮毂电机_mesh_16",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_042_solid_044",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 10.053572235290243
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_18",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_153_solid_157",
+    "count": 4,
+    "max_penetration_mm": 10.027162472762313
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_16",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_151_solid_155",
+    "count": 4,
+    "max_penetration_mm": 10.027136854075756
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_7",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_141_solid_145",
+    "count": 4,
+    "max_penetration_mm": 9.999999666162696
+  },
+  {
+    "geom1": "1轮毂电机_mesh_6",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_032_solid_034",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 9.999998410693074
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_20",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_155_solid_159",
+    "count": 4,
+    "max_penetration_mm": 9.499999668956626
+  },
+  {
+    "geom1": "1轮毂电机_mesh_20",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_046_solid_048",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 9.499998375262274
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_13",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_147_solid_151",
+    "count": 4,
+    "max_penetration_mm": 8.99999969142482
+  },
+  {
+    "geom1": "1轮毂电机_mesh_12",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_038_solid_040",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 8.999998388765281
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_1",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_063_solid_065",
+    "count": 4,
+    "max_penetration_mm": 5.999999679550426
+  },
+  {
+    "geom1": "1轮毂电机_mesh_23",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_060_solid_062",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 5.999998858212065
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_2",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_075_solid_077",
+    "count": 4,
+    "max_penetration_mm": 5.499999614060086
+  },
+  {
+    "geom1": "1轮毂电机_mesh_1",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_007_solid_007",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 5.499998792721457
+  },
+  {
+    "geom1": "3小腿_mesh_1",
+    "geom2": "2轮毂电机_mesh_21",
+    "body1": "3小腿",
+    "body2": "2轮毂电机",
+    "part1": "part_062_solid_064",
+    "part2": "part_156_solid_160",
+    "count": 4,
+    "max_penetration_mm": 0.2999876262917615
+  },
+  {
+    "geom1": "1轮毂电机_mesh_21",
+    "geom2": "2腿小腿_mesh_1",
+    "body1": "1轮毂电机",
+    "body2": "2腿小腿",
+    "part1": "part_047_solid_049",
+    "part2": "part_004_solid_004",
+    "count": 4,
+    "max_penetration_mm": 0.299928659053664
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-29",
+  "packaged_source": "E:\\RL\\outputs\\robot-link\\portable-kdq9gc_j",
+  "zip_sha256": "51f3018f6f28f39f06a446cfe79e5d6726771dc64da1de2bd09e4b1b55f37caa",
+  "manifest_files_verified": 15,
+  "unit_tests": 17,
+  "standalone_package_checks_passed": true,
+  "pc_pi_network_tested": false,
+  "pi_old_address_ssh": "connection_timeout",
+  "motor_commands_sent": false,
+  "scenarios": {
+    "corrupt-and-duplicate": true,
+    "late-replies": true,
+    "onnx": true,
+    "probe": true
+  }
+}

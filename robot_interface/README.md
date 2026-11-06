@@ -1,6 +1,30 @@
 # 传感器数据怎样送给策略
 
-这是后续轮足站立策略的**接口草案与可运行演示**。当前没有训练好的轮足平衡策略，也没有接入MC02固件。此目录不发送电机指令、不执行C620电流换算。
+2026-11-02：当前契约为 `wheelleg_balance_motor_directions_v3`。仿真和实机的原始 `gyro_body_rad_s` 均为 base_link 的 X前/Y左/Z上机体系。为沿用既有权重，`build_observation` 按 spec 的 `gyro_preprocessing.body_to_policy` 完整旋转到历史训练惯性坐标，再执行缩放和裁剪；不要在下位机或串口解析处重复变换。ONNX metadata 必须携带同一 `gyro_transform_sha256`，正式 RUN 禁用旧 v2 输入。默认模型包在 `outputs/wheelleg-ppo/20261102-body-gyro-v3/deployment`，未重训；电机方向、协议和原始遥测不变。旧版 env 仅在离线评估时明确重现其历史惯性角速度语义。
+
+2026-11-01：新观测版本为wheelleg_balance_motor_directions_v2；四个DM顺时针为正、两个M3508逆时针为正（均从输出轴看）。状态须带joint_coordinate_convention="dm_cw_m3508_ccw_v2"。已有策略已等价转换到outputs/wheelleg-ppo/20261101-motor-directions-v2；详见[MOTOR_DIRECTIONS.md](../MOTOR_DIRECTIONS.md)。
+
+本目录包含仿真和部署共用的观测接口，以及独立的零输出演示。真实轮足策略位于 outputs/wheelleg-ppo 的各训练目录；MC02固件尚未接入。此目录不发送电机指令、不执行C620电流换算。
+
+## 2026-11-01 竖直定位标定接口
+
+`encoder_calibration.py` 接收已展开回绕的电机轴角度，将其换算为模型输出轴关节角度：
+
+```python
+q_model = motor_to_model_position(
+    motor_rad, reference_motor_rad, signs, reductions,
+    spec['encoder_calibration']['q_ref_rad'],
+)
+state['hip_position_rad'] = q_model.tolist()
+state['joint_coordinate_convention'] = "dm_cw_m3508_ccw_v2"
+obs = build_observation(state, spec)
+```
+
+`q_ref=[-1.401378575435,0.923092709642,-0.923092709642,1.401378575435] rad` 对应机身水平、四大腿竖直的定位姿态；它不是PD站立目标。站立目标与策略中的 `hip_zero_rad` 继续为 `[0,0,0,0]`。仿真直接提供这个模型坐标下的角度；实物通过上述换算进入同一坐标，因此不在观测构造时再减一次 q_ref。
+
+新模型四个关节方向sign均为+1；上电后定位读数仍须采样，配置中暂为null。以上函数仅用于原始电机轴反馈；v2包已经是输出轴角度，直接q_ref加包内角度，不能再除减速比。19.20321是截图中的参考减速比，须逐台核对。转速若已确认是电机轴单位，才使用 `motor_to_model_velocity`；位置单位不能证明速度单位。电机重启后标定失效，失效检测和使能门控仍须由下位机实现。当前模块不包含回绕展开、重启检测和硬件通信。
+
+训练前用1024组样本、全部16种方向组合和随机编码器起点，验证新标定换算恢复的18维观测与仿真直接输入一致。此项验证不包含真实零点误差或传感器噪声。
 
 ## 核心过程
 

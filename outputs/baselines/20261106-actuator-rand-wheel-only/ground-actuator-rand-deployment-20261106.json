@@ -1,0 +1,23 @@
+{
+  "task_date": "2026-11-06",
+  "release": "ground-actuator-rand-20261106",
+  "bundle": "outputs/upper-ground-actuator-rand-20261106.zip",
+  "bundle_sha256": "65003c2410c424f6ef007bc4193989c0b2e6deb027b94be286e16b37072e2979",
+  "policy_run": "outputs/wheelleg-ppo/20261106-actuator-rand (best_model, 3997700 steps)",
+  "onnx_sha256": "ea51e05b058c34b7dc081ebe2180b5b31e7191054f5ccea9473fe28deec072b4",
+  "spec_sha256": "37e8b00d7b8d3aae28afa6d50f5801750aaa26fe31411b7b74562ea0916f4fef",
+  "observation_schema": "wheelleg_balance_motor_directions_v4_heading",
+  "pi_target": "/home/robot/wheelleg/upper-ground-actuator-rand-20261106",
+  "ground_current_symlink": "switched from upper-ground-heading-v4-20261106",
+  "files_verified": 27,
+  "pi_validate_only": "passed",
+  "pi_offline_checks": {
+    "check_full_v2": "pass",
+    "check_run_v2": "pass (FakeRuntime.n fix)",
+    "check_ground": "pass",
+    "check_ground_trial": "pass"
+  },
+  "pi_state_at_deploy": "no ground_control process, wheelleg-ground service inactive, /dev/ttyUSB0 present; no UART opened, no commands sent",
+  "hardware_balance_tested": false,
+  "MCU_changes_required": false
+}

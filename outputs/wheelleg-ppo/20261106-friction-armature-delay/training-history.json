@@ -1,0 +1,1298 @@
+[
+  {
+    "timesteps": 65548,
+    "wall_seconds": 26.213574100000187,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2966.500931521586,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 1.0,
+    "mean_rms_pitch_deg": 0.7200357470002667,
+    "mean_max_drift_m": 0.21422523082032402,
+    "mean_wheel_breakaway_events": 65.0,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 131082,
+    "wall_seconds": 57.23376610000014,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2971.4366242523474,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 1.0,
+    "mean_rms_pitch_deg": 0.5479348910549527,
+    "mean_max_drift_m": 0.24327348593754436,
+    "mean_wheel_breakaway_events": 63.25,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 196616,
+    "wall_seconds": 87.95893430000069,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2974.491338629423,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 1.0,
+    "mean_rms_pitch_deg": 0.4660339475759877,
+    "mean_max_drift_m": 0.2335632964887628,
+    "mean_wheel_breakaway_events": 70.5,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 262150,
+    "wall_seconds": 118.98723360000076,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2967.811487376195,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.5,
+    "mean_rms_pitch_deg": 0.34632937646174716,
+    "mean_max_drift_m": 0.22090591816684846,
+    "mean_wheel_breakaway_events": 49.5,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 327684,
+    "wall_seconds": 144.9126336999998,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2963.498837637754,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.5,
+    "mean_rms_pitch_deg": 0.33684160432579635,
+    "mean_max_drift_m": 0.2227752309430878,
+    "mean_wheel_breakaway_events": 46.25,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 393218,
+    "wall_seconds": 170.7770983999999,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2977.424820241826,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.5,
+    "mean_rms_pitch_deg": 0.3180012765329623,
+    "mean_max_drift_m": 0.18073522636888065,
+    "mean_wheel_breakaway_events": 44.875,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 458752,
+    "wall_seconds": 196.37433219999912,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2975.4940541743963,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.625,
+    "mean_rms_pitch_deg": 0.34442014508050456,
+    "mean_max_drift_m": 0.19439632362391804,
+    "mean_wheel_breakaway_events": 63.0,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 524300,
+    "wall_seconds": 222.27786799999922,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2984.0287006475583,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.25,
+    "mean_rms_pitch_deg": 0.28072316495826655,
+    "mean_max_drift_m": 0.13550619383706813,
+    "mean_wheel_breakaway_events": 31.375,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 589834,
+    "wall_seconds": 247.78540330000033,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2984.8911117139455,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.25,
+    "mean_rms_pitch_deg": 0.265645042754413,
+    "mean_max_drift_m": 0.12128890024961927,
+    "mean_wheel_breakaway_events": 30.625,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 655368,
+    "wall_seconds": 273.235654099999,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2983.9533290223753,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.5,
+    "mean_rms_pitch_deg": 0.28299793242533733,
+    "mean_max_drift_m": 0.15384644674285133,
+    "mean_wheel_breakaway_events": 48.875,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 720902,
+    "wall_seconds": 302.47932349999974,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2984.3664169648127,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.5,
+    "mean_rms_pitch_deg": 0.2877379547699724,
+    "mean_max_drift_m": 0.15474577956919638,
+    "mean_wheel_breakaway_events": 52.625,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 786436,
+    "wall_seconds": 331.9880190999993,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2979.9482513690077,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.75,
+    "mean_rms_pitch_deg": 0.3057117132057684,
+    "mean_max_drift_m": 0.17984062241947169,
+    "mean_wheel_breakaway_events": 58.625,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 851970,
+    "wall_seconds": 357.6203437000004,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2980.8228054994433,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.375,
+    "mean_rms_pitch_deg": 0.27041563253475126,
+    "mean_max_drift_m": 0.15085810982996298,
+    "mean_wheel_breakaway_events": 35.875,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 917504,
+    "wall_seconds": 383.52116190000015,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2979.1352499155582,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.0,
+    "mean_rms_pitch_deg": 0.24399841254200338,
+    "mean_max_drift_m": 0.1383435092361041,
+    "mean_wheel_breakaway_events": 20.5,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 983052,
+    "wall_seconds": 410.2127467999999,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2983.989060184024,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.5,
+    "mean_rms_pitch_deg": 0.2719899477111443,
+    "mean_max_drift_m": 0.14157956705187452,
+    "mean_wheel_breakaway_events": 43.875,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 1048586,
+    "wall_seconds": 436.3104984999991,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2984.018350325676,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.75,
+    "mean_rms_pitch_deg": 0.26517163817390266,
+    "mean_max_drift_m": 0.12715934573226634,
+    "mean_wheel_breakaway_events": 24.875,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 1114120,
+    "wall_seconds": 462.6589519999998,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2985.7236888919897,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.125,
+    "mean_rms_pitch_deg": 0.25409744088436625,
+    "mean_max_drift_m": 0.1220028627772927,
+    "mean_wheel_breakaway_events": 24.0,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 1179654,
+    "wall_seconds": 488.74451709999994,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2985.9012541054544,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.75,
+    "mean_rms_pitch_deg": 0.2674769506697043,
+    "mean_max_drift_m": 0.11958781589434765,
+    "mean_wheel_breakaway_events": 30.875,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 1245188,
+    "wall_seconds": 514.605005899999,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2971.798522718586,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.125,
+    "mean_rms_pitch_deg": 0.27656999032132756,
+    "mean_max_drift_m": 0.17007889889190128,
+    "mean_wheel_breakaway_events": 33.625,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 1310722,
+    "wall_seconds": 540.2359073999996,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2987.7432896449545,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.375,
+    "mean_rms_pitch_deg": 0.2533711647437986,
+    "mean_max_drift_m": 0.11253671342786445,
+    "mean_wheel_breakaway_events": 20.5,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 1376256,
+    "wall_seconds": 565.8419935000002,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2987.277841261919,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.75,
+    "mean_rms_pitch_deg": 0.2640462058370277,
+    "mean_max_drift_m": 0.10932938542927827,
+    "mean_wheel_breakaway_events": 33.125,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 1441804,
+    "wall_seconds": 592.7281050999991,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2981.1117067191176,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.625,
+    "mean_rms_pitch_deg": 0.27270826592024855,
+    "mean_max_drift_m": 0.13937822967888414,
+    "mean_wheel_breakaway_events": 37.125,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 1507338,
+    "wall_seconds": 619.4165345000001,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2988.3810106567016,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.625,
+    "mean_rms_pitch_deg": 0.24985553774220015,
+    "mean_max_drift_m": 0.09992213063137341,
+    "mean_wheel_breakaway_events": 20.875,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 1572872,
+    "wall_seconds": 645.9114824999997,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2987.8884028187003,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.375,
+    "mean_rms_pitch_deg": 0.2318833621750772,
+    "mean_max_drift_m": 0.10489829937370934,
+    "mean_wheel_breakaway_events": 14.625,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 1638406,
+    "wall_seconds": 672.3370591000003,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2989.7709957822112,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.125,
+    "mean_rms_pitch_deg": 0.2433036030147565,
+    "mean_max_drift_m": 0.10114350044124515,
+    "mean_wheel_breakaway_events": 21.0,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 1703940,
+    "wall_seconds": 697.6270356999994,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2978.828383288471,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.375,
+    "mean_rms_pitch_deg": 0.261083817981286,
+    "mean_max_drift_m": 0.14228973808505757,
+    "mean_wheel_breakaway_events": 30.375,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 1769474,
+    "wall_seconds": 722.9931266999993,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2986.2498149776284,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.625,
+    "mean_rms_pitch_deg": 0.2348966306789838,
+    "mean_max_drift_m": 0.09909811499923438,
+    "mean_wheel_breakaway_events": 20.75,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 1835008,
+    "wall_seconds": 748.4741969000006,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2985.7394683271823,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.25,
+    "mean_rms_pitch_deg": 0.22942194221992443,
+    "mean_max_drift_m": 0.11215213932893245,
+    "mean_wheel_breakaway_events": 18.125,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 1900556,
+    "wall_seconds": 774.3046716999997,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2986.7575795044368,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.0,
+    "mean_rms_pitch_deg": 0.21808588415207086,
+    "mean_max_drift_m": 0.11446444259649538,
+    "mean_wheel_breakaway_events": 12.25,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 1966090,
+    "wall_seconds": 799.7104428999992,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2989.0704701255363,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.0,
+    "mean_rms_pitch_deg": 0.22525703834458866,
+    "mean_max_drift_m": 0.10342983200429051,
+    "mean_wheel_breakaway_events": 11.0,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 2031624,
+    "wall_seconds": 824.9535804000006,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2990.150712738286,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.25,
+    "mean_rms_pitch_deg": 0.24097597586128816,
+    "mean_max_drift_m": 0.09866430540443119,
+    "mean_wheel_breakaway_events": 15.5,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 2097158,
+    "wall_seconds": 850.3586632999995,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2990.0691495993306,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.25,
+    "mean_rms_pitch_deg": 0.2337772625237327,
+    "mean_max_drift_m": 0.09470395192668601,
+    "mean_wheel_breakaway_events": 13.125,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 2162692,
+    "wall_seconds": 875.7610255,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2989.0804712885138,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.625,
+    "mean_rms_pitch_deg": 0.23712574688930266,
+    "mean_max_drift_m": 0.09547316108625722,
+    "mean_wheel_breakaway_events": 14.5,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 2228226,
+    "wall_seconds": 901.2627976000003,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2985.9299905590806,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.25,
+    "mean_rms_pitch_deg": 0.2131326746418256,
+    "mean_max_drift_m": 0.10574551606405397,
+    "mean_wheel_breakaway_events": 7.5,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 2293760,
+    "wall_seconds": 926.7036886000005,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2989.1840946008047,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.125,
+    "mean_rms_pitch_deg": 0.23603204334689387,
+    "mean_max_drift_m": 0.10260537224503283,
+    "mean_wheel_breakaway_events": 17.375,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 2359308,
+    "wall_seconds": 952.3912388999997,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2986.3094207649933,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.125,
+    "mean_rms_pitch_deg": 0.22146688605852904,
+    "mean_max_drift_m": 0.11411534720204833,
+    "mean_wheel_breakaway_events": 11.375,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 2424842,
+    "wall_seconds": 977.5504861999998,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2984.648488392907,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.625,
+    "mean_rms_pitch_deg": 0.23893321226343145,
+    "mean_max_drift_m": 0.11649359618736016,
+    "mean_wheel_breakaway_events": 22.75,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 2490376,
+    "wall_seconds": 1002.9557934999993,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2988.8864127661336,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.625,
+    "mean_rms_pitch_deg": 0.2276726504778966,
+    "mean_max_drift_m": 0.08424095624657425,
+    "mean_wheel_breakaway_events": 12.75,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 2555910,
+    "wall_seconds": 1028.3322334999993,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2976.933302762375,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.125,
+    "mean_rms_pitch_deg": 0.24230881078770417,
+    "mean_max_drift_m": 0.15009730062182186,
+    "mean_wheel_breakaway_events": 28.125,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 2621444,
+    "wall_seconds": 1053.8041845000007,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2980.3234029437817,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.75,
+    "mean_rms_pitch_deg": 0.3058753388588793,
+    "mean_max_drift_m": 0.17260415813343866,
+    "mean_wheel_breakaway_events": 71.25,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 2686978,
+    "wall_seconds": 1079.1727487000007,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2981.704286862244,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.875,
+    "mean_rms_pitch_deg": 0.30957134933577035,
+    "mean_max_drift_m": 0.16076813428790923,
+    "mean_wheel_breakaway_events": 68.625,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 2752512,
+    "wall_seconds": 1104.5810101999996,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2975.7152184710226,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.5,
+    "mean_rms_pitch_deg": 0.2743325043924154,
+    "mean_max_drift_m": 0.16559067622696488,
+    "mean_wheel_breakaway_events": 43.125,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 2818060,
+    "wall_seconds": 1130.4067384999998,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2982.1605796059644,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.25,
+    "mean_rms_pitch_deg": 0.23216186905075245,
+    "mean_max_drift_m": 0.11697041765885619,
+    "mean_wheel_breakaway_events": 20.125,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 2883594,
+    "wall_seconds": 1155.6492868000005,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2976.4171312280205,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.375,
+    "mean_rms_pitch_deg": 0.26791916576223757,
+    "mean_max_drift_m": 0.1598748503130239,
+    "mean_wheel_breakaway_events": 40.125,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 2949128,
+    "wall_seconds": 1181.038461,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2980.968960557173,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.75,
+    "mean_rms_pitch_deg": 0.3117594742659874,
+    "mean_max_drift_m": 0.1744429833716898,
+    "mean_wheel_breakaway_events": 75.0,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 3014662,
+    "wall_seconds": 1206.3952241999996,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2976.7922805720964,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.0,
+    "mean_rms_pitch_deg": 0.24394446944582981,
+    "mean_max_drift_m": 0.14867947287001163,
+    "mean_wheel_breakaway_events": 20.375,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 3080196,
+    "wall_seconds": 1231.6571514000007,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2987.5159687967425,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.5,
+    "mean_rms_pitch_deg": 0.2290920533118137,
+    "mean_max_drift_m": 0.09978883449408123,
+    "mean_wheel_breakaway_events": 14.5,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  },
+  {
+    "timesteps": 3145730,
+    "wall_seconds": 1257.0736495,
+    "episodes": 8,
+    "evaluation_seed_start": 20000,
+    "initial_pitch_range_deg": [
+      -3,
+      3
+    ],
+    "horizon_seconds": 10,
+    "deterministic_actions": true,
+    "wheel_friction": "measured",
+    "wheel_torque_cap_nm": 0.8,
+    "wheel_armature": 0.0044,
+    "control_delay": "measured",
+    "mean_return": 2977.473455698825,
+    "mean_survival_seconds": 10.0,
+    "horizon_success_rate": 1.0,
+    "qualified_balance_rate": 0.25,
+    "mean_rms_pitch_deg": 0.2802618210768122,
+    "mean_max_drift_m": 0.1689499284682443,
+    "mean_wheel_breakaway_events": 41.25,
+    "end_reasons": {
+      "time_limit": 8
+    },
+    "qualification": "10s horizon, RMS pitch <5deg, maximum horizontal drift <0.3m, heading deviation <15deg; any nonwheel floor contact terminates"
+  }
+]

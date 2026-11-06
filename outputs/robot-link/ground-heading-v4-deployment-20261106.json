@@ -1,0 +1,19 @@
+{
+  "task_date": "2026-11-06",
+  "release": "ground-heading-v4-20261106",
+  "bundle": "outputs/upper-ground-heading-v4-20261106.zip",
+  "bundle_sha256": "61aa1d2b45949c1f6ef36c38feaa8ccc69850a02462d235c5d79a8f42f71bae6",
+  "policy_run": "outputs/wheelleg-ppo/20261106-heading-v4 (best_model, 1769474 steps)",
+  "onnx_sha256": "4fb93fc05ec006ba3fe63c68ec46d4545a2bcf0ee935d8835c7236395e6f373d",
+  "spec_sha256": "37e8b00d7b8d3aae28afa6d50f5801750aaa26fe31411b7b74562ea0916f4fef",
+  "observation_schema": "wheelleg_balance_motor_directions_v4_heading",
+  "pi_target": "/home/robot/wheelleg/upper-ground-heading-v4-20261106",
+  "ground_current_symlink": "switched from upper-ground-free-20261103-notilt-notimer",
+  "files_verified": 27,
+  "pi_validate_only": "passed (onnxruntime loads [1,21])",
+  "pi_offline_checks": ["check_full_v2", "check_run_v2", "check_ground", "check_ground_trial"],
+  "pi_replay_11_03_states": {"frames": 800, "obs_plus_infer_ms_median": 0.244, "max": 0.765},
+  "uart_read_only_check": "link_ok; FULL_STATE ~100 Hz; rc_online=0, joint reference invalid (remote off / joints not ready at check time); no commands sent",
+  "hardware_balance_tested": false,
+  "MCU_changes_required": false
+}
