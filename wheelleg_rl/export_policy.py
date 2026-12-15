@@ -8,12 +8,14 @@ import shutil
 import numpy as np
 import onnx
 import torch
-from stable_baselines3 import PPO
 
-from robot_interface.observation import GYRO_SCHEMAS, gyro_transform_digest, load_spec, observation_size
+from robot_interface.observation import (TORQUE_SCHEMA, LENGTH_SCHEMA, action_size,
+                                         gyro_transform_digest, load_spec, observation_size)
 from robot_interface.policy_runtime import PolicyRuntime
 from .env import PROJECT, WheelLegBalanceEnv
 from .evaluate import evaluate
+from .run_config import resolve_run, simulation_kwargs
+from .leg_policy import load_run_policy
 
 
 class DeterministicActor(torch.nn.Module):
@@ -34,84 +36,101 @@ class OnnxAgent:
         return action[0], None
 
 
-def document_bundle(run, checkpoint="best_model.zip"):
+def document_bundle(run, checkpoint="best_model.zip", target=None):
     run = Path(run).resolve()
-    target = run/"deployment"
-    n = observation_size(load_spec(run/"policy_spec.json"))
+    target = Path(target) if target is not None else run/"deployment"
+    spec = load_spec(run/"policy_spec.json")
+    n = observation_size(spec)
+    config = json.loads((run/"config.json").read_text(encoding="utf-8"))
     manifest = {
         "source_run": str(run), "checkpoint": checkpoint,
         "checkpoint_sha256": hashlib.sha256((run/checkpoint).read_bytes()).hexdigest(),
         "onnx_sha256": hashlib.sha256((target/"policy.onnx").read_bytes()).hexdigest(),
-        "input_shape": [1, n], "output_shape": [1, 2], "dtype": "float32",
-        "policy_hz": 100, "hip_pd_kp": 50, "hip_pd_kd": 0.8,
-        "hip_torque_limit_nm": 3.5, "wheel_torque_limit_nm": 2.8,
+        "input_shape": [1, n], "output_shape": [1, action_size(spec)], "dtype": "float32",
+        "policy_hz": 100, "hip_pd_kp": spec.get('hip_pd',{}).get('kp',0),
+        "hip_pd_kd": spec.get('hip_pd',{}).get('kd',0),
+        "hardware_profile": spec['hardware_profile'], "run_pd_enabled": spec['hardware_profile']==9,
+        "hip_torque_scale_nm": spec.get('hip_torque_scale_nm'),
+        "hip_torque_limit_nm": 3.5, "wheel_action_scale_nm": spec["wheel_torque_scale_nm"],
+        "wheel_torque_limit_nm": config.get("wheel_torque_cap_nm", spec["wheel_torque_scale_nm"]),
+        "history_frames": spec.get("history_frames",1),
+        "velocity_command": spec.get("velocity_command"),
+        "yaw_command": spec.get("yaw_command"),
+        "leg_motion": spec.get("leg_motion"),
         "hardware_tested": False,
+        "simulation_only": True,
+        "training_mode": config.get("training_mode"),
+        "trainable_action_dimensions": config.get("trainable_action_dimensions"),
+        "wheel_action_multiplier": config.get("wheel_action_multiplier"),
+        "neural_command_skip": config.get("neural_command_skip", False),
+        "simulation_grade": json.loads((target/'acceptance.json').read_text())['grade'],
+        "episode_seconds": config.get("episode_seconds", 10),
+        "qualification_drift_limit_m": config.get("qualification_drift_limit_m", .3),
     }
     (target/"manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    (target/"README.md").write_text("""# 已训练轮足PPO推理包
-
-本包来自本目录记录的最佳仿真策略，尚未在树莓派或实物上验证。
-
-依赖仅为NumPy与ONNX Runtime；树莓派使用ARM64版本，不要复制Windows虚拟环境。
-在本目录运行`python infer_sample.py`可读取样例状态并打印力矩请求，不会发送电机指令。
-
-实际状态调用顺序：`load_spec → HeadingTracker()(state) → build_observation(state, spec) → PolicyRuntime.infer(obs)`。
-输入float32 [1,18]（V4航向策略为[1,21]，状态需先经过HeadingTracker，每个控制周期开始时reset），输出归一化动作float32 [1,2]；infer同时返回两轮输出轴力矩N·m。
-力矩已按±2.8N·m缩放，不能再次乘减速比。M3508/C620电流换算系数仍需实测确认。
-
-训练假设策略100Hz，四关节PD每1ms运行，Kp=50、Kd=0.8、限幅±3.5N·m。
-关节/轮子顺序、零点、单位、方向、机身坐标及固定缩放以policy_spec.json和共用观测模块为准。
-上一周期力矩应填写下位机回报的当前生效力矩。仿真已建模轮摩擦、轮系惯量和约16 ms控制延迟（见run目录config.json）。
-
-本包未实现串口协议、时间戳新鲜度检查、失联/跌倒保护或下位机电机控制，不能直接连接电机运行。
-模型与检查点校验值见manifest.json；仿真ONNX验证结果见上一级onnx-validation.json。
-""", encoding="utf-8")
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("run", type=Path)
+    p.add_argument("run", nargs="?", help="Saved run; defaults to latest-length-run.txt")
     p.add_argument("--checkpoint", default="best_model.zip")
+    p.add_argument("--output-dir", type=Path, help="Write a separate bundle and validation report here")
+    p.add_argument("--validation-episodes", type=int, default=30)
     args = p.parse_args()
-    run = args.run.resolve()
+    if args.validation_episodes < 1:
+        p.error('--validation-episodes must be positive')
+    run = resolve_run(args.run)
     torch.set_num_threads(1)
-    model = PPO.load(run/args.checkpoint, device="cpu")
+    model = load_run_policy(run, args.checkpoint)
     spec = load_spec(run/"policy_spec.json")
+    if spec['observation_schema'] not in (TORQUE_SCHEMA,LENGTH_SCHEMA):
+        raise ValueError('Export requires profile-8 torque or profile-9 length/history contract')
     n = observation_size(spec)
     # Closed-loop check under the same simulated conditions the run was evaluated with.
-    config = json.loads((run/"config.json").read_text(encoding="utf-8"))
-    friction = config.get("wheel_friction")
-    sim = {"wheel_friction": friction["eval"] if isinstance(friction, dict) else "none",
-           "wheel_torque_cap_nm": config.get("wheel_torque_cap_nm"),
-           "wheel_armature": config.get("wheel_armature_kg_m2"),
-           "control_delay": (config.get("control_delay") or {}).get("mode", "none")}
+    sim = simulation_kwargs(run)
     model.policy.set_training_mode(False)
     actor = DeterministicActor(model.policy).eval()
-    target = run/"deployment"
-    target.mkdir(exist_ok=True)
+    target = args.output_dir.resolve() if args.output_dir else run/"deployment"
+    target.mkdir(parents=True, exist_ok=not bool(args.output_dir))
     torch.onnx.export(actor, torch.zeros((1,n), dtype=torch.float32), str(target/"policy.onnx"),
                       input_names=["observation"], output_names=["action"], opset_version=17, dynamo=False)
     graph = onnx.load(target/"policy.onnx")
     metadata = {"observation_schema":spec["observation_schema"],
         "action_schema":spec["action_schema"], "purpose":"trained_wheelleg_ppo_simulation_only"}
-    if spec["observation_schema"] in GYRO_SCHEMAS:
-        metadata["gyro_transform_sha256"] = gyro_transform_digest(spec)
+    config = json.loads((run/'config.json').read_text())
+    if config.get('training_mode') == 'joint_six_motor_torque':
+        metadata.update(training_mode=config['training_mode'],
+                        wheel_policy_multiplier=str(config['wheel_action_multiplier']))
+    from robot_interface.policy_runtime import hip_control_digest
+    metadata['hip_control_sha256'] = hip_control_digest(spec)
+    metadata['gyro_transform_sha256'] = gyro_transform_digest(spec)
     onnx.helper.set_model_props(graph, metadata)
     onnx.checker.check_model(graph)
     onnx.save(graph, target/"policy.onnx")
     shutil.copy2(run/"policy_spec.json", target/"policy_spec.json")
     # A minimal inference bundle; no MuJoCo or PyTorch required for actual inference.
     (target/"robot_interface").mkdir(exist_ok=True)
-    for name in ("__init__.py", "observation.py", "policy_runtime.py"):
+    for name in ("__init__.py", "observation.py", "policy_runtime.py", "leg_geometry.py", "leg_motion.py"):
         shutil.copy2(PROJECT/"robot_interface"/name, target/"robot_interface"/name)
-    shutil.copy2(PROJECT/"robot_interface"/"sample_state.json", target/"sample_state.json")
-    runtime = PolicyRuntime(target/"policy.onnx", spec)
+    sample = json.loads((PROJECT/"robot_interface"/"sample_state.json").read_text(encoding="utf-8"))
+    sample['previous_hip_torque_nm'] = [0.0]*4
+    sample['previous_hip_target_offset_rad'] = [0.0]*4
+    sample['command_velocity_m_s'] = 0.0
+    sample['command_yaw_rate_rad_s'] = 0.0
+    (target/'sample_state.json').write_text(json.dumps(sample, indent=2))
+    runtime = PolicyRuntime(target/"policy.onnx", spec, simulation_only=True)
     env = WheelLegBalanceEnv(model_path=run/"model"/"robot.xml", spec_path=run/"policy_spec.json", **sim)
     max_error = 0.0
     checked = 0
     for seed in range(10):
-        obs, _ = env.reset(seed=30000+seed)
-        for _ in range(100):
+        options={'command_velocity_m_s':(0.,.1,-.1)[seed%3],
+            'command_yaw_rate_rad_s':(0.,.35,-.35)[(seed//3)%3]}
+        if spec.get('leg_motion'):
+            options['leg_motion']={'mode':'heave' if seed%2 else 'sway',
+                'amplitude_m':spec['leg_motion']['max_amplitude_m'],
+                'period_s':max(6.,spec['leg_motion']['period_range_s'][0])}
+        obs, _ = env.reset(seed=30000+seed,options=options)
+        for _ in range(800 if spec.get('leg_motion') else 100):
             pytorch_action, _ = model.predict(obs, deterministic=True)
             onnx_action, _ = runtime.infer(obs[None, :])
             max_error = max(max_error, float(np.max(np.abs(pytorch_action - onnx_action[0]))))
@@ -121,26 +140,58 @@ def main():
             if term or trunc:
                 break
     env.close()
-    onnx_eval = evaluate(OnnxAgent(runtime), run/"model"/"robot.xml", run/"policy_spec.json", episodes=30, seed=10000, **sim)
+    onnx_eval = evaluate(OnnxAgent(runtime), run/"model"/"robot.xml", run/"policy_spec.json",
+                         episodes=args.validation_episodes, seed=10000,
+                         drift_limit_m=config.get('qualification_drift_limit_m', .3), **sim)
+    from .train_length import validation_scenarios
+    from robot_interface.leg_motion import is_dance
+    motion_checks = {'stand':onnx_eval}
+    for name,options in validation_scenarios(env.max_steps*env.dt,response=config.get('response_training',False),
+                                            motion=bool(spec.get('leg_motion')),dance=is_dance(spec)).items():
+        if options is not None:
+            motion_checks[name] = evaluate(OnnxAgent(runtime),run/'model/robot.xml',run/'policy_spec.json',
+                episodes=args.validation_episodes,seed=10000,drift_limit_m=config.get('qualification_drift_limit_m',.1),
+                reset_options=options,progress=True,progress_label='onnx_'+name,**sim)
     report = {"checkpoint":args.checkpoint, "simulation":sim, "numeric_samples":checked, "max_absolute_action_error":max_error,
               "onnx_validation_passed":True, "closed_loop_evaluation":onnx_eval,
+              "drive_scenarios":motion_checks,
               "hardware_tested":False}
-    (run/"onnx-validation.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    report_path = (target if args.output_dir else run)/"onnx-validation.json"
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     (target/"infer_sample.py").write_text('''"""Offline state-to-torque prediction only; no motor commands are sent."""
 import json
 from pathlib import Path
-from robot_interface.observation import HeadingTracker, load_spec, build_observation
+from robot_interface.observation import HeadingTracker, ObservationHistory, load_spec, build_observation, action_to_command, LENGTH_SCHEMA
 from robot_interface.policy_runtime import PolicyRuntime
 
 root = Path(__file__).resolve().parent
 spec = load_spec(root / "policy_spec.json")
 state = json.loads((root / "sample_state.json").read_text(encoding="utf-8"))
-policy = PolicyRuntime(root / "policy.onnx", spec)
-action, torque = policy.infer(build_observation(HeadingTracker()(state), spec))
-print(json.dumps({"normalized_action":action.tolist(), "wheel_torque_request_nm":torque.tolist(),
-                  "motor_commands_sent":False}, ensure_ascii=False, indent=2))
+policy = PolicyRuntime(root / "policy.onnx", spec, simulation_only=True)
+action, torque = policy.infer(build_observation(HeadingTracker(spec)(state), spec, ObservationHistory(spec)))
+result = {"normalized_action":action.tolist(), "wheel_torque_request_nm":torque.tolist(),
+          "motor_commands_sent":False}
+result['hip_target_rad' if spec['observation_schema']==LENGTH_SCHEMA else 'hip_torque_request_nm'] = action_to_command(action,spec)[1].tolist()
+print(json.dumps(result, ensure_ascii=False, indent=2))
 ''', encoding="utf-8")
-    document_bundle(run, args.checkpoint)
+    assessment_path=run/'acceptance.json'
+    assessment=json.loads(assessment_path.read_text()) if assessment_path.is_file() else {}
+    checkpoint_hash=hashlib.sha256((run/args.checkpoint).read_bytes()).hexdigest()
+    if assessment.get('checkpoint_sha256') != checkpoint_hash:
+        assessment={'schema':'wheelleg_sim_acceptance_v1','grade':'unassessed',
+                    'checkpoint_sha256':checkpoint_hash,'hardware_tested':False}
+    assessment.update(onnx_sha256=hashlib.sha256((target/'policy.onnx').read_bytes()).hexdigest(),
+                      spec_sha256=hashlib.sha256((target/'policy_spec.json').read_bytes()).hexdigest())
+    (target/'acceptance.json').write_text(json.dumps(assessment,indent=2)+'\n')
+    document_bundle(run, args.checkpoint, target)
+    if spec['observation_schema']==LENGTH_SCHEMA:
+        config = {'schema':'wheelleg_ground_v1', 'release':'pd-leg-dance-history' if is_dance(spec) else 'pd-leg-motion-history' if spec.get('leg_motion') else 'pd-leg-length-history',
+                  'control_mode':'ground_trial', 'serial':'/dev/ttyUSB0', 'baud':460800, 'profile':9,
+                  'policy':{'directory':'.',
+                            'onnx_sha256':hashlib.sha256((target/'policy.onnx').read_bytes()).hexdigest(),
+                            'spec_sha256':hashlib.sha256((target/'policy_spec.json').read_bytes()).hexdigest()},
+                  'logging':{'directory':'logs-length','max_bytes':20971520,'backups':4}}
+        (target/'ground_config.json').write_text(json.dumps(config,indent=2)+'\n')
     print(json.dumps({"deployment_bundle":str(target), "numeric_samples":checked,
                       "max_absolute_action_error":max_error,
                       **{k:v for k,v in onnx_eval.items() if k != "trials"}}, ensure_ascii=False, indent=2))

@@ -137,8 +137,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--serial',help='Explicit Pi UART/USB device; no automatic port selection')
     p.add_argument('--baud',type=int,default=460800)
-    p.add_argument('--profile',type=int,choices=(2,3,4,5),default=5,
-                   help='2 angles; 3 full 50 Hz; 4 proposed split deadlines; 5 full 100 Hz at >=230400')
+    p.add_argument('--profile',type=int,choices=(2,3,4,5,7,8,9),default=5,
+                   help='2 angles; 3 full 50 Hz; 4 proposed split deadlines; 5 wheels 100 Hz; 7 hip targets; 8 six motor torques 100 Hz')
     p.add_argument('--mode',choices=('monitor','shadow','test','stop','run','wheel-probe','friction-test'),default='monitor',
                    help='run uses policy; wheel-probe is a bounded current diagnostic; friction-test is the '
                         'airborne breakaway/speed-hold sequence; all exit with STOP')
@@ -171,8 +171,8 @@ def main():
         p.error('--log-full-state requires monitor/wheel-probe/friction-test mode and a full-state profile')
     if args.profile!=2 and args.diagnostic_no_handshake:p.error('Full-state profiles require handshake')
     if args.mode in ('shadow','run') and not args.policy_dir:p.error('shadow/run requires --policy-dir')
-    if args.mode=='run' and (args.profile!=5 or args.baud!=460800):
-        p.error('RUN requires --profile 5 --baud 460800')
+    if args.mode=='run' and (args.profile not in (5,7,8,9) or args.baud!=460800):
+        p.error('RUN requires --profile 5/7/8/9 --baud 460800')
     if args.mode=='wheel-probe':
         from .wheel_probe import WheelProbe, service_seconds
         if args.profile!=5 or args.baud!=460800 or args.policy_dir:
@@ -184,7 +184,7 @@ def main():
             args.probe_wheel=probe.wheel;args.probe_peak_nm=probe.peak_nm
         except ValueError as exc:p.error(str(exc))
     if args.mode=='friction-test':
-        from .friction_test import FrictionTest
+        from .friction_probe import FrictionTest
         if args.profile!=5 or args.baud!=460800 or args.policy_dir:
             p.error('friction-test requires --profile 5 --baud 460800 and no --policy-dir')
         try:
@@ -196,7 +196,7 @@ def main():
         # Whole sequence plus margin for handshake/leg settling; Ctrl+C or double-down still stops.
         args.seconds=args.seconds or args.friction.max_seconds()+20
         print('FRICTION_TEST '+json.dumps(args.friction.snapshot(0),ensure_ascii=False),flush=True)
-    if args.profile==5 and args.baud<230400:p.error('Profile 5 requires at least 230400 baud')
+    if args.profile in (5,7,8,9) and args.baud<230400:p.error('100 Hz requires at least 230400 baud')
     if args.serial:
         channel=Channel.uart(args.serial,args.baud)
         try:serve(channel,args)

@@ -1,1 +1,1 @@
-"""Shared observation contract for future training and Raspberry Pi inference."""
+"""Shared six-motor torque observation contract for training and Raspberry Pi inference."""

@@ -1,0 +1,13 @@
+# Direct dependencies of the reused Conda ma environment, verified on Linux.
+# Install the CPU torch wheel from the official CPU index when recreating an env.
+torch==2.15.0+cpu
+mujoco==3.17.0
+gymnasium==1.4.0
+stable-baselines3==2.9.2
+numpy==2.5.4
+onnx==1.23.2
+onnxruntime==1.31.1
+matplotlib==3.11.2
+tensorboard==2.21.0
+pyserial==3.5
+pillow==13.0.0

@@ -35,5 +35,18 @@
     0,
     0
   ],
-  "joint_coordinate_convention": "dm_cw_m3508_ccw_v2"
+  "joint_coordinate_convention": "dm_cw_m3508_ccw_v2",
+  "heading_rad": 0.0,
+  "wheel_travel_rad": [
+    0.0,
+    0.0
+  ],
+  "previous_hip_target_offset_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "command_velocity_m_s": 0.0,
+  "command_position_m": 0.0
 }

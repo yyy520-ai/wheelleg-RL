@@ -2,7 +2,6 @@
 import math
 import time
 
-from .full_v2 import COMMAND_PAYLOAD
 from .ground_runtime import GroundMonitor
 
 
@@ -17,16 +16,27 @@ GROUND_TRIAL_LIMITS = {
 }
 
 
+def trial_limits(profile, *, continuous=False):
+    limits = dict(GROUND_TRIAL_LIMITS)
+    if profile in (8,9):
+        limits.update(startup_tilt_deg=3., startup_body_rate_rad_s=.15,
+                      running_tilt_deg=20., run_duration_s=30.)
+    if continuous:
+        limits['run_duration_s'] = None
+    return limits
+
+
 class GroundTrialMonitor(GroundMonitor):
     """Keep policy observations intact; cap torque without a WAIT or slow ramp."""
 
-    def __init__(self, runtime):
+    def __init__(self, runtime, *, continuous=False):
         self.trial_started_at = None
         super().__init__(runtime)
+        self.limits = trial_limits(self.profile, continuous=continuous)
 
     def completion_reason(self, at=None):
         at = time.perf_counter() if at is None else at
-        duration = GROUND_TRIAL_LIMITS['run_duration_s']
+        duration = self.limits['run_duration_s']
         if (duration is not None and self.trial_started_at is not None and
                 at - self.trial_started_at >= duration):
             return 'ground_trial_duration_complete'
@@ -38,22 +48,27 @@ class GroundTrialMonitor(GroundMonitor):
     def _trial_limit_reasons(self):
         reasons = []
         if self.full:
-            tilt_limit = GROUND_TRIAL_LIMITS['running_tilt_deg']
+            tilt_limit = self.limits['running_tilt_deg']
             if tilt_limit is not None and max(map(abs, self.full['rpy_rad'][:2])) >= math.radians(tilt_limit):
                 reasons.append('ground_trial_tilt_limit')
-            if max(map(abs, self.full['wheel_velocity_rad_s'])) >= GROUND_TRIAL_LIMITS['wheel_speed_stop_rad_s']:
+            if max(map(abs, self.full['wheel_velocity_rad_s'])) >= self.limits['wheel_speed_stop_rad_s']:
                 reasons.append('ground_trial_wheel_speed_limit')
         return reasons
 
     def _posture_stable(self):
         full = self.full
-        tilt_limit = GROUND_TRIAL_LIMITS['startup_tilt_deg']
+        tilt_limit = self.limits['startup_tilt_deg']
+        body_rate_limit = self.limits.get('startup_body_rate_rad_s')
         # Do not inherit GroundMonitor's implicit ten-degree startup gate when
         # this mode explicitly disables it. Joint/velocity qualification stays.
-        return (all(abs(q - z) <= .15 for q, z in zip(
+        from robot_interface.observation import remote_centered
+        centered = self.profile != 9 or remote_centered(self.full['rc_channels'], self.runtime.spec)
+        return (centered and all(abs(q - z) <= .15 for q, z in zip(
                     full['hip_position_rad'], self.runtime.spec['hip_zero_rad']))
                 and max(map(abs, full['hip_velocity_rad_s'])) <= .5
                 and max(map(abs, full['wheel_velocity_rad_s'])) <= 1.
+                and (body_rate_limit is None or
+                     max(map(abs, full['gyro_body_rad_s'])) <= body_rate_limit)
                 and (tilt_limit is None or
                      max(map(abs, full['rpy_rad'][:2])) <= math.radians(tilt_limit)))
 
@@ -83,13 +98,13 @@ class GroundTrialMonitor(GroundMonitor):
         if self.duration_complete(at):
             return None
         payload = super().prepare(at, queued_ms)
-        if payload is not None and COMMAND_PAYLOAD.unpack(payload)[3] == 2:
+        if payload is not None and self.command_payload.unpack(payload)[3] == 2:
             raw = list(self.last_inference['requested_torque_nm'])
-            values = list(COMMAND_PAYLOAD.unpack(payload))
-            cap = GROUND_TRIAL_LIMITS['wheel_torque_cap_nm']
+            values = list(self.command_payload.unpack(payload))
+            cap = self.limits['wheel_torque_cap_nm']
             values[5:7] = [min(cap, max(-cap, torque)) for torque in values[5:7]]
-            payload = COMMAND_PAYLOAD.pack(*values)
-            limited = list(COMMAND_PAYLOAD.unpack(payload)[5:7])
+            payload = self.command_payload.pack(*values)
+            limited = list(self.command_payload.unpack(payload)[5:7])
             self.last_inference.update(raw_policy_torque_nm=raw,
                                        requested_torque_nm=limited,
                                        limited_wheel_torque_nm=limited)
@@ -97,7 +112,7 @@ class GroundTrialMonitor(GroundMonitor):
         return payload
 
     def begin_send(self, payload):
-        if COMMAND_PAYLOAD.unpack(payload)[3] == 2 and self.trial_started_at is None:
+        if self.command_payload.unpack(payload)[3] == 2 and self.trial_started_at is None:
             # Preparing/discarding a candidate does not consume the trial.
             # A partial write is an attempt and therefore starts this deadline.
             self.trial_started_at = time.perf_counter()
@@ -119,18 +134,19 @@ class GroundTrialMonitor(GroundMonitor):
     def snapshot(self, at=None):
         at = time.perf_counter() if at is None else at
         result = super().snapshot(at)
-        result.update(control_mode='ground_trial', ground_trial_limits=dict(GROUND_TRIAL_LIMITS),
-                      startup_tilt_deg=GROUND_TRIAL_LIMITS['startup_tilt_deg'],
-                      running_tilt_deg=GROUND_TRIAL_LIMITS['running_tilt_deg'],
-                      running_wheel_speed_rad_s=GROUND_TRIAL_LIMITS['wheel_speed_stop_rad_s'],
+        result.update(control_mode='ground_trial', ground_trial_limits=dict(self.limits),
+                      startup_tilt_deg=self.limits['startup_tilt_deg'],
+                      startup_body_rate_rad_s=self.limits.get('startup_body_rate_rad_s'),
+                      running_tilt_deg=self.limits['running_tilt_deg'],
+                      running_wheel_speed_rad_s=self.limits['wheel_speed_stop_rad_s'],
                       speed_control='overspeed_stop_only',
                       trial_started_at=self.trial_started_at,
                       trial_elapsed_s=(None if self.trial_started_at is None else
                                        max(0., at - self.trial_started_at)),
                       ground_trial_duration_complete=self.duration_complete(at),
                       ground_trial_completion_reason=self.completion_reason(at),
-                      wheel_speed_stop_equivalent_m_s=(GROUND_TRIAL_LIMITS['wheel_speed_stop_rad_s'] *
-                                                      GROUND_TRIAL_LIMITS['wheel_radius_m']))
+                      wheel_speed_stop_equivalent_m_s=(self.limits['wheel_speed_stop_rad_s'] *
+                                                      self.limits['wheel_radius_m']))
         if self.duration_complete(at):
             result['policy_ready_for_inference'] = False
             result['upper_run_gates_pass'] = False

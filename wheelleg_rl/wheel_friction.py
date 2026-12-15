@@ -17,7 +17,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-DEFAULT_PARAMS = Path(__file__).with_name("wheel_friction_20261105.json")
+DEFAULT_PARAMS = Path(__file__).resolve().parents[1] / "calibration" / "wheel-friction.json"
 BREAK_SPEED_RAD_S = 0.1
 STICK_SPEED_RAD_S = 0.02
 MODES = ("none", "measured", "random")
@@ -31,6 +31,7 @@ class WheelFriction:
         if mode not in MODES[1:]:
             raise ValueError(f"wheel friction mode must be one of {MODES[1:]}")
         self.model, self.mode = model, mode
+        self.params_path = Path(params_path)
         self.params = json.loads(Path(params_path).read_text(encoding="utf-8"))
         wheels = [self.params["wheels"][n] for n in ("right", "left")]
         self.dofs = np.array([model.jnt_dofadr[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, w["joint"])]
@@ -41,7 +42,7 @@ class WheelFriction:
         self.samples = [np.array(w["breakaway_samples_nm"]) for w in wheels]
         # Default friction constraints are soft (solref 0.02): with the light wheel the
         # "stuck" wheel crept at >10 rad/s under 0.1 N*m. Stiffen them so a stuck wheel
-        # creeps < 0.05 rad/s up to breakaway (checked in check_wheel_friction).
+        # creeps < 0.05 rad/s up to breakaway.
         for dof in self.dofs:
             model.dof_solref[dof] = FRICTION_SOLREF
             model.dof_solimp[dof, :2] = FRICTION_SOLIMP
@@ -86,6 +87,6 @@ class WheelFriction:
         return broke
 
     def describe(self):
-        return {"mode": self.mode, "params": str(DEFAULT_PARAMS.name),
+        return {"mode": self.mode, "params": str(self.params_path.name),
                 "break_speed_rad_s": BREAK_SPEED_RAD_S, "stick_speed_rad_s": STICK_SPEED_RAD_S,
                 "random_scale": RANDOM_SCALE if self.mode == "random" else None}

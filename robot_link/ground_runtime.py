@@ -8,9 +8,9 @@ import math
 import struct
 import time
 
-from robot_interface.observation import gyro_transform_digest
+from robot_interface.observation import LEGS_SCHEMA, TORQUE_SCHEMA, LENGTH_SCHEMA, LEG_SCHEMAS, gyro_transform_digest
 
-from .full_v2 import (COMMAND, COMMAND_PAYLOAD, FULL_STATE, FullMonitor, decode_full, wire_ms)
+from .full_v2 import FullMonitor, wire_ms
 from .protocol_v2 import CONTROL_STATUS, Parser, decode_status, newer
 from .transport import precise_waits
 
@@ -33,7 +33,7 @@ class GroundMonitor(FullMonitor):
         self.hip_enable_seen = False
         self._keep_qualification = False
         self._preserve_full_for_rl_event = False
-        super().__init__(5, 460800, 'run', runtime)
+        super().__init__({LEGS_SCHEMA:7,TORQUE_SCHEMA:8,LENGTH_SCHEMA:9}.get(runtime.spec['observation_schema'],5), 460800, 'run', runtime)
         zero = runtime.spec.get('hip_zero_rad')
         if (not isinstance(zero, (list, tuple)) or len(zero) != 4
                 or not all(math.isfinite(float(x)) for x in zero)):
@@ -208,6 +208,25 @@ class GroundMonitor(FullMonitor):
                 and max(map(abs, full['wheel_velocity_rad_s'])) <= 1.
                 and max(map(abs, full['rpy_rad'][:2])) <= math.radians(10))
 
+    def _preparing_hips(self, reasons):
+        if self.run_started or self.hip_enable_seen:
+            return False
+        allowed = {'hip_output_not_enabled', 'hip_stance_not_ready'}
+        full = self.full
+        if (self.profile in (8,9) and full and full['flags'] & 4
+                and full['hip_control_state'] == 5 and not full['hip_stance_ready']
+                and not full['hip_rl_active'] and not full.get('hip_torque_active',False)):
+            # The MCU's local PD ramp starts at q_ref (up to 1.4 rad).
+            # Preserve OFF qualification while it moves toward zero; this
+            # branch only waits and never permits inference or a RUN command.
+            reference = self.runtime.spec['encoder_calibration']['q_ref_rad']
+            zero = self.runtime.spec['hip_zero_rad']
+            if (max(map(abs, full['hip_velocity_rad_s'])) <= 10.
+                    and all(min(r, z) - .15 <= q <= max(r, z) + .15
+                            for q, r, z in zip(full['hip_position_rad'], reference, zero))):
+                allowed.add('hip_motion_limit')
+        return bool(reasons) and set(reasons) <= allowed
+
     def _observe_startup(self, at):
         if self.run_abort_reason:
             self.phase = 'FAULT'
@@ -222,7 +241,7 @@ class GroundMonitor(FullMonitor):
             self.drop_qualification()
             return
         reasons, _ = self.gates(at)
-        if reasons == ['hip_output_not_enabled'] and not self.hip_enable_seen:
+        if self._preparing_hips(reasons):
             self.last_gate = reasons
             self.stable_since = None
             self.phase = 'WAIT_STABLE'
@@ -263,7 +282,7 @@ class GroundMonitor(FullMonitor):
                     self.drop_qualification()
             if self._later_rl(self.status) and self.full is not None:
                 reasons, _ = self.gates(at, queued_ms)
-                preparing_hips = reasons == ['hip_output_not_enabled'] and not self.hip_enable_seen
+                preparing_hips = self._preparing_hips(reasons)
                 if reasons and not preparing_hips:
                     self.last_gate = reasons
                     self.drop_qualification()
@@ -283,7 +302,7 @@ class GroundMonitor(FullMonitor):
         return payload
 
     def begin_send(self, payload):
-        if COMMAND_PAYLOAD.unpack(payload)[3] == 2:
+        if self.command_payload.unpack(payload)[3] == 2:
             if not self.run_started:
                 self.cycle += 1
                 self.cycle_command_base = self.counts['command_run']
@@ -294,7 +313,7 @@ class GroundMonitor(FullMonitor):
 
     def mark_sent(self, payload, at):
         super().mark_sent(payload, at)
-        if COMMAND_PAYLOAD.unpack(payload)[3] == 2:
+        if self.command_payload.unpack(payload)[3] == 2:
             if self.cycle_first_run_at is None:
                 self.cycle_first_run_at = at
             self.cycle_last_run_at = at
@@ -350,11 +369,13 @@ class GroundMonitor(FullMonitor):
 
 
 def serve_ground(channel, runtime, record, stop_requested=None, check_only=False,
-                 seconds=0, console=print, control_mode='ground'):
+                 seconds=0, console=print, control_mode='ground', continuous=False, leg_motion_program=None,
+                 leg_motion_remote=None):
     """Run the selected lifecycle; ``seconds`` applies only to check-only.
 
     Ground mode may rearm after normal OFF. Airborne and ground_trial modes
-    permit one bounded trial; only airborne waits for a measured tilt trigger.
+    permit one trial; ``continuous`` removes only the ground-trial duration limit.
+    Only airborne waits for a measured tilt trigger.
 
     ``record(kind, dict)`` may raise.  Such a failure terminates control, but STOP
     writing/observation and serial closing never depend on logging succeeding.
@@ -365,6 +386,17 @@ def serve_ground(channel, runtime, record, stop_requested=None, check_only=False
         raise ValueError('seconds is a nonnegative check-only limit')
     if control_mode not in ('ground', 'airborne', 'ground_trial'):
         raise ValueError('Unknown control_mode; expected ground, airborne or ground_trial')
+    if continuous and (control_mode != 'ground_trial' or check_only):
+        raise ValueError('continuous requires an active ground_trial run')
+    from robot_interface.leg_motion import validate_program, MotionRemote
+    leg_motion_program=validate_program(leg_motion_program,runtime.spec)
+    remote=MotionRemote(runtime.spec,leg_motion_remote) if leg_motion_remote is not None else None
+    if remote is not None and leg_motion_program['mode']!='off':
+        raise ValueError('Remote and automatic leg motion cannot be combined')
+    if (remote is not None or leg_motion_program['mode'] != 'off') and (check_only or control_mode != 'ground_trial'):
+        raise ValueError('Leg motion requires an active ground_trial run')
+    if control_mode=='airborne' and runtime.spec['observation_schema'] in LEG_SCHEMAS:
+        raise ValueError('Profile 7 does not support wheel-only airborne tests')
     single_trial = control_mode in ('airborne', 'ground_trial')
     airborne_limits = None
     ground_trial_limits = None
@@ -373,11 +405,13 @@ def serve_ground(channel, runtime, record, stop_requested=None, check_only=False
         monitor = AirborneMonitor(runtime)
         airborne_limits = dict(AIRBORNE_LIMITS)
     elif control_mode == 'ground_trial':
-        from .ground_trial import GROUND_TRIAL_LIMITS, GroundTrialMonitor
-        monitor = GroundTrialMonitor(runtime)
-        ground_trial_limits = dict(GROUND_TRIAL_LIMITS)
+        from .ground_trial import GroundTrialMonitor
+        monitor = GroundTrialMonitor(runtime, continuous=continuous)
+        ground_trial_limits = dict(monitor.limits)
     else:
         monitor = GroundMonitor(runtime)
+    monitor.leg_motion_program=leg_motion_program
+    monitor.motion_remote=remote
     parser = Parser()
     start = time.perf_counter()
     next_snapshot = next_console = tx_free = start
@@ -410,13 +444,15 @@ def serve_ground(channel, runtime, record, stop_requested=None, check_only=False
         tx_free = max(tx_free, began) + wire_ms(len(raw), 460800) / 1000
 
     def command_record(frame, payload):
-        ref, stamp, ttl, mode, _, right, left, epoch, zero = COMMAND_PAYLOAD.unpack(payload)
+        ref, stamp, ttl, mode, _, right, left, epoch, zero = monitor.command_payload.unpack(payload)[:9]
         result = {'session': frame.session, 'sequence': frame.sequence, 'cycle': monitor.cycle,
                 'mode': mode, 'reference_sequence': ref, 'reference_sample_us': stamp,
                 'mode_epoch': epoch, 'zero_epoch': zero, 'ttl_ms': ttl,
                 'wheel_torque_nm': [right, left],
                 'infer_ms': (monitor.last_inference or {}).get('compute_ms') if mode == 2 else None,
                 'accepted_by_mcu': None, 'executed_by_motor': None}
+        if monitor.profile in (7,8,9):
+            result['hip_torque_nm' if monitor.profile==8 else 'hip_target_rad']=list(monitor.command_payload.unpack(payload)[9:13])
         if control_mode == 'airborne':
             result.update(raw_policy_torque_nm=(monitor.last_inference or {}).get('raw_policy_torque_nm')
                           if mode == 2 else None,
@@ -439,7 +475,7 @@ def serve_ground(channel, runtime, record, stop_requested=None, check_only=False
         error = None
         if decoded is None:
             try:
-                decoded = decode_full(frame.payload)
+                decoded = monitor.decode_state(frame.payload)
             except (ValueError, struct.error) as exc:
                 error = str(exc)
         # Host complete-frame handling time, not UART arrival or MCU sample time.
@@ -461,7 +497,7 @@ def serve_ground(channel, runtime, record, stop_requested=None, check_only=False
             # The parser has no byte offsets; retain diagnostics but never use
             # any otherwise-valid frame from a batch containing a parser error.
             for frame in frames:
-                if frame.kind == FULL_STATE:
+                if frame.kind == monitor.state_kind:
                     record_full(frame, time.perf_counter_ns() // 1000, 'parser_batch_discarded')
             return
         for frame in frames:
@@ -471,7 +507,7 @@ def serve_ground(channel, runtime, record, stop_requested=None, check_only=False
                 send(reply)
             if not monitor.stopping and monitor.needs_stop:
                 stop_attempted_for_activity = False
-            if frame.kind == FULL_STATE:
+            if frame.kind == monitor.state_kind:
                 accepted = monitor.counts['full'] != old_full
                 outcome = ('accepted' if accepted else
                            'invalid' if monitor.counts['invalid'] != old_invalid else 'rejected')
@@ -489,8 +525,8 @@ def serve_ground(channel, runtime, record, stop_requested=None, check_only=False
             result['error'] = 'session_unknown'
             return result
         try:
-            payload = COMMAND_PAYLOAD.pack(0, 0, 0, 0, 0, 0., 0., 0, 0)
-            frame = monitor.reply(COMMAND, payload)
+            payload = monitor.stop_payload()
+            frame = monitor.reply(monitor.command_kind, payload)
             sent_at = time.perf_counter()
             send(frame)
             # Mark the actual write before *any* fallible logging operation.
@@ -514,7 +550,7 @@ def serve_ground(channel, runtime, record, stop_requested=None, check_only=False
 
     try:
         with precise_waits():
-            emit('start', {'profile': 5, 'baud': 460800, 'check_only': check_only,
+            emit('start', {'profile': monitor.profile, 'baud': 460800, 'check_only': check_only,
                            'control_mode': control_mode, 'airborne_limits': airborne_limits,
                            'ground_trial_limits': ground_trial_limits,
                            'seconds': seconds, 'source': 'policy', 'phase': monitor.phase,
@@ -524,16 +560,20 @@ def serve_ground(channel, runtime, record, stop_requested=None, check_only=False
                                'gyro_body_rad_s_frame': 'base_link',
                                'gyro_preprocessing': runtime.spec['gyro_preprocessing'],
                                'gyro_transform_sha256': gyro_transform_digest(runtime.spec),
+                               'history_frames': runtime.spec.get('history_frames',1),
+                               'velocity_command': runtime.spec.get('velocity_command'),
+                               'yaw_command': runtime.spec.get('yaw_command'),
+                               'hip_pd': runtime.spec.get('hip_pd'),
                                'wheel_order': ['right', 'left'],
                                'wheel_velocity_unit': 'rad/s',
                                'wheel_velocity_rpm_scale': 60 / (2 * math.pi),
                                'wheel_target_velocity_rad_s': None,
                                'wheel_target_velocity_reason': 'policy commands torque, not velocity',
                                'hip_order': ['right_rear', 'right_front', 'left_front', 'left_rear'],
-                               'hip_final_target_position_rad': list(runtime.spec['hip_zero_rad']),
+                               'hip_final_target_position_rad': (None if monitor.profile in (7,8,9) else list(runtime.spec['hip_zero_rad'])),
                                'hip_ramp_target_position_rad': None,
                                'hip_target_velocity_rad_s': None,
-                               'hip_target_reason': 'MCU internal ramp targets are not on the wire',
+                               'hip_target_reason': ('profile 8 reports requested/submitted torque Nm, RUN PD disabled' if monitor.profile==8 else 'profile 7 reports requested and slewed PD targets' if monitor.profile in (7,9) else 'MCU internal ramp targets are not on the wire'),
                                'previous_wheel_torque_nm_meaning':
                                    'MCU command history, not measured torque or per-command acknowledgement',
                                'full_processing_accepted_meaning':
@@ -582,10 +622,19 @@ def serve_ground(channel, runtime, record, stop_requested=None, check_only=False
                                 first = not monitor.run_started
                                 monitor.begin_send(payload)
                                 stop_attempted_for_activity = False
-                                frame = monitor.reply(COMMAND, payload)
+                                frame = monitor.reply(monitor.command_kind, payload)
                                 send(frame)
                                 monitor.mark_sent(payload, time.perf_counter())
                                 emit('command_sent', command_record(frame, payload))
+                                motion_event=(monitor.last_inference or {}).get('leg_motion_remote',{}).get('event')
+                                if motion_event:
+                                    emit('motion_remote_event',{'event':motion_event,'cycle':monitor.cycle})
+                                    if console is not None:
+                                        label={'start_heave':'同步升降开始','start_sway':'左右交替开始',
+                                            'cancel_gesture':'拨轮取消，平滑停止','cancel_drive':'推杆取消，平滑停止',
+                                            'complete':'动作完成','stopped':'动作已停止',
+                                            'rejected_not_settled':'暂未满足静止启动条件，请回中后重拨'}[motion_event]
+                                        console('动作遥控：'+label)
                                 if first:
                                     emit('cycle_started', {'cycle': monitor.cycle,
                                                           'reason': 'fresh_OFF_then_RL_and_stable'})

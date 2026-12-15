@@ -3,3 +3,5 @@ gymnasium[classic-control,mujoco]
 stable-baselines3[extra]
 onnx
 onnxruntime
+pyserial
+pillow

@@ -1,6 +1,0 @@
-{
-  "source_run": "E:\\RL\\outputs\\wheelleg-ppo\\20261101-motor-directions-v2",
-  "observation_schema": "wheelleg_balance_motor_directions_v2",
-  "action_schema": "wheel_joint_normalized_torque_v1",
-  "hardware_tested": false
-}

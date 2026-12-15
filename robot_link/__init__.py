@@ -1,1 +1,1 @@
-"""Wheel-leg binary link v1. All included endpoints are communication tests only."""
+"""Wheel-leg profile 9 leg-length/PD control and shared binary transport."""

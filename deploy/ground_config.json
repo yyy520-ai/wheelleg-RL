@@ -1,0 +1,18 @@
+{
+  "schema": "wheelleg_ground_v1",
+  "release": "pd-leg-dance-history",
+  "control_mode": "ground_trial",
+  "serial": "/dev/ttyUSB0",
+  "baud": 460800,
+  "profile": 9,
+  "policy": {
+    "directory": "policy",
+    "onnx_sha256": "2c52794b91cb906f3f4b62b783cf1901e5a05d7055b36ca90e672fc5ff695d5f",
+    "spec_sha256": "0ab6418a6d7c5c4e6a40aa3033dc4cd91d69f01efc1ba5414cb60dff32508c1a"
+  },
+  "logging": {
+    "directory": "logs-length",
+    "max_bytes": 20971520,
+    "backups": 4
+  }
+}
