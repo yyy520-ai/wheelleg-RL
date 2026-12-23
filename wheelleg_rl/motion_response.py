@@ -2,6 +2,14 @@
 import numpy as np
 
 
+IDLE_SECONDS = .2
+
+
+def idle_speed_ratio(samples):
+    """A ratio at most one meets both pre-start speed limits."""
+    return max(float(np.sqrt(np.mean(samples**2)))/.015, abs(float(np.mean(samples)))/.01)
+
+
 def response_events(raw, filtered, body_speed, yaw, dt):
     """Latency includes a 100 ms dwell. Eligible misses cost two seconds.
 
@@ -11,7 +19,7 @@ def response_events(raw, filtered, body_speed, yaw, dt):
     """
     raw, filtered, speed, yaw = map(np.asarray, (raw, filtered, body_speed, yaw))
     active = np.abs(raw) >= .02
-    dwell, idle = max(1, round(.1/dt)), max(1, round(.2/dt))
+    dwell, idle = max(1, round(.1/dt)), max(1, round(IDLE_SECONDS/dt))
     events = []
     for index in np.flatnonzero(active[1:] != active[:-1])+1:
         kind = 'start' if active[index] else 'stop'
@@ -20,8 +28,7 @@ def response_events(raw, filtered, body_speed, yaw, dt):
         if np.max(np.abs(yaw[max(0,index-idle):end]), initial=0.) > .05:
             continue  # Straight-line response has a separate test from turning.
         prior = speed[max(0,index-idle):index]
-        stationary = (index >= idle and np.sqrt(np.mean(prior**2)) <= .015
-                      and abs(np.mean(prior)) <= .01)
+        stationary = index >= idle and idle_speed_ratio(prior) <= 1.
         exclusion = None
         if kind == 'start':
             target = float(np.max(np.abs(raw[index:end])))
@@ -67,7 +74,7 @@ def response_summary(events):
     return result
 
 
-def response_guard(reports, baseline):
+def response_guard(reports, baseline, *, check_starts=False):
     """Keep paired baseline survival, stand and stop quality before faster starts."""
     failures = []
     for name, report in reports.items():
@@ -80,6 +87,13 @@ def response_guard(reports, baseline):
             if report['mean_rms_tracking_speed_error_m_s'] > max(.015,old['mean_rms_tracking_speed_error_m_s']+.001):
                 failures.append(name+':standing_speed_rms')
         if name.startswith('response_'):
+            if check_starts:
+                for metric in ('start_eligibility_rate','start_response_rate','start_success_rate'):
+                    if (report[metric] or 0.) < min(.8 if metric != 'start_success_rate' else 1.,
+                                                  old[metric] or 0.):
+                        failures.append(name+':'+metric)
+                if (report['p95_start_latency_s'] or 2.) > max(.4,(old['p95_start_latency_s'] or 2.)+.03):
+                    failures.append(name+':p95_start_latency_s')
             for kind in ('start','stop'):
                 if report[kind+'_events'] < old[kind+'_events']:
                     failures.append(name+':'+kind+'_events')

@@ -1,0 +1,46 @@
+{
+  "schema": "wheelleg_trial_report_v1",
+  "source_log": "field-test-20261222/ground.jsonl",
+  "trial": "drive",
+  "scope": "Controller log statistics; encoder odometry and inverse-IK lengths are estimates",
+  "command_execution_verified": false,
+  "release": "pd-arc-left-refined",
+  "policy_hashes": {
+    "policy.onnx": "f7e8c7371a3c11d3c5a2c26317a29060acc2eedd054e4d69870313572170397f",
+    "policy_spec.json": "8d1310283d5561fba4d3d33521b3f38a24071f91992e6790c9f2addf8925fdb2"
+  },
+  "operator_contact": "unknown",
+  "measured_max_drift_m": null,
+  "recording_complete": true,
+  "exit_reason": "stop_requested",
+  "fault": false,
+  "outputs_disabled_observed": true,
+  "commands": 7928,
+  "control_samples": 7928,
+  "cycles": [
+    {
+      "session": 2556729765,
+      "cycle": 1,
+      "commands": 7928,
+      "sample_span_s": 79.270466,
+      "send_rate_hz": 99.99941213919443,
+      "p95_send_interval_ms": 11.791199999999998,
+      "max_send_interval_ms": 13.383
+    }
+  ],
+  "pitch_rms_deg": 2.2582853902826985,
+  "max_abs_pitch_deg": 6.415061798203601,
+  "max_abs_roll_deg": 1.7890778732434547,
+  "estimated_max_displacement_m": 0.16712396657499987,
+  "estimated_max_path_error_m": 0.09087328349537231,
+  "inference_p50_ms": 2.186894000033135,
+  "inference_p95_ms": 2.227914299976419,
+  "estimated_leg_command_rmse_mm": 0.9260602599299492,
+  "motion_metrics": {},
+  "motion_events": [],
+  "sequence_complete_observed": false,
+  "warnings": [
+    "Human support/contact was not recorded",
+    "Physical drift was not measured; encoder odometry is an estimate"
+  ]
+}

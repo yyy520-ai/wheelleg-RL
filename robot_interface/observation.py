@@ -18,11 +18,20 @@ LEG_SCHEMAS = (LEGS_SCHEMA, TORQUE_SCHEMA, LENGTH_SCHEMA)
 HEADING_SCHEMAS = (HEADING_SCHEMA, *LEG_SCHEMAS)
 GYRO_SCHEMAS = (BODY_GYRO_SCHEMA, *HEADING_SCHEMAS)
 MOTOR_SCHEMAS = (CW_SCHEMA, *GYRO_SCHEMAS)
+TURN_RECOVERY_SECONDS = 8.
+TURN_RECOVERY_FIELD = "recent_turn_weight"
+ARC_RECOVERY_CONTRACT = {'decay_seconds': TURN_RECOVERY_SECONDS, 'activation': 'arc'}
+PROTECTED_ARC_RECOVERY_CONTRACT = {**ARC_RECOVERY_CONTRACT, 'activation': 'arc_except_forward_right'}
+ARC_RECOVERY_CONTRACTS = (ARC_RECOVERY_CONTRACT, PROTECTED_ARC_RECOVERY_CONTRACT)
+
+
+def length_frame_width(spec):
+    return (33 if spec.get('leg_motion') else 29) + int('turn_recovery' in spec)
 
 
 def observation_size(spec):
     if spec["observation_schema"] == LENGTH_SCHEMA:
-        return (33 if spec.get('leg_motion') else 29) * int(spec["history_frames"])
+        return length_frame_width(spec) * int(spec["history_frames"])
     return {HEADING_SCHEMA: 21, LEGS_SCHEMA: 25, TORQUE_SCHEMA: 25}.get(spec["observation_schema"], 18)
 
 
@@ -71,7 +80,7 @@ def load_spec(path):
     n = observation_size(spec)
     if spec["observation_schema"] == LENGTH_SCHEMA:
         validate_length_spec(spec)
-        n = 33 if spec.get('leg_motion') else 29
+        n = length_frame_width(spec)
     if len(spec["observation_scale"]) != n or len(spec["hip_zero_rad"]) != 4:
         raise ValueError(f"Expected {n} observation scales and 4 hip zero references")
     validate_gyro_preprocessing(spec)
@@ -121,6 +130,7 @@ class HeadingTracker:
         self.command_xy = np.zeros(2)
         self.odometry_xy = np.zeros(2)
         self.command_velocity = self.command_yaw_rate = 0.0
+        self.recent_turn_weight = 0.
         self.motion_elapsed_s = 0.
         self.motion_origin_s = 0.
         self.motion_cancelled_at_s = None
@@ -157,6 +167,17 @@ class HeadingTracker:
             self.command_yaw_rate += float(np.clip(w-self.command_yaw_rate,
                 -self.spec['yaw_command']['acceleration_rad_s2']*dt,
                 self.spec['yaw_command']['acceleration_rad_s2']*dt))
+            if 'turn_recovery' in self.spec:
+                # Fast entry on a genuine turn, then a continuous decay after release.
+                activity = min(1., 2.*abs(self.command_yaw_rate)/self.spec['yaw_command']['max_rad_s'])
+                recovery = self.spec['turn_recovery']
+                if recovery in ARC_RECOVERY_CONTRACTS:
+                    activity = min(activity, 2.*abs(self.command_velocity)/self.spec['velocity_command']['max_m_s'])
+                if (recovery == PROTECTED_ARC_RECOVERY_CONTRACT and
+                        self.command_velocity > 0. and self.command_yaw_rate < 0.):
+                    activity = 0.
+                    self.recent_turn_weight = 0.
+                self.recent_turn_weight = max(activity, self.recent_turn_weight-dt/TURN_RECOVERY_SECONDS)
             midpoint = self.command_heading + .5*self.command_yaw_rate*dt
             self.command_xy += self.command_velocity*dt*np.array([np.cos(midpoint),np.sin(midpoint)])
             self.command_heading += self.command_yaw_rate*dt
@@ -175,6 +196,8 @@ class HeadingTracker:
                           command_heading_rad=self.command_heading, command_xy_m=self.command_xy.tolist(),
                           odometry_xy_m=self.odometry_xy.tolist(),
                           odometry_path_error_body_m=[float(c*error[0]+s*error[1]),float(-s*error[0]+c*error[1])])
+            if 'turn_recovery' in self.spec:
+                result[TURN_RECOVERY_FIELD] = self.recent_turn_weight
             if self.spec.get('leg_motion'):
                 from .leg_motion import reference, CONTRACT, _smooth
                 if state.get('leg_motion_restart',False):
@@ -254,6 +277,11 @@ def build_observation(state, spec, history=None):
         if spec.get('leg_motion'):
             values = np.r_[values, vector(state['leg_reference_offset_m'],2,'leg_reference_offset_m'),
                            vector(state['leg_reference_velocity_m_s'],2,'leg_reference_velocity_m_s')]
+        if 'turn_recovery' in spec:
+            weight = vector([state[TURN_RECOVERY_FIELD]], 1, TURN_RECOVERY_FIELD)
+            if not 0 <= weight[0] <= 1:
+                raise ValueError('Recent turn weight must be in [0,1]')
+            values = np.r_[values, weight]
     scales = vector(spec["observation_scale"], len(values), "observation_scale")
     if not np.all(scales > 0):
         raise ValueError("Observation scales must be positive")
@@ -351,7 +379,7 @@ class ObservationHistory:
 
 def validate_length_spec(spec):
     from .leg_geometry import validate_geometry
-    from .leg_motion import motion_action_schema, validate_contract
+    from .leg_motion import is_visible, motion_action_schema, validate_contract
     if (type(spec.get('history_frames')) is not int or not 5 <= spec['history_frames'] <= 10 or
             spec.get('history_order') != 'oldest_to_newest_repeat_first' or
             spec.get('hardware_profile') != 9 or
@@ -361,6 +389,12 @@ def validate_length_spec(spec):
         raise ValueError('Length/history/PD contract mismatch')
     if spec.get('leg_motion'):
         validate_contract(spec)
+    if 'turn_recovery' in spec and (
+            not is_visible(spec) or spec['turn_recovery'] not in (
+                {'decay_seconds': TURN_RECOVERY_SECONDS}, *ARC_RECOVERY_CONTRACTS)
+            or spec['observation_fields'][33:] != [TURN_RECOVERY_FIELD]
+            or spec['observation_scale'][33:] != [1.]):
+        raise ValueError('Turn recovery observation contract mismatch')
     v = spec.get('velocity_command', {})
     if (v.get('semantics') != 'forward_speed_hold_position_at_zero' or
             type(v.get('rc_channel')) is not int or not 0 <= v['rc_channel'] < 5 or

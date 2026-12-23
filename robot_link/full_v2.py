@@ -1,8 +1,6 @@
-"""Full observations, TEST_ONLY and gated profile-5 wheel RUN commands.
+"""Decode full state feedback and prepare gated commands over UART protocol v2.
 
-Profile 3 matches current firmware (source TTL <=30 ms). Profile 4 is an
-explicit opt-in proposal: admission age <30 ms, expiry source+60 ms.
-Profile 5 is the faster 100 Hz contract, retaining source TTL <=30 ms.
+Profile 9 carries wheel torque, hip position targets and remote input.
 The MCU's clock is authoritative. Host age calculations are lower bounds.
 """
 import json
@@ -134,10 +132,10 @@ class FullMonitor(Monitor):
         if mode=='run':
             from robot_interface.observation import GYRO_SCHEMAS, LEGS_SCHEMA, TORQUE_SCHEMA, LENGTH_SCHEMA, validate_gyro_preprocessing
             if profile not in (5,7,8,9) or baud!=460800 or runtime is None:
-                raise ValueError('RUN requires profile 5/7/8, 460800 baud and a trained policy')
+                raise ValueError('RUN requires profile 5/7/8/9, 460800 baud and a trained policy')
             expected_profile = {LEGS_SCHEMA:7, TORQUE_SCHEMA:8, LENGTH_SCHEMA:9}.get(runtime.spec['observation_schema'], 5)
             if expected_profile != profile:
-                raise ValueError('V5/profile7, V6/profile8, length-history/profile9, wheels/profile5 required')
+                raise ValueError(f'Policy requires profile {expected_profile}, received {profile}')
             if profile in (7,8,9):
                 from robot_interface.policy_runtime import validate_legs_hardware
                 validate_legs_hardware(runtime.spec)
@@ -166,8 +164,6 @@ class FullMonitor(Monitor):
         from robot_interface.observation import HeadingTracker, ObservationHistory
         self.history=ObservationHistory(runtime.spec if runtime else {})
         self.heading=HeadingTracker(runtime.spec if runtime is not None else None)
-        self.leg_motion_program = {'mode':'off'}
-        self.motion_remote = None
         super().__init__()
         self.counts.update(full=0,command_test=0,command_stop=0,command_run=0,
                            run_write_attempts=0,inferences=0,superseded=0)
@@ -307,8 +303,6 @@ class FullMonitor(Monitor):
             if not self.run_started:
                 self.heading.reset()
                 self.history.reset()
-                if self.motion_remote is not None:
-                    self.motion_remote.reset()
             try:
                 state=policy_state(self.full,self.full_frame)
                 if self.profile in (7,9):
@@ -323,19 +317,8 @@ class FullMonitor(Monitor):
                     state['command_velocity_m_s'] = remote_velocity(self.full['rc_channels'], self.runtime.spec)
                     state['command_yaw_rate_rad_s'] = remote_yaw_rate(self.full['rc_channels'], self.runtime.spec)
                     if self.runtime.spec.get('leg_motion'):
-                        state['leg_motion_program'] = self.leg_motion_program
+                        state['leg_motion_program'] = {'mode': 'off'}
                         state['leg_motion_cancel'] = bool(state['command_velocity_m_s'] or state['command_yaw_rate_rad_s'])
-                        if self.motion_remote is not None:
-                            drive_active=bool(state['leg_motion_cancel'] or
-                                abs(self.heading.command_velocity)>1e-6 or abs(self.heading.command_yaw_rate)>1e-6)
-                            selection=self.motion_remote.update(self.full_frame.timestamp_us,
-                                self.full['rc_channels'],drive_active=drive_active,
-                                can_start=max(map(abs,self.full['wheel_velocity_rad_s']))<=1. and
-                                          max(map(abs,self.full['rpy_rad'][:2]))<=math.radians(5.))
-                            state.update(leg_motion_program=selection['program'],
-                                leg_motion_restart=selection['restart'],
-                                leg_motion_cancel=bool(selection['cancel'] or state['leg_motion_cancel']),
-                                leg_motion_remote=selection)
                 state=self.heading(state)
                 action,t=self.runtime.infer(build_observation(state,self.runtime.spec,self.history))
                 torque=[float(x) for x in t]
@@ -376,8 +359,6 @@ class FullMonitor(Monitor):
                     leg_motion_program_elapsed_s=state['leg_motion_program_elapsed_s'],
                     leg_motion_cancelled=state['leg_motion_cancelled'],
                     estimated_leg_length_m=measured_lengths(self.full['hip_position_rad'],self.runtime.spec).tolist())
-                if self.motion_remote is not None:
-                    computation['leg_motion_remote']=state['leg_motion_remote']
         if self.profile==8:computation['requested_hip_torque_nm']=hips
         if self.probe is not None:
             self.last_probe_command={**computation,'source':'wheel_probe',

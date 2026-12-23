@@ -12,13 +12,13 @@ import numpy as np
 import json
 
 from .wheel_backlash import WheelBacklash
+from .motion_response import IDLE_SECONDS, idle_speed_ratio
+from .run_config import PROJECT, DEFAULT_MODEL
 from .wheel_friction import MODES as FRICTION_MODES, WheelFriction
 from robot_interface.observation import (GYRO_SCHEMAS, HEADING_SCHEMAS, LEGS_SCHEMA, TORQUE_SCHEMA, LENGTH_SCHEMA, ObservationHistory, LEG_SCHEMAS, MOTOR_SCHEMAS, HeadingTracker,
                                          action_size, action_to_command, action_to_torque, build_observation,
                                          load_spec, observation_size, state_from_mujoco)
 
-PROJECT = Path(__file__).resolve().parents[1]
-DEFAULT_MODEL = PROJECT / "模型" / "local_mveopfa7_g1s23n_mjcf_stl" / "robot.ground-scene.xml"
 DEFAULT_SPEC = PROJECT / "robot_interface" / "policy_spec_v9_drive.json"
 DELAY_PARAMS = Path(__file__).with_name("control_delay_20261106.json")
 DELAY_MODES = ("none", "measured")
@@ -53,8 +53,49 @@ class WheelLegBalanceEnv(gym.Env):
                  training_brake_probability=0., parking_velocity_gain=0.,
                  parking_return_speed_m_s=.03, parking_hold_reward_weight=0., parking_outward_penalty=0.,
                  training_motion_probability=0., motion_tracking_weight=4., motion_roll_weight=1.,
-                 replay_mode=False):
+                 training_task_mix=None, yaw_response_reward_weight=0., lateral_velocity_penalty=0.,
+                 startup_speed_penalty=0., braking_speed_penalty=0., turn_path_penalty=0.,
+                 replay_mode=False, training_turns=False, turn_preview_penalty=0.,
+                 turn_settle_penalty=0., turn_margin_penalty=0., wheel_stop_rad_s=None,
+                 settle_window_penalty=0., restart_training=False, dwell_training=False):
         super().__init__()
+        self.training_turns = training_turns
+        self.restart_training = restart_training
+        self.dwell_training = dwell_training
+        if dwell_training and not (restart_training and settle_window_penalty):
+            raise ValueError('Dwell training requires restart training and a settling window')
+        if training_turns and (not command_max_m_s or not command_max_yaw_rad_s or
+                               training_task_mix or episode_seconds < 30.):
+            raise ValueError('Turn curriculum needs both command ranges, 30 s and no other task mix')
+        if not np.isfinite(turn_preview_penalty) or turn_preview_penalty < 0:
+            raise ValueError('Invalid turn preview penalty')
+        self.turn_preview_penalty = turn_preview_penalty
+        if not np.isfinite(turn_settle_penalty) or turn_settle_penalty < 0:
+            raise ValueError('Invalid turn settling penalty')
+        self.turn_settle_penalty = turn_settle_penalty
+        if not np.isfinite(turn_margin_penalty) or turn_margin_penalty < 0:
+            raise ValueError('Invalid turn margin penalty')
+        if wheel_stop_rad_s is not None and not 0 < wheel_stop_rad_s <= 100.:
+            raise ValueError('Invalid wheel stop threshold')
+        self.turn_margin_penalty = turn_margin_penalty
+        self.wheel_stop_rad_s = wheel_stop_rad_s
+        self.training_task_mix = dict(training_task_mix or {})
+        if self.training_task_mix:
+            probabilities = np.asarray(list(self.training_task_mix.values()), float)
+            if (set(self.training_task_mix) != {'stand','pulse','brake','mixed','motion'} or
+                    not np.isfinite(probabilities).all() or (probabilities < 0).any() or
+                    not np.isclose(probabilities.sum(), 1., rtol=0, atol=1e-10)):
+                raise ValueError('Task mix must contain stand/pulse/brake/mixed/motion probabilities summing to one')
+        if not all(np.isfinite(x) and x >= 0 for x in (yaw_response_reward_weight,lateral_velocity_penalty)):
+            raise ValueError('Yaw response and lateral velocity weights must be finite and nonnegative')
+        self.yaw_response_reward_weight = float(yaw_response_reward_weight)
+        self.lateral_velocity_penalty = float(lateral_velocity_penalty)
+        if not all(np.isfinite(x) and x >= 0 for x in
+                   (startup_speed_penalty, braking_speed_penalty, turn_path_penalty)):
+            raise ValueError('Start, brake and turn penalties must be finite and nonnegative')
+        self.startup_speed_penalty = float(startup_speed_penalty)
+        self.braking_speed_penalty = float(braking_speed_penalty)
+        self.turn_path_penalty = float(turn_path_penalty)
         if (not np.isfinite([training_motion_probability,motion_tracking_weight,motion_roll_weight]).all() or
                 not 0 <= training_motion_probability <= 1 or min(motion_tracking_weight,motion_roll_weight) < 0):
             raise ValueError('Invalid motion training probability/reward weights')
@@ -141,6 +182,10 @@ class WheelLegBalanceEnv(gym.Env):
             raise ValueError('MJCF and policy use different joint coordinate conventions')
         self.data = mujoco.MjData(self.model)
         self.dt = 1 / self.policy_spec["proposed_policy_rate_hz"]
+        if not np.isfinite(settle_window_penalty) or settle_window_penalty < 0:
+            raise ValueError('Invalid stationary window penalty')
+        self.settle_window_penalty = settle_window_penalty
+        self.idle_speeds = np.zeros(max(1,round(IDLE_SECONDS/self.dt)))
         self.frame_skip = round(self.dt / self.model.opt.timestep)
         if not np.isclose(self.frame_skip*self.model.opt.timestep, self.dt):
             raise ValueError("Policy period must be a multiple of physics timestep")
@@ -193,6 +238,9 @@ class WheelLegBalanceEnv(gym.Env):
         if not np.isfinite(command_max_yaw_rad_s) or not 0 <= command_max_yaw_rad_s <= self.policy_spec.get('yaw_command',{}).get('max_rad_s',0.):
             raise ValueError('Training yaw command exceeds spec')
         self.command_max_yaw_rad_s = float(command_max_yaw_rad_s)
+        if self.training_task_mix and (not self.length_control or not self.policy_spec.get('leg_motion') or
+                self.command_max_m_s < .06 or self.command_max_yaw_rad_s < .1):
+            raise ValueError('Task mix requires leg motion, velocity and yaw commands')
         self.curriculum_stage = 'mixed'
         self.command_velocity = 0.
         self.command_yaw_rate = 0.
@@ -246,6 +294,7 @@ class WheelLegBalanceEnv(gym.Env):
         self.renderer = None
         self.camera_distance = .8
         self.camera_fixed_height = False
+        self.camera_height_offset = 0.
         self.start_xy = np.zeros(2)
         self._wall = 0
         self._finished = False
@@ -409,16 +458,28 @@ class WheelLegBalanceEnv(gym.Env):
         lo, hi = self.wheel_backlash_deg
         gap = self.np_random.uniform(lo, hi, 2) if hi > lo else np.full(2, lo)
         self.backlash.reset(np.deg2rad(gap), self.np_random)
-        self.episode_stand=(self.training_stand_probability > 0 and
+        explicit_task = (self.command_schedule or self.yaw_schedule or self.fixed_command is not None or
+                         self.fixed_yaw_command is not None or 'leg_motion' in options)
+        self.episode_task = (str(self.np_random.choice(list(self.training_task_mix),
+            p=list(self.training_task_mix.values()))) if self.training_task_mix and not explicit_task else None)
+        if self.training_turns and not explicit_task:
+            self._schedule_turn()
+            self.next_command_step = self.max_steps+1
+        if self.episode_task is not None:
+            self.episode_stand = self.episode_task == 'stand'
+            self.episode_pulse = self.episode_task == 'pulse'
+            self.episode_brake = self.episode_task == 'brake'
+        else:
+            self.episode_stand=(self.training_stand_probability > 0 and
                             self.np_random.random() < self.training_stand_probability)
-        self.episode_pulse = (not self.episode_stand and self.training_pulse_probability > 0 and
-            not self.command_schedule and not self.yaw_schedule and
-            self.fixed_command is None and self.fixed_yaw_command is None and
-            self.np_random.random() < self.training_pulse_probability)
-        self.episode_brake = (not self.episode_stand and not self.episode_pulse and
-            self.training_brake_probability > 0 and not self.command_schedule and not self.yaw_schedule and
-            self.fixed_command is None and self.fixed_yaw_command is None and
-            self.np_random.random() < self.training_brake_probability)
+            self.episode_pulse = (not self.episode_stand and self.training_pulse_probability > 0 and
+                not self.command_schedule and not self.yaw_schedule and
+                self.fixed_command is None and self.fixed_yaw_command is None and
+                self.np_random.random() < self.training_pulse_probability)
+            self.episode_brake = (not self.episode_stand and not self.episode_pulse and
+                self.training_brake_probability > 0 and not self.command_schedule and not self.yaw_schedule and
+                self.fixed_command is None and self.fixed_yaw_command is None and
+                self.np_random.random() < self.training_brake_probability)
         self.motion_program = {'mode':'off'}
         self.motion_episode = self.motion_driving = False
         self.motion_cancel_at_s = options.get('motion_cancel_at_s')
@@ -428,9 +489,10 @@ class WheelLegBalanceEnv(gym.Env):
             from robot_interface.leg_motion import validate_program
             if 'leg_motion' in options:
                 self.motion_program = validate_program(options['leg_motion'], self.policy_spec)
-            elif (self.training_motion_probability and not self.command_schedule and not self.yaw_schedule and
+            elif (self.episode_task == 'motion' or
+                  (self.episode_task is None and self.training_motion_probability and not self.command_schedule and not self.yaw_schedule and
                   self.fixed_command is None and self.fixed_yaw_command is None and
-                  self.np_random.random() < self.training_motion_probability):
+                  self.np_random.random() < self.training_motion_probability)):
                 self.motion_episode = True
                 mode = str(self.np_random.choice(['heave','sway']))
                 from robot_interface.leg_motion import is_dance
@@ -445,6 +507,11 @@ class WheelLegBalanceEnv(gym.Env):
                 if self.np_random.random() < .2:
                     self.motion_cancel_at_s = float(self.np_random.uniform(9.,18.))
         self.response_until_step = 0
+        self.idle_samples = 0
+        self.stable_idle_steps = 0
+        self.brake_start = None
+        self.brake_dwell = 0
+        self.yaw_response_until_step = 0
         self.steps = 0
         self._finished = False
         mujoco.mj_forward(self.model, self.data)
@@ -484,7 +551,7 @@ class WheelLegBalanceEnv(gym.Env):
                 self.heading_tracker.odometry_xy += [offset,0.]
             self.history.reset()
             obs = self._obs()
-        return obs, {"initial_pitch_deg": float(np.rad2deg(pitch)),
+        return obs, {"initial_pitch_deg": float(np.rad2deg(pitch)), "training_task": self.episode_task,
                      "domain_randomization_draw":self.domain_draw.copy(),
                      "initial_forward_position_offset_m": float(offset)}
 
@@ -507,6 +574,86 @@ class WheelLegBalanceEnv(gym.Env):
         """Grow training uncertainty over the first half; evaluation stays full."""
         self.domain_scale=.25+.75*min(1.,max(0.,float(progress))/.5)
         return self.domain_scale
+
+    def _schedule_restart(self):
+        """Repeat short stick inputs after pauses, or release each arc axis in turn."""
+        rng = self.np_random
+        draw = rng.random()
+        start = rng.uniform(3.,6.)
+        if draw < .40:
+            self.episode_task = 'restart'
+            sign = rng.choice((-1.,1.))
+            self.command_schedule = []
+            self.yaw_schedule = [[0.,0.]]
+            for _ in range(3):
+                speed = float(sign*rng.choice((.03,.06)))
+                stop = start+rng.uniform(.9,1.6)
+                self.command_schedule.extend([[start,speed],[stop,0.]])
+                start = stop+rng.uniform(2.5,6.)
+                if rng.random() < .5:
+                    sign = -sign
+            return True
+        if draw < .70:
+            self.episode_task = 'left_arc_release'
+            stop = start+rng.uniform(10.,14.)
+            self.command_schedule = [[start,self.command_max_m_s],[stop,0.]]
+            self.yaw_schedule = [[start,self.command_max_yaw_rad_s],[stop,0.]]
+            first = self.command_schedule if rng.random() < .5 else self.yaw_schedule
+            first[-1][0] -= rng.uniform(.5,1.5)
+            return True
+        return False
+
+    def _schedule_turn(self):
+        """Cover long arcs and their parking tail, with both signs and wheel directions."""
+        rng = self.np_random
+        if self.restart_training and self._schedule_restart():
+            return
+        from robot_interface.observation import ARC_RECOVERY_CONTRACTS, PROTECTED_ARC_RECOVERY_CONTRACT
+        recovery_contract = self.policy_spec.get('turn_recovery')
+        arc_feedback = recovery_contract in ARC_RECOVERY_CONTRACTS
+        if self.turn_margin_penalty and not self.restart_training and rng.random() < .25:
+            self.episode_task = 'straight'
+            sign = float(rng.choice([-1.,1.]))
+            start = rng.uniform(2.,6.)
+            if rng.random() < .65:
+                speed = sign*min(float(rng.choice([.03,.06])),self.command_max_m_s)
+                self.command_schedule = [[start,speed],[start+1.,0.],[start+9.,speed],[start+10.5,0.]]
+            else:
+                self.command_schedule = [[start,sign*self.command_max_m_s],[start+12.,0.]]
+            self.yaw_schedule = [[0.,0.]]
+            return
+        task_prob = [.85,0.,.15] if arc_feedback else [.70,.15,.15]
+        self.episode_task = str(rng.choice(['arc','pivot','reversal'],p=task_prob))
+        direction = float(rng.choice([-1.,1.]))
+        # Include the exact command envelope, not just continuous draws below it.
+        recovery = 'turn_recovery' in self.policy_spec
+        full = rng.random() < (.6 if recovery else .4)
+        yaw = direction*self.command_max_yaw_rad_s*(1. if full else rng.uniform(.35,1.))
+        speed = 0.
+        if self.episode_task == 'arc' or (self.episode_task == 'reversal' and
+                                           (arc_feedback or rng.random() < .5)):
+            # More exposure to forward-left and reverse-right without omitting mirrors.
+            sign = direction if rng.random() < (.75 if recovery else .65) else -direction
+            if recovery_contract == PROTECTED_ARC_RECOVERY_CONTRACT and sign > 0. and yaw < 0.:
+                sign = -1.
+            speed = sign*self.command_max_m_s*(1. if full else rng.uniform(.25,1.))
+        start = rng.uniform(2.,6.)
+        stop = start+rng.uniform(8.,16.)
+        self.command_schedule = [[start,speed],[stop,0.]]
+        self.yaw_schedule = [[start,yaw],[stop,0.]]
+        if self.episode_task == 'reversal':
+            self.yaw_schedule.insert(1,[(start+stop)*.5,-yaw])
+        if recovery:
+            release = rng.random()
+            if release < .35:
+                # Both sticks ease off before returning to neutral.
+                self.command_schedule.insert(1, [stop-1.5, .35*speed])
+                self.yaw_schedule.insert(-1, [stop-1.5, .35*self.yaw_schedule[-2][1]])
+            elif release < .70 and speed:
+                # Release the two axes independently, including finishing the
+                # turn with either a short straight segment or a pivot.
+                first = self.command_schedule if rng.random() < .5 else self.yaw_schedule
+                first[-1][0] = stop-rng.uniform(.3, 1.5)
 
     def _sample_drive_command(self):
         """Include pure rotation and long holds, as used by the validation tasks."""
@@ -581,6 +728,7 @@ class WheelLegBalanceEnv(gym.Env):
             raise ValueError(f"Expected {self.action_space.shape[0]} finite normalized actions")
         action = np.clip(action, -1, 1)
         previous_raw_command = self.command_velocity
+        previous_raw_yaw = self.command_yaw_rate
         if self.length_control:
             for at, command in self.command_schedule:
                 if self.steps*self.dt >= at:
@@ -593,10 +741,18 @@ class WheelLegBalanceEnv(gym.Env):
                     speed = float(self.np_random.choice([-1.,0.,1.]))*.03 if self.motion_driving else 0.
                     yaw, hold = 0., self.np_random.uniform(3.,6.)
                 elif self.episode_brake:
-                    speed = (0. if abs(self.command_velocity) > 0 else
-                             self.np_random.choice([-1.,1.])*self.np_random.uniform(.06,self.command_max_m_s))
-                    yaw = 0.
-                    hold = self.np_random.uniform(2.,5.) if speed else self.np_random.uniform(3.,6.)
+                    if abs(self.command_velocity)+abs(self.command_yaw_rate) > 0:
+                        speed, yaw = 0., 0.
+                    elif self.episode_task == 'brake':
+                        kind = self.np_random.choice(['straight','turn','arc'],p=[.4,.25,.35])
+                        speed = (float(self.np_random.choice([-1.,1.])*self.np_random.uniform(.06,self.command_max_m_s))
+                                 if kind != 'turn' else 0.)
+                        yaw = (float(self.np_random.choice([-1.,1.])*self.np_random.uniform(.1,self.command_max_yaw_rad_s))
+                               if kind != 'straight' else 0.)
+                    else:
+                        speed = self.np_random.choice([-1.,1.])*self.np_random.uniform(.06,self.command_max_m_s)
+                        yaw = 0.
+                    hold = self.np_random.uniform(2.,5.) if speed or yaw else self.np_random.uniform(3.,6.)
                 elif self.episode_pulse:
                     speed = (0. if abs(self.command_velocity) > 0 else
                              self.np_random.choice([-1.,1.])*self.np_random.uniform(.025,min(.08,self.command_max_m_s)))
@@ -612,6 +768,9 @@ class WheelLegBalanceEnv(gym.Env):
                     self.command_yaw_rate = yaw
         if (abs(previous_raw_command) >= .02) != (abs(self.command_velocity) >= .02):
             self.response_until_step = self.steps+round((1.5 if abs(self.command_velocity) >= .02 else 1.)/self.dt)
+        if ((abs(previous_raw_yaw) >= .05) != (abs(self.command_yaw_rate) >= .05) or
+                previous_raw_yaw*self.command_yaw_rate < 0):
+            self.yaw_response_until_step = self.steps+round(1.5/self.dt)
         previous_action = self.previous_action.copy()
         self.previous_action[:] = action
         if self.legs:
@@ -624,6 +783,7 @@ class WheelLegBalanceEnv(gym.Env):
         body_contact = False
         numerical_failure = False
         actual_peak_hips = 0.0
+        peak_wheel_speed = 0.
         step_ms = round(self.dt*1000)
         t0 = self.steps*step_ms
         if self.control_delay == "none":
@@ -654,6 +814,8 @@ class WheelLegBalanceEnv(gym.Env):
             if self.friction is not None:
                 breakaways += self.friction.apply(self.data)
             mujoco.mj_step(self.model, self.data)
+            if self.wheel_stop_rad_s is not None:
+                peak_wheel_speed = max(peak_wheel_speed, float(np.max(abs(self.data.qvel[self.vidx[4:]]))))
             actual_peak_hips = max(actual_peak_hips, float(np.abs(self.data.qfrc_actuator[self.vidx[:4]]).max()))
             if not np.isfinite(self.data.qpos).all() or not np.isfinite(self.data.qvel).all() or any(w.number for w in self.data.warning):
                 numerical_failure = True
@@ -695,7 +857,8 @@ class WheelLegBalanceEnv(gym.Env):
             reason = "tilt_limit"
         elif drift > self.travel_limit_m:
             reason = "travel_limit"
-        elif np.max(np.abs(self.data.qvel[self.vidx[4:]])) > 100:
+        elif ((self.wheel_stop_rad_s is not None and peak_wheel_speed >= self.wheel_stop_rad_s)
+              or np.max(np.abs(self.data.qvel[self.vidx[4:]])) > 100):
             reason = "wheel_speed_limit"
         elif max(gaps) > 0.005:
             reason = "closure_error"
@@ -736,6 +899,96 @@ class WheelLegBalanceEnv(gym.Env):
         response_reward = (-self.response_reward_weight*response_error**2/(.02**2+response_error**2)
                            if self.steps <= self.response_until_step else 0.)
         reward += response_reward
+        yaw_error = float(velocity[2]-command_yaw_rate)
+        yaw_response_reward = (-self.yaw_response_reward_weight*yaw_error**2/(.12**2+yaw_error**2)
+                               if self.steps <= self.yaw_response_until_step else 0.)
+        body_lateral_speed = float(velocity[3:5] @ np.array([-np.sin(yaw),np.cos(yaw)]))
+        lateral_reward = -self.lateral_velocity_penalty*body_lateral_speed**2/(.02**2+body_lateral_speed**2)
+        reward += yaw_response_reward+lateral_reward
+        drive_penalties = {}
+        if self.dwell_training:
+            # Match the straight-line stop test. Reward a single sustained stop,
+            # with decreasing credit over the two-second response window.
+            if self.command_velocity or self.command_yaw_rate or abs(previous_raw_yaw) > .05:
+                self.brake_start = None
+            elif abs(previous_raw_command) >= .02:
+                self.brake_start = self.steps
+                self.brake_dwell = 0
+            if self.brake_start is not None:
+                elapsed = (self.steps-self.brake_start+1)*self.dt
+                stopped = abs(command_speed) <= .001 and abs(forward_speed) <= .01
+                self.brake_dwell = self.brake_dwell+1 if stopped else 0
+                if elapsed > 2.:
+                    self.brake_start = None
+                elif self.brake_dwell >= max(1,round(.1/self.dt)):
+                    parking_terms['brake_dwell'] = 20.*(1.-elapsed/2.)*self._position_potential(drift)
+                    self.brake_start = None
+                elif abs(command_speed) <= .001:
+                    drive_penalties['brake_wait'] = -min(1.,abs(forward_speed)/.01)
+        if self.settle_window_penalty:
+            holding = (parking_active and abs(command_speed) <= .001
+                       and self.motion_program['mode'] == 'off')
+            if holding:
+                self.idle_speeds[self.idle_samples % len(self.idle_speeds)] = forward_speed
+                self.idle_samples += 1
+                if self.idle_samples >= len(self.idle_speeds):
+                    ratio = idle_speed_ratio(self.idle_speeds)
+                    excess = max(0.,ratio-.8)
+                    drive_penalties['settle_window'] = -self.settle_window_penalty*excess**2/(1.+excess**2)
+                    if self.restart_training:
+                        settled = ratio <= 1. and abs(forward_speed) <= .01
+                        self.stable_idle_steps = self.stable_idle_steps+1 if settled else 0
+                        duration = min(1.,self.stable_idle_steps*self.dt/.3)
+                        parking_terms['settled'] = 2.*duration*self._position_potential(drift)
+                        if self.dwell_training:
+                            # Keep a margin inside both 200 ms pre-start thresholds.
+                            margin = max(0.,1.-ratio**2)
+                            parking_terms['idle_margin'] = 2.*margin*self._position_potential(drift)
+            else:
+                self.idle_samples = 0
+                self.stable_idle_steps = 0
+        if self.startup_speed_penalty and abs(self.command_velocity) >= .02 and self.steps <= self.response_until_step:
+            # Match the signed speed threshold used to measure a successful start.
+            target = min(.02, .5*abs(self.command_velocity))
+            shortfall = max(0.,target - np.sign(self.command_velocity)*forward_speed)
+            drive_penalties['startup_shortfall'] = -self.startup_speed_penalty*shortfall**2/(.015**2+shortfall**2)
+        if self.braking_speed_penalty and abs(self.command_velocity)+abs(self.command_yaw_rate) < 1e-6:
+            # Track the planned deceleration and leave room to recenter if far from the stop point.
+            recenter_allowance = min(.025,max(0.,drift-.02)*.65)
+            excess = max(0.,float(np.linalg.norm(velocity[3:5]))-abs(command_speed)-.008-recenter_allowance)
+            drive_penalties['braking_speed'] = -self.braking_speed_penalty*excess**2/(.015**2+excess**2)
+        if self.turn_path_penalty and abs(command_yaw_rate) >= .05:
+            path_error = self.data.xpos[self.base,:2]-target_xy
+            cross_track = float(direction[0]*path_error[1]-direction[1]*path_error[0])
+            drive_penalties['turn_cross_track'] = -self.turn_path_penalty*cross_track**2/(.045**2+cross_track**2)
+        if self.turn_preview_penalty and abs(command_yaw_rate) >= .01:
+            # Project heading error into signed lateral displacement over 0.8 s.
+            # Reverse arcs require the opposite steering correction to forward arcs.
+            path = self.data.xpos[self.base,:2]-target_xy
+            lateral = direction[0]*path[1]-direction[1]*path[0]
+            preview = lateral + .8*command_speed*np.sin(heading_error)
+            cost = (preview/.05)**2 + (float(path @ direction)/.06)**2 + (heading_error/.18)**2
+            drive_penalties['turn_preview'] = -self.turn_preview_penalty*cost/(1.+cost)
+        if self.turn_settle_penalty and not (self.command_velocity or self.command_yaw_rate):
+            turn_weight = self.heading_tracker.recent_turn_weight
+            position_error = drift/.05
+            heading_residual = abs(heading_error)/.26
+            # Maintain a reward gradient for large misses while allowing slow
+            # correction toward the stop point through the parking reference.
+            cost = (position_error**2/(1.+position_error) +
+                    .4*heading_residual**2/(1.+heading_residual))
+            drive_penalties['turn_settle'] = -self.turn_settle_penalty*turn_weight*cost
+        if self.turn_margin_penalty:
+            # Penalize growing position error before the final 5 cm parking gate.
+            # Project relative velocity, so commanded travel is not penalized.
+            weight = self.heading_tracker.recent_turn_weight
+            if weight > 0.:
+                error = self.data.xpos[self.base,:2]-target_xy
+                projected = float(np.linalg.norm(error + .35*velocity_error))
+                margin = .032 if not (self.command_velocity or self.command_yaw_rate) else .06
+                excess = max(0., max(drift, projected)-margin)/.025
+                drive_penalties['turn_margin'] = -self.turn_margin_penalty*weight*excess**2/(1.+excess)
+        reward += sum(drive_penalties.values())
         reward += sum(parking_terms.values())
         reward += sum(motion_terms.values())
         if self.legs:
@@ -756,6 +1009,9 @@ class WheelLegBalanceEnv(gym.Env):
                 "filtered_command_velocity_m_s": command_speed,
                 "body_command_forward_speed_m_s": forward_speed,
                 "response_reward": response_reward,
+                "yaw_response_reward": yaw_response_reward, "lateral_velocity_reward": lateral_reward,
+                "drive_penalty_terms": drive_penalties,
+                "training_task": self.episode_task,
                 "parking_reward_active": bool(parking_active),
                 "parking_reference_velocity_xy_m_s": parking_reference.tolist(),
                 "parking_reward_terms": {k:float(v) for k,v in parking_terms.items()},
@@ -787,6 +1043,7 @@ class WheelLegBalanceEnv(gym.Env):
                 "base_height_change_m": float(self.data.xpos[self.base, 2]) - self.start_height,"peak_hip_torque_nm": actual_peak_hips,
                 "closure_gap_mm": float(max(gaps)*1000),
                 "wheel_velocity_rad_s": self.data.qvel[self.vidx[4:]].tolist(),
+                "substep_peak_wheel_speed_rad_s": peak_wheel_speed if self.wheel_stop_rad_s is not None else None,
                 "wheel_stuck": None if self.friction is None else self.friction.stuck.tolist(),
                 "wheel_breakaways": breakaways,
                 "success": bool(truncated), "elapsed_seconds": self.steps*self.dt}
@@ -841,6 +1098,7 @@ class WheelLegBalanceEnv(gym.Env):
             self.viewer.cam.lookat[:] = self.data.xpos[self.base]
             if self.camera_fixed_height:
                 self.viewer.cam.lookat[2] = self.start_height
+            self.viewer.cam.lookat[2] += self.camera_height_offset
             self.viewer.sync()
             remaining = self._wall + self.steps*self.dt - time.perf_counter()
             if remaining > 0:
@@ -852,6 +1110,7 @@ class WheelLegBalanceEnv(gym.Env):
             camera.lookat[:] = self.data.xpos[self.base]
             if self.camera_fixed_height:
                 camera.lookat[2] = self.start_height
+            camera.lookat[2] += self.camera_height_offset
             camera.distance = self.camera_distance
             camera.azimuth = 135
             camera.elevation = -18

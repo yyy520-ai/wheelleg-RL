@@ -1,0 +1,335 @@
+{
+  "grade": "forward_left_arc_sim_candidate",
+  "hardware_tested": false,
+  "seed_start": 961000,
+  "baseline_checkpoint_sha256": "767b5755a6908b8e67c990aaaa076db4708bbd8bf407ed3feed2063343dea3ed",
+  "learned_checkpoint_sha256": "0af23187509b4b043d24f93601a4fe1d6328196e9d5b083001e1b7976aa97765",
+  "scenarios": {
+    "full_forward_left_arc_stop": {
+      "v7": {
+        "episodes": 12,
+        "completed": 12,
+        "worst_parking_m": 0.10602776572770979,
+        "mean_parking_m": 0.06146084033149387,
+        "worst_path_m": 0.10751869995180781,
+        "worst_heading_deg": 13.35968061707752,
+        "end_reasons": {
+          "time_limit": 12
+        }
+      },
+      "candidate": {
+        "episodes": 12,
+        "completed": 12,
+        "worst_parking_m": 0.07791174672272291,
+        "mean_parking_m": 0.038815884329553144,
+        "worst_path_m": 0.08533131917162733,
+        "worst_heading_deg": 12.096439596839433,
+        "end_reasons": {
+          "time_limit": 12
+        }
+      },
+      "worst_parking_improvement": 0.2651760018898418
+    },
+    "full_forward_left_arc_speed_first": {
+      "v7": {
+        "episodes": 12,
+        "completed": 12,
+        "worst_parking_m": 0.12463470676759185,
+        "mean_parking_m": 0.06836422869992281,
+        "worst_path_m": 0.12463470676759185,
+        "worst_heading_deg": 17.912974579900418,
+        "end_reasons": {
+          "time_limit": 12
+        }
+      },
+      "candidate": {
+        "episodes": 12,
+        "completed": 12,
+        "worst_parking_m": 0.08211501640253792,
+        "mean_parking_m": 0.03888279313969751,
+        "worst_path_m": 0.0911377077279631,
+        "worst_heading_deg": 12.663075268358869,
+        "end_reasons": {
+          "time_limit": 12
+        }
+      },
+      "worst_parking_improvement": 0.3411544943443484
+    },
+    "full_forward_left_arc_yaw_first": {
+      "v7": {
+        "episodes": 12,
+        "completed": 12,
+        "worst_parking_m": 0.1052941818696741,
+        "mean_parking_m": 0.06418839340592414,
+        "worst_path_m": 0.1052941818696741,
+        "worst_heading_deg": 15.18260879080218,
+        "end_reasons": {
+          "time_limit": 12
+        }
+      },
+      "candidate": {
+        "episodes": 12,
+        "completed": 12,
+        "worst_parking_m": 0.07665008790231224,
+        "mean_parking_m": 0.046530032645373455,
+        "worst_path_m": 0.0811480676629933,
+        "worst_heading_deg": 11.770769746471393,
+        "end_reasons": {
+          "time_limit": 12
+        }
+      },
+      "worst_parking_improvement": 0.27203871532821766
+    },
+    "stand": {
+      "v7": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.021422110894327884,
+        "mean_parking_m": 0.014622018971447775,
+        "worst_path_m": 0.021422110894327887,
+        "worst_heading_deg": 4.786465638199974,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "candidate": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.021422110894327884,
+        "mean_parking_m": 0.014622018971447775,
+        "worst_path_m": 0.021422110894327887,
+        "worst_heading_deg": 4.786465638199974,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "worst_parking_improvement": 0.0
+    },
+    "forward_stop": {
+      "v7": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.02902587292168913,
+        "mean_parking_m": 0.02410348262215506,
+        "worst_path_m": 0.04286623886450656,
+        "worst_heading_deg": 4.852056007960766,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "candidate": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.02902587292168913,
+        "mean_parking_m": 0.02410348262215506,
+        "worst_path_m": 0.04286623886450656,
+        "worst_heading_deg": 4.852056007960766,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "worst_parking_improvement": 0.0
+    },
+    "reverse_stop": {
+      "v7": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.04878522974202118,
+        "mean_parking_m": 0.02342040977917258,
+        "worst_path_m": 0.04909003469165453,
+        "worst_heading_deg": 5.520700324156644,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "candidate": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.04878522974202118,
+        "mean_parking_m": 0.02342040977917258,
+        "worst_path_m": 0.04909003469165453,
+        "worst_heading_deg": 5.520700324156644,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "worst_parking_improvement": 0.0
+    },
+    "full_forward_right_arc_stop": {
+      "v7": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.026531638703394166,
+        "mean_parking_m": 0.01941830668650257,
+        "worst_path_m": 0.06221604710317397,
+        "worst_heading_deg": 5.633947613189382,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "candidate": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.026531638703394166,
+        "mean_parking_m": 0.01941830668650257,
+        "worst_path_m": 0.06221604710317397,
+        "worst_heading_deg": 5.633947613189382,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "worst_parking_improvement": 0.0
+    },
+    "full_reverse_right_arc_speed_first": {
+      "v7": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.06609362229125477,
+        "mean_parking_m": 0.04798456750073338,
+        "worst_path_m": 0.06609362229125477,
+        "worst_heading_deg": 11.072930530075167,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "candidate": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.06609362229125477,
+        "mean_parking_m": 0.04798456750073338,
+        "worst_path_m": 0.06609362229125477,
+        "worst_heading_deg": 11.072930530075167,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "worst_parking_improvement": 0.0
+    },
+    "response_forward_low": {
+      "v7": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.02094770236828743,
+        "mean_parking_m": 0.014231075908145116,
+        "worst_path_m": 0.027529521309526583,
+        "worst_heading_deg": 4.748526469162281,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "candidate": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.02094770236828743,
+        "mean_parking_m": 0.014231075908145116,
+        "worst_path_m": 0.027529521309526583,
+        "worst_heading_deg": 4.748526469162281,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "worst_parking_improvement": 0.0
+    },
+    "response_reverse_medium": {
+      "v7": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.023118660453271836,
+        "mean_parking_m": 0.014834039303226002,
+        "worst_path_m": 0.02485612354122405,
+        "worst_heading_deg": 4.825532180295158,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "candidate": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.023118660453271836,
+        "mean_parking_m": 0.014834039303226002,
+        "worst_path_m": 0.02485612354122405,
+        "worst_heading_deg": 4.825532180295158,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "worst_parking_improvement": 0.0
+    },
+    "motion_heave": {
+      "v7": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.022374517986943093,
+        "mean_parking_m": 0.014912944420440713,
+        "worst_path_m": 0.041041246952323335,
+        "worst_heading_deg": 7.207252647999604,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "candidate": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.022374517986943093,
+        "mean_parking_m": 0.014912944420440713,
+        "worst_path_m": 0.041041246952323335,
+        "worst_heading_deg": 7.207252647999604,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "worst_parking_improvement": 0.0
+    },
+    "motion_sway": {
+      "v7": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.019382595519030068,
+        "mean_parking_m": 0.013868914144372945,
+        "worst_path_m": 0.029875368267535327,
+        "worst_heading_deg": 7.201935176723401,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "candidate": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.019382595519030068,
+        "mean_parking_m": 0.013868914144372945,
+        "worst_path_m": 0.029875368267535327,
+        "worst_heading_deg": 7.201935176723401,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "worst_parking_improvement": 0.0
+    },
+    "s_arc_stop": {
+      "v7": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.04850395580474044,
+        "mean_parking_m": 0.028409546526755508,
+        "worst_path_m": 0.06883680463537131,
+        "worst_heading_deg": 6.886937041454335,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "candidate": {
+        "episodes": 6,
+        "completed": 6,
+        "worst_parking_m": 0.042539598811437256,
+        "mean_parking_m": 0.021077942155632603,
+        "worst_path_m": 0.06628073514938347,
+        "worst_heading_deg": 8.70006657595808,
+        "end_reasons": {
+          "time_limit": 6
+        }
+      },
+      "worst_parking_improvement": 0.12296640334478182
+    }
+  },
+  "failures": []
+}

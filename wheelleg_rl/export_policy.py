@@ -14,7 +14,7 @@ from robot_interface.observation import (TORQUE_SCHEMA, LENGTH_SCHEMA, action_si
 from robot_interface.policy_runtime import PolicyRuntime
 from .env import PROJECT, WheelLegBalanceEnv
 from .evaluate import evaluate
-from .run_config import resolve_run, simulation_kwargs
+from .run_config import project_release, resolve_run, simulation_kwargs
 from .leg_policy import load_run_policy
 
 
@@ -87,7 +87,7 @@ def main():
         raise ValueError('Export requires profile-8 torque or profile-9 length/history contract')
     n = observation_size(spec)
     # Closed-loop check under the same simulated conditions the run was evaluated with.
-    sim = simulation_kwargs(run)
+    sim = simulation_kwargs(run, randomized='turn_recovery' in spec)
     model.policy.set_training_mode(False)
     actor = DeterministicActor(model.policy).eval()
     target = args.output_dir.resolve() if args.output_dir else run/"deployment"
@@ -144,20 +144,39 @@ def main():
                          episodes=args.validation_episodes, seed=10000,
                          drift_limit_m=config.get('qualification_drift_limit_m', .3), **sim)
     from .train_length import validation_scenarios
-    from robot_interface.leg_motion import is_dance
+    from robot_interface.leg_motion import is_dance, is_visible
     motion_checks = {'stand':onnx_eval}
-    for name,options in validation_scenarios(env.max_steps*env.dt,response=config.get('response_training',False),
-                                            motion=bool(spec.get('leg_motion')),dance=is_dance(spec)).items():
+    scenarios = validation_scenarios(env.max_steps*env.dt,response=config.get('response_training',False),
+                                            extended=config.get('turn_residual',False),
+                                            turn_recovery='turn_recovery' in spec,
+                                            arc_precision=config.get('arc_precision',False),
+                                            temporal_drive=config.get('temporal_drive',False),
+                                            max_speed=spec.get('velocity_command',{}).get('max_m_s',.15),
+                                            max_yaw_rate=spec.get('yaw_command',{}).get('max_rad_s',.5),
+                                            motion=bool(spec.get('leg_motion')),dance=is_dance(spec),visible=is_visible(spec))
+    for name,options in scenarios.items():
         if options is not None:
             motion_checks[name] = evaluate(OnnxAgent(runtime),run/'model/robot.xml',run/'policy_spec.json',
                 episodes=args.validation_episodes,seed=10000,drift_limit_m=config.get('qualification_drift_limit_m',.1),
                 reset_options=options,progress=True,progress_label='onnx_'+name,**sim)
+    failed = [name for name,row in motion_checks.items() if row['horizon_success_rate'] < 1.]
+    if config.get('arc_precision'):
+        from .acceptance import assess
+        checks = assess(motion_checks,'',scenarios)['scenarios']
+        # This short export check supplements the independent 16-episode holdout.
+        failures = {name:[key for key in row['failed_metrics'] if key != 'episodes']
+                    for name,row in checks.items()}
+        failed = [name for name,metrics in failures.items() if metrics]
     report = {"checkpoint":args.checkpoint, "simulation":sim, "numeric_samples":checked, "max_absolute_action_error":max_error,
-              "onnx_validation_passed":True, "closed_loop_evaluation":onnx_eval,
+              "onnx_validation_passed":not failed, "closed_loop_evaluation":onnx_eval,
               "drive_scenarios":motion_checks,
               "hardware_tested":False}
     report_path = (target if args.output_dir else run)/"onnx-validation.json"
+    if config.get('arc_precision'):
+        report['failed_metrics'] = {name:failures[name] for name in failed}
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    if config.get('turn_residual') and failed:
+        raise ValueError('ONNX closed-loop validation failed: '+', '.join(failed))
     (target/"infer_sample.py").write_text('''"""Offline state-to-torque prediction only; no motor commands are sent."""
 import json
 from pathlib import Path
@@ -185,7 +204,7 @@ print(json.dumps(result, ensure_ascii=False, indent=2))
     (target/'acceptance.json').write_text(json.dumps(assessment,indent=2)+'\n')
     document_bundle(run, args.checkpoint, target)
     if spec['observation_schema']==LENGTH_SCHEMA:
-        config = {'schema':'wheelleg_ground_v1', 'release':'pd-leg-dance-history' if is_dance(spec) else 'pd-leg-motion-history' if spec.get('leg_motion') else 'pd-leg-length-history',
+        config = {'schema':'wheelleg_ground_v1', 'release':project_release(),
                   'control_mode':'ground_trial', 'serial':'/dev/ttyUSB0', 'baud':460800, 'profile':9,
                   'policy':{'directory':'.',
                             'onnx_sha256':hashlib.sha256((target/'policy.onnx').read_bytes()).hexdigest(),

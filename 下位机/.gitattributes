@@ -1,0 +1,6 @@
+* text=auto
+*.lib binary
+*.a binary
+*.png binary
+*.jpg binary
+*.zip binary

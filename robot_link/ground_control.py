@@ -124,7 +124,7 @@ def load_runtime(directory, profile=5):
         raise ValueError('Ground requires the corrected body-gyro-v3 policy contract')
     legs=spec['observation_schema']==LEGS_SCHEMA
     if profile != {LEGS_SCHEMA:7, TORQUE_SCHEMA:8, LENGTH_SCHEMA:9}.get(spec['observation_schema'],5):
-        raise ValueError('Policy/profile mismatch: V5 requires 7; V6 torque requires 8; wheels require 5')
+        raise ValueError(f"Profile {profile} does not match observation schema {spec['observation_schema']}")
     from robot_interface.leg_motion import motion_action_schema
     expected=((motion_action_schema(spec) if spec.get('leg_motion') else 'wheel_torque_right_left_leg_length_v1') if profile==9 else 'six_motor_normalized_torque_v1' if profile==8 else
               'wheel_torque_hip_target_offset_v1' if legs else 'wheel_joint_normalized_torque_v1')
@@ -149,19 +149,14 @@ def main(argv=None):
     modes.add_argument('--validate-only', action='store_true', help='Validate policy and warm up without opening UART')
     parser.add_argument('--continuous', action='store_true',
                         help='With --run in ground_trial: remove duration limit, retain all other stop limits')
+    parser.add_argument('--run-seconds',type=float,help='Bounded ground trial duration, 1..300 seconds; default 30')
     parser.add_argument('--check-seconds', type=float, help='Read-only check duration; default 5 seconds')
-    parser.add_argument('--leg-motion',choices=('off','heave','sway','remote'),default='off',
-                        help='Automatic motion or neutral-armed remote gestures on a spare RC channel')
-    parser.add_argument('--motion-rc-channel',type=int,default=4,help='Unused RC channel, default ch[4] dial')
-    parser.add_argument('--motion-rc-sign',type=int,choices=(-1,1),default=1,help='Reverse dial direction if needed')
-    parser.add_argument('--motion-amplitude-mm',type=float,default=2.)
-    parser.add_argument('--motion-period',type=float,default=6.,help='Seconds per motion cycle')
-    parser.add_argument('--motion-duration',type=float,default=18.,help='Motion seconds, including smooth entry/exit')
     args = parser.parse_args(argv)
     if args.continuous and not args.run:
         parser.error('--continuous requires --run')
-    if args.leg_motion != 'off' and not (args.run or args.validate_only):
-        parser.error('--leg-motion requires --run or --validate-only')
+    if args.run_seconds is not None and (not (args.run or args.validate_only) or args.continuous or
+            not math.isfinite(args.run_seconds) or not 1 <= args.run_seconds <= 300):
+        parser.error('--run-seconds requires --run/--validate-only, 1..300 seconds, without --continuous')
     if (args.run or args.validate_only) and args.check_seconds is not None:
         parser.error('--check-seconds is only for the read-only check, never a RUN duration')
     if args.check_seconds is None:
@@ -176,20 +171,13 @@ def main(argv=None):
         if args.continuous and control_mode != 'ground_trial':
             parser.error('--continuous requires ground_trial control mode')
         runtime = load_runtime(policy_dir, config['profile'])
-        from robot_interface.leg_motion import validate_program, validate_remote_config
-        remote=None
-        motion=validate_program({'mode':args.leg_motion} if args.leg_motion=='off' else
-            {'mode':'heave' if args.leg_motion=='remote' else args.leg_motion,'amplitude_m':args.motion_amplitude_mm/1000.,
-             'period_s':args.motion_period,'duration_s':args.motion_duration},runtime.spec)
-        if args.leg_motion=='remote':
-            remote=validate_remote_config({'channel':args.motion_rc_channel,'sign':args.motion_rc_sign,
-                **{k:v for k,v in motion.items() if k!='mode'}},runtime.spec)
-            motion={'mode':'off'}
-        if (remote is not None or motion['mode'] != 'off') and control_mode != 'ground_trial':
-            raise ValueError('Leg motion requires ground_trial control mode')
         from .airborne import AIRBORNE_LIMITS
         from .ground_trial import GROUND_TRIAL_LIMITS, trial_limits
         GROUND_TRIAL_LIMITS = trial_limits(config['profile'], continuous=args.continuous)
+        if args.run_seconds is not None and control_mode != 'ground_trial':
+            parser.error('--run-seconds requires ground_trial control mode')
+        if args.run_seconds is not None:
+            GROUND_TRIAL_LIMITS['run_duration_s'] = args.run_seconds
         from robot_interface.observation import gyro_transform_digest
         metadata = {'release': config['release'], 'utc': datetime.now(timezone.utc).isoformat(),
                     'pid': os.getpid(), 'policy_dir': str(policy_dir), 'policy_hashes': hashes,
@@ -202,8 +190,7 @@ def main(argv=None):
                     'control_mode': control_mode,
                     'airborne_limits': AIRBORNE_LIMITS if control_mode == 'airborne' else None,
                     'ground_trial_limits': GROUND_TRIAL_LIMITS if control_mode == 'ground_trial' else None,
-                    'mode': 'run' if args.run else 'check', 'continuous':args.continuous,
-                    'leg_motion_program':motion,'leg_motion_remote':remote}
+                    'mode': 'run' if args.run else 'check', 'continuous':args.continuous}
         if config['profile']==8:
             metadata.update(hip_control_mode='direct_torque', hip_torque_limit_nm=3.5,
                             run_pd_enabled=False)
@@ -212,7 +199,8 @@ def main(argv=None):
                             hip_pd=runtime.spec['hip_pd'], history_frames=runtime.spec['history_frames'],
                             velocity_command=runtime.spec['velocity_command'],
                             yaw_command=runtime.spec['yaw_command'],
-                            nominal_leg_length_m=runtime.spec['leg_geometry']['nominal_length_m'])
+                            nominal_leg_length_m=runtime.spec['leg_geometry']['nominal_length_m'],
+                            wheel_track_m=runtime.spec['wheel_track_m'],wheel_radius_m=runtime.spec['wheel_radius_m'])
         if args.validate_only:
             print(json.dumps({'validated': True, 'uart_opened': False, **metadata}))
             return 0
@@ -227,7 +215,7 @@ def main(argv=None):
                                       check_only=not args.run,
                                       seconds=0 if args.run else args.check_seconds,
                                       control_mode=control_mode, continuous=args.continuous,
-                                      leg_motion_program=motion,leg_motion_remote=remote)
+                                      trial_seconds=args.run_seconds)
             finally:
                 channel.close()
             if not args.run:

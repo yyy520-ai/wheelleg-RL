@@ -14,7 +14,7 @@ from .leg_policy import load_run_policy, sha256
 
 from .motion_response import response_events, response_summary
 from .env import WheelLegBalanceEnv
-from .run_config import resolve_run, simulation_kwargs
+from .run_config import PROJECT, resolve_run, simulation_kwargs, simulation_model_path, simulation_spec_path
 
 
 def _initialize_worker(checkpoint):
@@ -86,6 +86,25 @@ def phase_metrics(displacement, speed, dt, drift_limit_m, initial_offset_m=0.):
     return result
 
 
+def turn_release_metrics(drift, options, dt):
+    """Measure tracking error from the sample before both axes reach raw neutral."""
+    options = options or {}
+    yaw = options.get('yaw_schedule_s', [])
+    speed = options.get('command_schedule_s', [])
+    if not (yaw and any(value for _, value in yaw) and yaw[-1][1] == 0
+            and (not speed or speed[-1][1] == 0)):
+        return {}
+    release = max(yaw[-1][0], speed[-1][0] if speed else 0.)
+    index = int(np.ceil(release/dt - 1e-9))
+    if not 0 < index < len(drift):
+        return {}
+    initial = float(drift[index-1])
+    peak = float(max(drift[index-1:]))
+    return {'turn_release_initial_error_m': initial,
+            'turn_release_peak_error_m': peak,
+            'turn_release_growth_m': peak-initial}
+
+
 def evaluate(model, model_path, spec_path, episodes=20, seed=10000, render_mode=None, reset_pitch_deg=3,
              wheel_friction="none", wheel_torque_cap_nm=None, wheel_armature=None,
              control_delay="none", drift_limit_m=.3, workers=1, progress=False,
@@ -132,6 +151,7 @@ def evaluate(model, model_path, spec_path, episodes=20, seed=10000, render_mode=
             raw_commands, filtered_commands, body_speeds, command_yaws = [], [], [], []
             motion_actual, motion_desired, motion_active, motion_roll = [], [], [], []
             motion_contacts=[]
+            motion_reference_roll=[]
             while True:
                 action = (np.zeros(env.action_space.shape, np.float32) if model is None
                           else model.predict(obs, deterministic=True)[0])
@@ -144,6 +164,7 @@ def evaluate(model, model_path, spec_path, episodes=20, seed=10000, render_mode=
                     motion_active.append(info.get('leg_motion_active',False))
                     motion_roll.append(info.get('roll_tracking_error_rad',np.pi))
                     motion_contacts.append(info.get('both_wheels_in_contact',False))
+                    motion_reference_roll.append(info.get('target_roll_rad',0.))
                 total += reward
                 peak_hip_torque = max(peak_hip_torque, info.get("peak_hip_torque_nm", 0.0))
                 peak_closure_gap = max(peak_closure_gap, info.get("closure_gap_mm", 0.0))
@@ -165,7 +186,8 @@ def evaluate(model, model_path, spec_path, episodes=20, seed=10000, render_mode=
                 signed = info.get('displacement_forward_left_m', [0., 0.])
                 tracking.append(info.get('tracking_error_forward_left_m',signed))
                 tracking_speed.append(info.get('tracking_speed_error_m_s',info.get('speed_m_s',10)))
-                wheel_speeds.append(info.get('wheel_velocity_rad_s',[0.,0.]))
+                peak = info.get('substep_peak_wheel_speed_rad_s')
+                wheel_speeds.append(peak if peak is not None else max(map(abs,info.get('wheel_velocity_rad_s',[0.,0.]))))
                 raw_commands.append(info.get('command_velocity_m_s',0.))
                 filtered_commands.append(info.get('filtered_command_velocity_m_s',0.))
                 body_speeds.append(info.get('body_command_forward_speed_m_s',0.))
@@ -222,6 +244,7 @@ def evaluate(model, model_path, spec_path, episodes=20, seed=10000, render_mode=
                             max_abs_encoder_minus_base_m=float(np.max(np.abs(np.array(encoders)-base_paths))))
             rows[-1].update(phase_metrics(tracking, tracking_speed, env.dt,
                                           drift_limit_m, initial.get('initial_forward_position_offset_m', 0.)))
+            rows[-1].update(turn_release_metrics(drift, reset_options, env.dt))
             window=max(1,round(5/env.dt))
             rows[-1].update(max_abs_wheel_speed_rad_s=float(np.max(np.abs(wheel_speeds))),
                 max_position_error_last_5s_m=float(np.max(np.linalg.norm(np.asarray(tracking)[-window:],axis=1))),
@@ -236,6 +259,14 @@ def evaluate(model, model_path, spec_path, episodes=20, seed=10000, render_mode=
                 rows[-1].update(tracking_metrics(motion_actual,motion_desired,motion_active,motion_roll))
                 active=np.asarray(motion_active,bool)
                 rows[-1]['motion_both_wheels_contact_fraction']=float(np.mean(np.asarray(motion_contacts)[active])) if active.any() else None
+                if active.any():
+                    height_range=float(np.ptp(np.asarray(heights)[active]))
+                    reference_height_range=float(np.ptp(np.asarray(motion_desired)[active].mean(axis=1)))
+                    roll_range=float(np.ptp(np.asarray(rolls)[active]))
+                    reference_roll_range=float(np.ptp(np.rad2deg(np.asarray(motion_reference_roll)[active])))
+                    rows[-1].update(motion_body_height_range_m=height_range,motion_body_roll_range_deg=roll_range,
+                        motion_body_height_amplitude_ratio=height_range/reference_height_range if reference_height_range>1e-6 else None,
+                        motion_body_roll_amplitude_ratio=roll_range/reference_roll_range if reference_roll_range>1e-3 else None)
             if env.direct_torque:
                 rows[-1].pop('max_abs_hip_target_offset_rad')
                 rows[-1].pop('mean_abs_hip_target_offset_rad')
@@ -287,6 +318,10 @@ def summarize(rows, metadata):
             "end_reasons": {k: sum(r["end_reason"] == k for r in rows) for k in sorted({r["end_reason"] for r in rows})},
             "trials": rows}
     report.update(response_summary([event for row in rows for event in row.get('response_events',[])]))
+    for key in ('turn_release_initial_error_m', 'turn_release_peak_error_m', 'turn_release_growth_m'):
+        values = [row[key] for row in rows if key in row]
+        if values:
+            report['worst_'+key] = max(values)
     motion_rows=[r for r in rows if r.get('motion_active_samples',0)>0]
     if motion_rows:
         report.update(motion_episodes=len(motion_rows),
@@ -296,6 +331,10 @@ def summarize(rows, metadata):
             min_motion_amplitude_ratio=min(min(r['motion_amplitude_ratio_right_left']) for r in motion_rows),
             max_motion_amplitude_ratio=max(max(r['motion_amplitude_ratio_right_left']) for r in motion_rows),
             min_motion_both_wheels_contact_fraction=min(r['motion_both_wheels_contact_fraction'] for r in motion_rows))
+        for metric in ('motion_body_height_range_m','motion_body_roll_range_deg',
+                       'motion_body_height_amplitude_ratio','motion_body_roll_amplitude_ratio'):
+            values=[r[metric] for r in motion_rows if r.get(metric) is not None]
+            report['min_'+metric]=min(values) if values else None
     for key in ('startup_max_drift_first_5s_m', 'max_drift_after_5s_m',
                 'max_additional_displacement_after_5s_m', 'within_5cm_fraction_after_5s',
                 'rms_speed_after_5s_m_s', 'mean_drift_last_5s_m'):
@@ -321,9 +360,9 @@ def summarize(rows, metadata):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("run", nargs="?", help="Saved run; defaults to latest-length-run.txt")
+    p.add_argument("run", nargs="?", help="Saved PPO run or deploy; defaults to deploy")
     p.add_argument("--episodes", type=int, default=20)
-    p.add_argument('--workers', type=int, default=4, help='Independent CPU simulation workers')
+    p.add_argument('--workers', type=int, help='CPU workers; defaults to 1 for deployment ONNX, 4 for PPO')
     p.add_argument('--trace-dir', type=Path, help='Write 10 Hz diagnostic traces; existing seed files are protected')
     p.add_argument("--watch", action="store_true")
     p.add_argument("--checkpoint", default="best_model.zip")
@@ -342,11 +381,16 @@ def main():
     p.add_argument("--wheel-torque-gain", type=float, nargs=2, metavar=("LO", "HI"))
     p.add_argument("--wheel-backlash-deg", type=float, nargs=2, metavar=("LO", "HI"))
     args = p.parse_args()
+    run = resolve_run(args.run or PROJECT/'deploy')
+    deployed = run == PROJECT/'deploy'
+    if args.workers is None:
+        args.workers = 1 if deployed or args.watch else 4
+    if deployed and args.workers != 1:
+        p.error('Deployment ONNX evaluation requires --workers 1')
     if args.episodes < 1 or not 1 <= args.workers <= 16:
         p.error('Use positive episodes and 1..16 workers')
     if args.watch and args.workers != 1:
         p.error('--watch requires --workers 1')
-    run = resolve_run(args.run)
     sim = simulation_kwargs(run, randomized=args.randomized)
     if args.seconds is not None:
         if not np.isfinite(args.seconds) or args.seconds <= 0:
@@ -365,16 +409,24 @@ def main():
         if value is not None:
             sim[key] = value
     torch.set_num_threads(1)
-    model = load_run_policy(run, args.checkpoint)
-    report = evaluate(model, run / "model" / "robot.xml", run / "policy_spec.json",
+    if deployed:
+        from .watch import load_agent
+        model = load_agent(run, 'onnx')
+        policy = run/'policy/policy.onnx'
+    else:
+        model = load_run_policy(run, args.checkpoint)
+        policy = run/args.checkpoint
+    report = evaluate(model, simulation_model_path(run), simulation_spec_path(run),
                       args.episodes, seed=args.seed, render_mode="human" if args.watch else None,
                       reset_pitch_deg=args.pitch_range, drift_limit_m=drift_limit,
                       workers=args.workers, progress=True, trace_dir=args.trace_dir, **sim)
     report["source_run"] = str(run)
-    report['checkpoint'] = args.checkpoint
-    report['checkpoint_sha256'] = sha256(run/args.checkpoint)
+    report['engine'] = 'onnx' if deployed else 'ppo'
+    report['checkpoint'] = policy.relative_to(run).as_posix()
+    report['checkpoint_sha256'] = sha256(policy)
     report["simulation_settings"] = sim
-    target = run / (args.output or ("watch-evaluation-local.json" if args.watch else "evaluation-local.json"))
+    folder = PROJECT/'outputs' if deployed else run
+    target = folder / (args.output or ('watch-evaluation-local.json' if args.watch else 'evaluation-local.json'))
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k != "trials"}, ensure_ascii=False, indent=2))

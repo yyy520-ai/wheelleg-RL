@@ -32,7 +32,8 @@ def main():
     for name in ('__init__.py', 'protocol.py', 'protocol_v2.py', 'transport.py',
                  'upper_v2.py', 'full_v2.py', 'wheel_probe.py', 'friction_probe.py',
                  'ground_runtime.py', 'ground_control.py', 'airborne.py',
-                 'ground_trial.py', 'check_link.py'):
+                 'ground_trial.py', 'check_link.py', 'trial_report.py', 'trial_timeline.py',
+                 'trial_timeline.html'):
         files['robot_link/' + name] = (root / 'robot_link' / name).read_bytes()
     for name in ('__init__.py', 'observation.py', 'policy_runtime.py', 'leg_geometry.py', 'leg_motion.py'):
         files['robot_interface/' + name] = (root / 'robot_interface' / name).read_bytes()
@@ -59,7 +60,8 @@ def main():
                 'history_frames': runtime.spec.get('history_frames'),
                 'velocity_command': runtime.spec.get('velocity_command'),
                 'yaw_command': runtime.spec.get('yaw_command'),
-                'leg_motion': runtime.spec.get('leg_motion'),
+                'controller_features':{'bounded_run_seconds':True,
+                                       'per_command_control_samples':True,'offline_trial_report':True},
                 'files': {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(args.output, 'x', zipfile.ZIP_DEFLATED) as archive:

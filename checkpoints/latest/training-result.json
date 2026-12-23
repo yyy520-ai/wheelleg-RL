@@ -1,9 +1,0 @@
-{
-  "status": "complete",
-  "timesteps": 16777224,
-  "wall_seconds": 29179.633414136,
-  "hardware_tested": false,
-  "completion_reason": "training_time_budget",
-  "requested_timesteps": 33554432,
-  "max_train_hours": 8.0
-}

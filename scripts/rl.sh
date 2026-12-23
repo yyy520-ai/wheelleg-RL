@@ -6,7 +6,7 @@ rl_command="${1:-help}"
 if [[ $# -gt 0 ]]; then shift; fi
 if [[ -n "${RL_PYTHON:-}" ]]; then
     rl_python="$RL_PYTHON"
-elif [[ ( "$rl_command" == train || "$rl_command" == train-length ) && -x "$rl_root/.venv-gpu/bin/python" ]]; then
+elif [[ -x "$rl_root/.venv-gpu/bin/python" ]]; then
     rl_python="$rl_root/.venv-gpu/bin/python"
 else
     rl_conda="${CONDA_EXE:-}"

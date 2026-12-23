@@ -15,33 +15,41 @@ DANCE_ACTION_SCHEMA = 'wheel_torque_leg_reference_residual_v2'
 DANCE_CONTRACT = {**copy.deepcopy(CONTRACT), 'schema': 'leg_motion_reference_v2',
                   'max_amplitude_m': .005, 'period_range_s': [6., 10.],
                   'combination': 'reference_plus_fixed_residual_span', 'residual_span_m': .008}
+VISIBLE_ACTION_SCHEMA = 'wheel_torque_leg_reference_residual_v3'
+VISIBLE_CONTRACT = {**copy.deepcopy(DANCE_CONTRACT), 'schema':'leg_motion_reference_v3',
+                    'max_amplitude_m':.010,'period_range_s':[4.,10.]}
+
+
+def is_visible(spec):
+    return spec.get('leg_motion',{}).get('schema') == VISIBLE_CONTRACT['schema']
 
 
 def is_dance(spec):
-    return spec.get('leg_motion', {}).get('schema') == DANCE_CONTRACT['schema']
+    return spec.get('leg_motion', {}).get('schema') in (DANCE_CONTRACT['schema'],VISIBLE_CONTRACT['schema'])
 
 
 def motion_action_schema(spec):
-    return DANCE_ACTION_SCHEMA if is_dance(spec) else ACTION_SCHEMA
+    return VISIBLE_ACTION_SCHEMA if is_visible(spec) else DANCE_ACTION_SCHEMA if is_dance(spec) else ACTION_SCHEMA
 
 
-def enable_motion(spec, *, dance=False):
+def enable_motion(spec, *, dance=False, visible=False):
     """Return a new contract; a saved deployed spec is never mutated."""
     result = copy.deepcopy(spec)
     if result.get('leg_motion'):
         raise ValueError('Leg motion is already enabled')
-    result['leg_motion'] = copy.deepcopy(DANCE_CONTRACT if dance else CONTRACT)
-    result['action_schema'] = DANCE_ACTION_SCHEMA if dance else ACTION_SCHEMA
+    result['leg_motion'] = copy.deepcopy(VISIBLE_CONTRACT if visible else DANCE_CONTRACT if dance else CONTRACT)
+    result['action_schema'] = motion_action_schema(result)
     result['observation_fields'] += FIELDS
     result['observation_scale'] += SCALES
     return result
 
 
 def validate_contract(spec):
-    contract = DANCE_CONTRACT if is_dance(spec) else CONTRACT
+    contract = VISIBLE_CONTRACT if is_visible(spec) else DANCE_CONTRACT if is_dance(spec) else CONTRACT
     if spec.get('leg_motion') != contract or spec.get('action_schema') != motion_action_schema(spec):
         raise ValueError('Leg-motion contract mismatch')
-    if spec['observation_fields'][29:] != FIELDS or spec['observation_scale'][29:] != SCALES:
+    end = 33 if 'turn_recovery' in spec else None
+    if spec['observation_fields'][29:end] != FIELDS or spec['observation_scale'][29:end] != SCALES:
         raise ValueError('Leg-motion observation mapping mismatch')
     g = spec['leg_geometry']
     nominal, table = np.asarray(g['nominal_length_m']), np.asarray(g['length_m'])
@@ -73,106 +81,6 @@ def validate_program(program, spec):
                          f"period {contract['period_range_s']} s, "
                          'duration [period+4,60] s')
     return {'mode': mode, 'amplitude_m': a, 'period_s': p, 'duration_s': d}
-
-
-def validate_remote_config(config, spec):
-    """A spare analog DBUS channel selects bounded, one-shot motion programs."""
-    if not isinstance(config, dict) or set(config) != {
-            'channel','sign','amplitude_m','period_s','duration_s'}:
-        raise ValueError('Invalid motion remote configuration')
-    channel, sign = config['channel'], config['sign']
-    if (type(channel) is not int or not 0 <= channel < 5 or type(sign) is not int or sign not in (-1,1)
-            or channel in (spec['velocity_command']['rc_channel'],spec['yaw_command']['rc_channel'])):
-        raise ValueError('Motion remote requires an unused RC channel [0,4] and sign +/-1')
-    program=validate_program({'mode':'heave',**{k:config[k] for k in
-        ('amplitude_m','period_s','duration_s')}},spec)
-    return {'channel':channel,'sign':sign,**{k:v for k,v in program.items() if k!='mode'}}
-
-
-class MotionRemote:
-    """Neutral-armed gestures; holding a control never repeats a motion.
-
-    Positive/negative select heave/sway. Either gesture during motion cancels;
-    a new neutral and gesture are required after the two-second fade completes.
-    The clock uses the same uint32 MCU sampling time as HeadingTracker.
-    """
-    def __init__(self, spec, config):
-        self.config=validate_remote_config(config,spec)
-        self.reset()
-
-    def reset(self):
-        self.timestamp=None
-        self.elapsed=0.
-        self.phase='idle'
-        self.program={'mode':'off'}
-        self.armed=False
-        self.neutral_since=None
-        self.candidate=0
-        self.candidate_since=0.
-        self.started_at=self.stopped_at=0.
-
-    def update(self, sample_time_us, channels, *, drive_active=False, can_start=True):
-        ch=np.asarray(channels,float)
-        if ch.shape!=(5,) or not np.isfinite(ch).all() or np.any(abs(ch)>660):
-            raise ValueError('Invalid motion remote channels')
-        stamp=int(sample_time_us)
-        if self.timestamp is not None:
-            dt=((stamp-self.timestamp) % (1<<32))*1e-6
-            if dt>.1:
-                raise ValueError('Motion remote clock gap exceeds 100 ms')
-            self.elapsed+=dt
-        self.timestamp=stamp
-        event=None
-        restart=False
-        if ((self.phase=='active' and self.elapsed-self.started_at>=self.config['duration_s']) or
-                (self.phase=='stopping' and self.elapsed-self.stopped_at>=CONTRACT['ramp_s'])):
-            event='complete' if self.phase=='active' else 'stopped'
-            self.phase='idle'
-            self.program={'mode':'off'}
-            self.armed=False
-            self.neutral_since=None
-        if drive_active and self.phase=='active':
-            self.phase='stopping'
-            self.stopped_at=self.elapsed
-            event='cancel_drive'
-        axis=ch[self.config['channel']]*self.config['sign']
-        direction=1 if axis>=450 else -1 if axis<=-450 else 0
-        if drive_active or self.phase=='stopping':
-            self.armed=False
-            self.neutral_since=None
-            self.candidate=0
-        elif abs(axis)<=150:
-            self.candidate=0
-            if self.neutral_since is None:
-                self.neutral_since=self.elapsed
-            if self.elapsed-self.neutral_since>=.3:
-                self.armed=True
-        else:
-            self.neutral_since=None
-            if not self.armed or not direction:
-                self.candidate=0
-            elif direction!=self.candidate:
-                self.candidate=direction
-                self.candidate_since=self.elapsed
-            elif self.elapsed-self.candidate_since>=.15:
-                self.armed=False
-                self.candidate=0
-                if self.phase=='active':
-                    self.phase='stopping'
-                    self.stopped_at=self.elapsed
-                    event='cancel_gesture'
-                elif self.elapsed<CONTRACT['start_s'] or not can_start:
-                    event='rejected_not_settled'
-                else:
-                    mode='heave' if direction>0 else 'sway'
-                    self.program={'mode':mode,**{k:self.config[k] for k in
-                        ('amplitude_m','period_s','duration_s')}}
-                    self.phase='active'
-                    self.started_at=self.elapsed
-                    restart=True
-                    event='start_'+mode
-        return {'program':dict(self.program),'restart':restart,'cancel':self.phase=='stopping',
-                'phase':self.phase,'armed':self.armed,'event':event}
 
 
 def _smooth(t):

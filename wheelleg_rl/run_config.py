@@ -3,6 +3,12 @@ import json
 from pathlib import Path, PureWindowsPath
 
 PROJECT = Path(__file__).resolve().parents[1]
+DEFAULT_MODEL = PROJECT / '模型' / 'local_mveopfa7_g1s23n_mjcf_stl' / 'robot.ground-scene.xml'
+
+
+def project_release():
+    config = PROJECT / 'deploy' / 'ground_config.json'
+    return json.loads(config.read_text(encoding='utf-8'))['release']
 
 
 def resolve_run(value=None, *, project=PROJECT):
@@ -12,10 +18,7 @@ def resolve_run(value=None, *, project=PROJECT):
         folder = project / "outputs" / "wheelleg-ppo"
         pointer = folder / "latest-length-run.txt"
         if not pointer.is_file():
-            release = project / "checkpoints" / "latest"
-            if not (release / "best_model.zip").is_file():
-                raise FileNotFoundError('No saved release or completed run; train first or supply a run path')
-            value = release
+            raise FileNotFoundError('No completed PPO run. Train first or supply a run path.')
         else:
             value = pointer.read_text(encoding="utf-8").strip()
     raw = str(value).strip()
@@ -34,6 +37,19 @@ def resolve_run(value=None, *, project=PROJECT):
         if candidate.is_dir():
             return candidate.resolve()
     raise FileNotFoundError(f"Saved run not found: {raw}. Supply --run /path/to/run or a project-relative path.")
+
+
+def simulation_model_path(run):
+    if run == PROJECT / 'deploy':
+        return DEFAULT_MODEL
+    return run / 'model' / 'robot.xml'
+
+
+def simulation_spec_path(run):
+    """Use the pinned deployment spec when simulating the published policy."""
+    if run == PROJECT / 'deploy':
+        return run / 'policy' / 'policy_spec.json'
+    return run / 'policy_spec.json'
 
 
 def simulation_kwargs(run, *, randomized=False):
@@ -60,7 +76,10 @@ def simulation_kwargs(run, *, randomized=False):
                  "stillness_speed_scale_m_s", "recenter_reward_weight", "reward_gamma",
                  "hip_action_rate_penalty", "position_reward_mode", "tracking_reward_weights", "tracking_reward_scales", "response_reward_weight",
                  "parking_velocity_gain", "parking_return_speed_m_s", "parking_hold_reward_weight", "parking_outward_penalty",
-                 "motion_tracking_weight", "motion_roll_weight"):
+                 "motion_tracking_weight", "motion_roll_weight", "yaw_response_reward_weight", "lateral_velocity_penalty",
+                 "startup_speed_penalty", "braking_speed_penalty", "turn_path_penalty", "turn_preview_penalty",
+                 "turn_settle_penalty", "turn_margin_penalty", "wheel_stop_rad_s", "settle_window_penalty",
+                 "restart_training"):
         if config.get(name) is not None:
             values[name] = config[name]
     if 'episode_seconds' in config:

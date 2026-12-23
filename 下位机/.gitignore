@@ -1,0 +1,6 @@
+/MDK-ARM/Build/
+/MDK-ARM/RTE/
+/artifacts/
+__pycache__/
+*.o
+*.pyc

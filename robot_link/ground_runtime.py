@@ -369,8 +369,7 @@ class GroundMonitor(FullMonitor):
 
 
 def serve_ground(channel, runtime, record, stop_requested=None, check_only=False,
-                 seconds=0, console=print, control_mode='ground', continuous=False, leg_motion_program=None,
-                 leg_motion_remote=None):
+                 seconds=0, console=print, control_mode='ground', continuous=False, trial_seconds=None):
     """Run the selected lifecycle; ``seconds`` applies only to check-only.
 
     Ground mode may rearm after normal OFF. Airborne and ground_trial modes
@@ -388,13 +387,9 @@ def serve_ground(channel, runtime, record, stop_requested=None, check_only=False
         raise ValueError('Unknown control_mode; expected ground, airborne or ground_trial')
     if continuous and (control_mode != 'ground_trial' or check_only):
         raise ValueError('continuous requires an active ground_trial run')
-    from robot_interface.leg_motion import validate_program, MotionRemote
-    leg_motion_program=validate_program(leg_motion_program,runtime.spec)
-    remote=MotionRemote(runtime.spec,leg_motion_remote) if leg_motion_remote is not None else None
-    if remote is not None and leg_motion_program['mode']!='off':
-        raise ValueError('Remote and automatic leg motion cannot be combined')
-    if (remote is not None or leg_motion_program['mode'] != 'off') and (check_only or control_mode != 'ground_trial'):
-        raise ValueError('Leg motion requires an active ground_trial run')
+    if trial_seconds is not None and (check_only or continuous or control_mode != 'ground_trial' or
+            not math.isfinite(trial_seconds) or not 1 <= trial_seconds <= 300):
+        raise ValueError('trial_seconds requires a bounded ground trial within 1..300 seconds')
     if control_mode=='airborne' and runtime.spec['observation_schema'] in LEG_SCHEMAS:
         raise ValueError('Profile 7 does not support wheel-only airborne tests')
     single_trial = control_mode in ('airborne', 'ground_trial')
@@ -407,11 +402,11 @@ def serve_ground(channel, runtime, record, stop_requested=None, check_only=False
     elif control_mode == 'ground_trial':
         from .ground_trial import GroundTrialMonitor
         monitor = GroundTrialMonitor(runtime, continuous=continuous)
+        if trial_seconds is not None:
+            monitor.limits['run_duration_s'] = trial_seconds
         ground_trial_limits = dict(monitor.limits)
     else:
         monitor = GroundMonitor(runtime)
-    monitor.leg_motion_program=leg_motion_program
-    monitor.motion_remote=remote
     parser = Parser()
     start = time.perf_counter()
     next_snapshot = next_console = tx_free = start
@@ -469,6 +464,10 @@ def serve_ground(channel, runtime, record, stop_requested=None, check_only=False
                           limited_wheel_torque_nm=[right, left] if mode == 2 else None,
                           trial_started_at=monitor.trial_started_at if mode == 2 else None,
                           speed_control='overspeed_stop_only')
+        if monitor.profile == 9 and mode == 2:
+            result['control_sample'] = {**(monitor.last_inference or {}),
+                'body_rpy_rad':monitor.full['rpy_rad'],
+                'wheel_velocity_rad_s':monitor.full['wheel_velocity_rad_s']}
         return result
 
     def record_full(frame, received_us, processing_status, decoded=None):
@@ -626,15 +625,6 @@ def serve_ground(channel, runtime, record, stop_requested=None, check_only=False
                                 send(frame)
                                 monitor.mark_sent(payload, time.perf_counter())
                                 emit('command_sent', command_record(frame, payload))
-                                motion_event=(monitor.last_inference or {}).get('leg_motion_remote',{}).get('event')
-                                if motion_event:
-                                    emit('motion_remote_event',{'event':motion_event,'cycle':monitor.cycle})
-                                    if console is not None:
-                                        label={'start_heave':'同步升降开始','start_sway':'左右交替开始',
-                                            'cancel_gesture':'拨轮取消，平滑停止','cancel_drive':'推杆取消，平滑停止',
-                                            'complete':'动作完成','stopped':'动作已停止',
-                                            'rejected_not_settled':'暂未满足静止启动条件，请回中后重拨'}[motion_event]
-                                        console('动作遥控：'+label)
                                 if first:
                                     emit('cycle_started', {'cycle': monitor.cycle,
                                                           'reason': 'fresh_OFF_then_RL_and_stable'})

@@ -6,6 +6,9 @@ def assess(reports, checkpoint_sha256, expected_scenarios, *, baseline_preserved
     dance = (isinstance(expected_scenarios, dict) and any(
         (options or {}).get('leg_motion', {}).get('amplitude_m', 0.) >= .005
         for options in expected_scenarios.values()))
+    visible = (isinstance(expected_scenarios,dict) and any(
+        (options or {}).get('leg_motion',{}).get('amplitude_m',0.)>.005
+        for options in expected_scenarios.values()))
     baseline_preserved = not dance if baseline_preserved is None else bool(baseline_preserved)
     limits={'episodes':16.,'horizon_seconds':30.,'mean_survival_seconds':30.,
             'horizon_success_rate':1.,'qualified_balance_rate':1.,
@@ -48,6 +51,12 @@ def assess(reports, checkpoint_sha256, expected_scenarios, *, baseline_preserved
                     failed.append(metric)
             if report.get('motion_episodes',0) != report.get('episodes'):
                 failed.append('motion_episodes')
+            if visible and name in ('motion_heave','motion_sway','motion_heave_range','motion_sway_range'):
+                metric = ('min_motion_body_height_amplitude_ratio' if 'heave' in name else
+                          'min_motion_body_roll_amplitude_ratio')
+                value=report.get(metric)
+                if not isinstance(value,(float,int)) or not math.isfinite(value) or not .8 <= value <= 1.2:
+                    failed.append(metric)
             if dance:
                 for metric, maximum in (('max_peak_hip_torque_nm',3.5+1e-6),
                         ('max_hip_torque_saturation_fraction',.02),
@@ -64,6 +73,7 @@ def assess(reports, checkpoint_sha256, expected_scenarios, *, baseline_preserved
             'grade':'driving_sim_candidate' if drive else 'standing_sim_candidate' if stand else 'not_qualified',
             'hardware_tested':False,'thresholds':limits,'scenarios':checks,
             'motion_ready':motion_ready, 'dance_ready':bool(dance and motion_ready and baseline_preserved),
+            'visible_motion_ready':bool(visible and motion_ready and baseline_preserved),
             'baseline_preservation_passed':bool(baseline_preserved),
             'motion_thresholds':{'length_rmse_m':.0015,'roll_rmse_deg':1.5,'amplitude_ratio':[.8,1.2] if dance else [.65,1.35],
                                  'both_wheels_contact_fraction':.95},

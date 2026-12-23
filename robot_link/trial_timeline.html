@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轮足实车日志回放</title>
+<style>
+  :root { color-scheme: light; --ink:#173048; --quiet:#54657a; --line:#d9e3ec; --accent:#006d83; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f3f7fa; color:var(--ink); font:14px/1.55 Inter,system-ui,"Microsoft YaHei",sans-serif; }
+  main { max-width:1480px; margin:auto; padding:28px 32px; }
+  h1,h2,p { margin:0; }
+  h1 { font-size:clamp(24px,4vw,34px); font-weight:740; }
+  h2 { font-size:16px; }
+  button,select,input { font:inherit; }
+  button,select { border:1px solid var(--line); border-radius:6px; background:white; color:var(--ink); padding:8px 12px; }
+  button { cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button:focus-visible,select:focus-visible,input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:18px 0 12px; }
+  .toolbar label { color:var(--quiet); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:16px; }
+  .stat,.panel { background:white; border:1px solid var(--line); border-radius:8px; }
+  .stat { padding:10px 12px; min-width:0; }
+  .stat small,.meta,.legend { color:var(--quiet); }
+  .stat strong { display:block; font-size:18px; overflow-wrap:anywhere; }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(290px,340px); gap:16px; align-items:start; }
+  .panel { padding:14px; min-width:0; }
+  .controls { display:flex; align-items:center; gap:10px; }
+  .controls input { width:100%; min-width:55px; accent-color:var(--accent); }
+  output,time { font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; }
+  output { min-width:7em; text-align:right; }
+  .plot { border-top:1px solid var(--line); margin-top:10px; padding-top:7px; }
+  .plot header { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; }
+  .legend span { display:inline-block; margin-left:12px; }
+  canvas { display:block; width:100%; height:125px; cursor:crosshair; }
+  .events { display:grid; gap:4px; margin-top:12px; max-height:610px; overflow:auto; }
+  .events button { text-align:left; padding:8px; display:grid; grid-template-columns:65px 1fr; gap:5px; overflow-wrap:anywhere; }
+  .events button.marked { box-shadow:inset 3px 0 #bd3c27; }
+  .events button[aria-current="true"] { background:#e7f4f7; border-color:var(--accent); }
+  .note { margin-top:10px; color:var(--quiet); font-size:12px; }
+  @media (max-width:950px) { .layout { grid-template-columns:1fr; } .events { max-height:340px; } }
+  @media (max-width:600px) { main { padding:16px; } .panel { padding:9px; } select { max-width:100%; } }
+</style>
+<main>
+  <h1>轮足实车日志回放</h1>
+  <p class="meta" id="info"></p>
+  <div class="toolbar">
+    <label for="launch">实车记录</label>
+    <select id="launch"></select>
+    <button type="button" id="zoom" aria-pressed="false">聚焦前后 2 秒</button>
+    <button type="button" id="export">导出当前轮 JSON</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="layout">
+    <section class="panel" aria-label="遥测曲线">
+      <div class="controls">
+        <button type="button" id="play">播放</button>
+        <input id="cursor" type="range" min="0" step="0.001" aria-label="回放时间">
+        <output id="clock" for="cursor"></output>
+      </div>
+      <div id="graphs"></div>
+      <p class="note">横轴为本轮主机日志时间。轮速与姿态来自下位机反馈，腿长由关节反馈估算。时间间隔取自主机日志记录。</p>
+    </section>
+    <section class="panel" aria-labelledby="event-title">
+      <h2 id="event-title">事件 <span class="meta" id="event-count"></span></h2>
+      <p class="note">点击事件跳到对应时刻。</p>
+      <div class="events" id="events"></div>
+    </section>
+  </div>
+</main>
+<script id="report-data" type="application/json"><!--TIMELINE_DATA--></script>
+<script>
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const report = JSON.parse($("report-data").textContent);
+  const colors = ["#00798b", "#ad4729", "#4e60af", "#7a4b79"];
+  const motions = {
+    start_heave:"同步升降开始", start_sway:"左右交替升降开始", complete:"动作完成",
+    rejected_not_settled:"未满足静止条件", cancel_drive:"行驶杆取消动作",
+    cancel_gesture:"拨轮取消动作", stopped:"动作停止", sequence_complete:"串联动作完成"
+  };
+  const exits = {
+    stop_requested:"主动退出", keyboard_interrupt:"主动退出",
+    ground_trial_duration_complete:"达到总时限", operator_off:"遥控切 OFF",
+    ground_trial_wheel_speed_limit:"轮速保护", ground_trial_tilt_limit:"倾角保护",
+    "hip_control_stale;known_late_reference":"控制参考超时"
+  };
+  const dateFormat = new Intl.DateTimeFormat("zh-CN", {
+    timeZone:"Asia/Shanghai", year:"numeric",month:"2-digit",day:"2-digit",
+    hour:"2-digit",minute:"2-digit",second:"2-digit", hourCycle:"h23"
+  });
+  let current, time = 0, focused = false, playing = false, previousFrame = null;
+  let playbackFrame = null;
+  let plots = [], eventButtons = [], selectedEvent = -1;
+  let pending = false;
+  const seconds = value => value.toFixed(3) + " s";
+  const metric = (value, unit) => value == null ? "—" : value.toFixed(2) + " " + unit;
+
+  function label(launch,index) {
+    const date = new Date(launch.utc ?? "");
+    return (index+1) + " · " + (Number.isNaN(date.getTime()) ? "轮转日志片段" : dateFormat.format(date))
+      + " · " + (exits[launch.exit] ?? launch.exit ?? "结束记录缺失");
+  }
+
+  function buildPlots() {
+    const wheel = current.limits.wheel_speed_stop_rad_s;
+    const tilt = current.limits.running_tilt_deg;
+    const specs = [
+      ["主机 RUN 发包与推理 · ms",current.commands,["相邻 RUN 间隔","推理耗时"],[1,2],[report.gap_ms]],
+      ["轮速 · rad/s",current.feedback,["右轮","左轮"],[1,2],wheel == null ? [] : [-wheel,wheel]],
+      ["机身姿态 · °",current.feedback,["横滚","俯仰"],[3,4],tilt == null ? [] : [-tilt,tilt]],
+      ["腿长 · mm",current.legs,["右腿目标","左腿目标","右腿反馈估算","左腿反馈估算"],[1,2,3,4],[]]
+    ];
+    $("graphs").replaceChildren();
+    return specs.map(([title,rows,names,columns,limits]) => {
+      const block = document.createElement("section");
+      block.className = "plot";
+      const header = document.createElement("header");
+      const graphTitle = document.createElement("h2");
+      graphTitle.textContent = title;
+      const legend = document.createElement("div");
+      legend.className = "legend";
+      names.forEach((name,i) => {
+        const item = document.createElement("span");
+        item.style.color = colors[i];
+        item.textContent = name;
+        legend.append(item);
+      });
+      const canvas = document.createElement("canvas");
+      canvas.setAttribute("aria-label",title);
+      canvas.addEventListener("click", e => {
+        const {left,width} = canvas.getBoundingClientRect();
+        const [lo,hi] = timeRange();
+        seek(lo+(hi-lo)*Math.max(0,Math.min(1,(e.clientX-left-48)/(width-60))));
+      });
+      header.append(graphTitle,legend);
+      block.append(header,canvas);
+      $("graphs").append(block);
+      return {rows,columns,limits,canvas};
+    });
+  }
+
+  function timeRange() {
+    const total = Math.max(.01,current.duration);
+    if (!focused) return [0,total];
+    const start = Math.max(0,Math.min(total-4,time-2));
+    return [start,Math.min(start+4,total)];
+  }
+
+  function draw(plot) {
+    const {rows,columns,limits,canvas} = plot;
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    if (width<76 || height<30) return;
+    const ratio = window.devicePixelRatio || 1;
+    if (canvas.width !== Math.round(width*ratio) || canvas.height !== Math.round(height*ratio)) {
+      canvas.width = Math.round(width*ratio);
+      canvas.height = Math.round(height*ratio);
+    }
+    const c = canvas.getContext("2d");
+    c.setTransform(ratio,0,0,ratio,0,0);
+    c.clearRect(0,0,width,height);
+    c.font = "11px monospace";
+    const [start,end] = timeRange();
+    const left=48, top=10, right=width-12, bottom=height-22;
+    const x = t => left+(t-start)/(end-start)*(right-left);
+    const visible = rows.filter(row => row[0]>=start && row[0]<=end);
+    let lo=0, hi=1;
+    let count = 0;
+    for (const row of visible) for (const column of columns) {
+      const value = row[column];
+      if (value == null) continue;
+      if (!count) lo=hi=value;
+      lo=Math.min(lo,value);
+      hi=Math.max(hi,value);
+      count++;
+    }
+    for (const limit of limits) {
+      lo=Math.min(lo,limit);
+      hi=Math.max(hi,limit);
+    }
+    const pad = Math.max(.03, (hi-lo)*.09);
+    lo-=pad;
+    hi+=pad;
+    const y = value => bottom-(value-lo)/(hi-lo)*(bottom-top);
+    for (let i=0; i<=3; i++) {
+      const value = lo+(hi-lo)*i/3, py = y(value);
+      c.fillStyle = "#54657a";
+      c.fillText(value.toFixed(1),2,py+4);
+      c.strokeStyle = "#e8eef3";
+      c.beginPath();
+      c.moveTo(left,py);
+      c.lineTo(right,py);
+      c.stroke();
+    }
+    c.save();
+    c.beginPath();
+    c.rect(left,top,right-left,bottom-top);
+    c.clip();
+    c.setLineDash([4,4]);
+    c.strokeStyle = "#bd3c27";
+    for (const limit of limits) {
+      c.beginPath();
+      c.moveTo(left,y(limit));
+      c.lineTo(right,y(limit));
+      c.stroke();
+    }
+    c.setLineDash([]);
+    columns.forEach((column,i) => {
+      c.strokeStyle = colors[i];
+      c.beginPath();
+      let open=false, last=0;
+      for (const row of visible) {
+        const value = row[column], t = row[0];
+        if (value == null) { open=false; continue; }
+        if (open && t-last<.03 && t>=last) c.lineTo(x(t),y(value));
+        else c.moveTo(x(t),y(value));
+        open=true;
+        last=t;
+      }
+      c.stroke();
+    });
+    for (const item of current.events) {
+      if (!["gap","stop_gap","overspeed","tilt","stop"].includes(item.kind)) continue;
+      c.fillStyle = "#bd3c2740";
+      if (item.start != null) c.fillRect(x(item.start),top,Math.max(2,x(item.t)-x(item.start)),bottom-top);
+      else c.fillRect(x(item.t),top,1,bottom-top);
+    }
+    c.fillStyle = "#172e45";
+    c.fillRect(x(time),top,1,bottom-top);
+    if (!count) c.fillText("此时间窗没有数据",left+12,top+18);
+    c.restore();
+    c.fillStyle = "#54657a";
+    c.fillText(start.toFixed(2)+" s",left,bottom+16);
+    const rightLabel = end.toFixed(2)+" s";
+    c.fillText(rightLabel,right-c.measureText(rightLabel).width,bottom+16);
+  }
+
+  function scheduleDraw() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      $("cursor").value = time;
+      $("clock").textContent = seconds(time);
+      plots.forEach(draw);
+    });
+  }
+
+  function seek(value, eventIndex=-1) {
+    time = Math.min(current.duration,Math.max(0,value));
+    eventButtons[selectedEvent]?.removeAttribute("aria-current");
+    selectedEvent = eventIndex;
+    eventButtons[selectedEvent]?.setAttribute("aria-current","true");
+    scheduleDraw();
+  }
+
+  function pause() {
+    playing=false;
+    if (playbackFrame!==null) cancelAnimationFrame(playbackFrame);
+    playbackFrame=null;
+    previousFrame=null;
+    $("play").textContent="播放";
+  }
+
+  function load(index) {
+    pause();
+    current = report.launches[index];
+    const status = current.disabled===true ? "已确认" : current.disabled===false ? "未确认" : "缺失";
+    const maxStopGap = Math.max(0,...current.events.filter(e => e.kind==="stop_gap").map(e => e.gap_ms));
+    $("info").textContent = [
+      current.release ?? "版本信息缺失",
+      "北京时间",
+      "高亮门槛 " + report.gap_ms + " ms",
+      !current.has_end ? "结束记录缺失" : "",
+      current.invalid ? "跳过 " + current.invalid + " 条无效记录" : ""
+    ].filter(Boolean).join(" · ");
+    $("stats").replaceChildren();
+    for (const [name,value] of [
+      ["退出结果", exits[current.exit] ?? current.exit ?? "—"],
+      ["RUN 命令",current.commands.length.toLocaleString("zh-CN")],
+      ["RUN 发包间隔 P99",metric(current.interval_p99_ms,"ms")],
+      ["最大相邻 RUN 间隔",metric(current.interval_max_ms,"ms")],
+      ["停机前发包空档",metric(maxStopGap || null,"ms")],
+      ["输出关闭",status]
+    ]) {
+      const card=document.createElement("div"), title=document.createElement("small"), v=document.createElement("strong");
+      card.className="stat";
+      title.textContent=name;
+      v.textContent=value;
+      card.append(title,v);
+      $("stats").append(card);
+    }
+    $("cursor").max=current.duration;
+    plots=buildPlots();
+    $("events").replaceChildren();
+    $("event-count").textContent = current.events.length;
+    eventButtons=current.events.map((item,i) => {
+      const button=document.createElement("button"), stamp=document.createElement("time"), title=document.createElement("span");
+      button.type="button";
+      stamp.textContent=seconds(item.t);
+      const translated = item.kind==="motion" ? motions[item.message] : exits[item.message];
+      title.textContent=translated ? translated+" · "+item.message : item.message;
+      if (["gap","stop_gap","overspeed","tilt","error"].includes(item.kind) || item.fault) button.className="marked";
+      button.addEventListener("click",() => {
+        pause();
+        focused=true;
+        $("zoom").setAttribute("aria-pressed","true");
+        $("zoom").textContent="显示全程";
+        seek(item.t,i);
+      });
+      button.append(stamp,title);
+      $("events").append(button);
+      return button;
+    });
+    seek(0);
+  }
+
+  function playback(stamp) {
+    playbackFrame=null;
+    if (!playing) return;
+    if (previousFrame===null) previousFrame=stamp;
+    const elapsed=stamp-previousFrame;
+    if (elapsed>=32) {
+      previousFrame=stamp;
+      seek(time+elapsed/1000);
+    }
+    if (time>=current.duration) pause();
+    else playbackFrame=requestAnimationFrame(playback);
+  }
+
+  report.launches.forEach((launch,index) => {
+    const option=document.createElement("option");
+    option.value=index;
+    option.textContent=label(launch,index);
+    $("launch").append(option);
+  });
+  $("launch").addEventListener("change",event => load(Number(event.target.value)));
+  $("cursor").addEventListener("input",event => seek(Number(event.target.value)));
+  $("zoom").addEventListener("click",() => {
+    focused=!focused;
+    $("zoom").setAttribute("aria-pressed",String(focused));
+    $("zoom").textContent=focused ? "显示全程" : "聚焦前后 2 秒";
+    scheduleDraw();
+  });
+  $("play").addEventListener("click",() => {
+    if (playing) { pause(); return; }
+    if (time>=current.duration) seek(0);
+    playing=true;
+    $("play").textContent="暂停";
+    playbackFrame=requestAnimationFrame(playback);
+  });
+  $("export").addEventListener("click",() => {
+    const blob=new Blob([JSON.stringify(current,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;
+    link.download="trial-"+(Number($("launch").value)+1)+".json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+  });
+  window.addEventListener("resize",scheduleDraw);
+  const firstGap=report.launches.findIndex(run => run.events.some(item => item.kind==="stop_gap" || item.kind==="gap"));
+  $("launch").value=firstGap>=0 ? firstGap : 0;
+  load(Number($("launch").value));
+</script>
+</html>
